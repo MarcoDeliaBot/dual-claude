@@ -2,7 +2,7 @@
 
 **English** · [Italiano](README.it.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Português](README.pt-BR.md) · [中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-[![Buy me a coffee](https://img.shields.io/badge/%E2%98%95-Buy%20me%20a%20coffee-orange)](https://github.com/sponsors/MarcoDeliaBot)
+[![Buy me a coffee](https://img.shields.io/badge/%E2%98%95-Buy%20me%20a%20coffee-orange)](https://github.com/sponsors/MarcoDeliaBot?frequency=one-time)
 
 Run a **second (or third, ...) Claude desktop app with a different account**, at the same time as your main one, on Windows. Each extra app has its own data folder, its own taskbar button and its own icon colour. No virtual machine, no second Windows user.
 
@@ -163,7 +163,7 @@ Add `-RemoveProfile` to also delete that account's local data (close its window 
 
 ## Support
 
-If this saved you time, you can [buy me a coffee ☕](https://github.com/sponsors/MarcoDeliaBot).
+If this saved you time, you can [buy me a coffee ☕](https://github.com/sponsors/MarcoDeliaBot?frequency=one-time).
 
 ## More free AI tools by the same author
 
