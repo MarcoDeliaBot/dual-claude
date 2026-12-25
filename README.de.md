@@ -2,7 +2,7 @@
 
 [English](README.md) · [Italiano](README.it.md) · [Español](README.es.md) · **Deutsch** · [Français](README.fr.md) · [Português](README.pt-BR.md) · [中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-[![Buy me a coffee](https://img.shields.io/badge/%E2%98%95-Buy%20me%20a%20coffee-orange)](https://github.com/sponsors/MarcoDeliaBot)
+[![Buy me a coffee](https://img.shields.io/badge/%E2%98%95-Buy%20me%20a%20coffee-orange)](https://github.com/sponsors/MarcoDeliaBot?frequency=one-time)
 
 *Diese Übersetzung wurde mit KI erstellt. Korrekturen sind per Pull Request willkommen.*
 
@@ -166,7 +166,7 @@ Mit `-RemoveProfile` werden auch die lokalen Daten dieses Kontos gelöscht (schl
 
 ## Unterstützung
 
-Wenn dir das Zeit gespart hat, kannst du [mir einen Kaffee spendieren ☕](https://github.com/sponsors/MarcoDeliaBot).
+Wenn dir das Zeit gespart hat, kannst du [mir einen Kaffee spendieren ☕](https://github.com/sponsors/MarcoDeliaBot?frequency=one-time).
 
 ## Lizenz
 
