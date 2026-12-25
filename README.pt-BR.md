@@ -2,7 +2,7 @@
 
 [English](README.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · **Português** · [中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-[![Buy me a coffee](https://img.shields.io/badge/%E2%98%95-Buy%20me%20a%20coffee-orange)](https://github.com/sponsors/MarcoDeliaBot)
+[![Buy me a coffee](https://img.shields.io/badge/%E2%98%95-Buy%20me%20a%20coffee-orange)](https://github.com/sponsors/MarcoDeliaBot?frequency=one-time)
 
 *Esta tradução foi feita com IA. Se encontrar algum erro, correções são bem-vindas via pull request.*
 
@@ -166,7 +166,7 @@ Adicione `-RemoveProfile` para apagar também os dados locais dessa conta (feche
 
 ## Apoie o projeto
 
-Se isto te poupou tempo, você pode [me pagar um café ☕](https://github.com/sponsors/MarcoDeliaBot).
+Se isto te poupou tempo, você pode [me pagar um café ☕](https://github.com/sponsors/MarcoDeliaBot?frequency=one-time).
 
 ## Licença
 
