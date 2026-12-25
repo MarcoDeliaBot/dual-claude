@@ -2,7 +2,7 @@
 
 [English](README.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Português](README.pt-BR.md) · [中文](README.zh-CN.md) · [日本語](README.ja.md) · **한국어**
 
-[![Buy me a coffee](https://img.shields.io/badge/%E2%98%95-Buy%20me%20a%20coffee-orange)](https://github.com/sponsors/MarcoDeliaBot)
+[![Buy me a coffee](https://img.shields.io/badge/%E2%98%95-Buy%20me%20a%20coffee-orange)](https://github.com/sponsors/MarcoDeliaBot?frequency=one-time)
 
 *이 문서는 AI로 번역되었습니다. 수정 사항은 pull request로 보내 주시면 환영합니다.*
 
@@ -166,7 +166,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\Uninstall.ps1 -Number 2
 
 ## 후원
 
-시간을 아끼는 데 도움이 되었다면 [커피 한 잔 사 주세요 ☕](https://github.com/sponsors/MarcoDeliaBot).
+시간을 아끼는 데 도움이 되었다면 [커피 한 잔 사 주세요 ☕](https://github.com/sponsors/MarcoDeliaBot?frequency=one-time).
 
 ## 라이선스
 
