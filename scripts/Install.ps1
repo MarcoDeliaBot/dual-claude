@@ -37,6 +37,9 @@
     and history, in %USERPROFILE%\.claude-<Number>. Without it, every profile
     uses the same %USERPROFILE%\.claude folder. The new folder starts empty.
 
+.PARAMETER Frame
+    Draw a frame in the profile's colour, with its name, around its windows.
+
 .PARAMETER NoDesktop
     Create the Start menu shortcuts only.
 #>
@@ -46,6 +49,7 @@ param(
     [string]$DataDir,
     [string]$ProfileName,
     [switch]$SeparateCode,
+    [switch]$Frame,
     [switch]$NoDesktop
 )
 
@@ -60,7 +64,7 @@ if (Test-InAppData $p.DataDir) {
 
 $installDir = Join-Path $env:LOCALAPPDATA 'ClaudeSecondary'
 New-Item -ItemType Directory -Force -Path $installDir | Out-Null
-foreach ($f in 'Start-ClaudeSecondary.ps1', 'Watch-ClaudeLogin.ps1', 'ClaudeProfiles.ps1') {
+foreach ($f in 'Start-ClaudeSecondary.ps1', 'Watch-ClaudeLogin.ps1', 'Show-ClaudeFrame.ps1', 'ClaudeProfiles.ps1') {
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot $f) -Destination $installDir -Force
 }
 # Created here, by PowerShell, so the folder exists before the app starts.
@@ -83,12 +87,13 @@ $start = "$installDir\Start-ClaudeSecondary.ps1"
 $watch = "$installDir\Watch-ClaudeLogin.ps1"
 $dir = $p.DataDir
 $codeArg = ''
+$frameArg = if ($Frame) { " -FrameColor `"$(Get-ProfileColor $p.Number)`"" } else { '' }
 if ($SeparateCode) {
     $codeDir = Join-Path $env:USERPROFILE ".claude-$($p.Number)"
     $codeArg = " -ConfigDir `"$codeDir`""
 }
 
-$startCmd = "$ps -WindowStyle Hidden -File `"$start`" -DataDir `"$dir`" -AppId `"$($p.AppId)`" -Name `"$($p.Name)`" -Icon `"$iconPath`"$codeArg"
+$startCmd = "$ps -WindowStyle Hidden -File `"$start`" -DataDir `"$dir`" -AppId `"$($p.AppId)`" -Name `"$($p.Name)`" -Icon `"$iconPath`"$codeArg$frameArg"
 $watchCmd = "$ps -WindowStyle Minimized -File `"$watch`" -DataDir `"$dir`" -Minutes 10$codeArg"
 # VBScript doubles quotes inside string literals.
 $startVbs = $startCmd.Replace('"', '""')

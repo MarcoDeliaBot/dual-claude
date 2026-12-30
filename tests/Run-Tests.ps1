@@ -48,7 +48,7 @@ static class P { [STAThread] static void Main(string[] a) {
     // One file per process: two of them can start at the same moment.
     File.WriteAllText(Path.Combine(Environment.GetEnvironmentVariable("FAKE_CLAUDE_LOG"), Guid.NewGuid() + ".txt"),
         string.Join("|", a) + "|config=" + Environment.GetEnvironmentVariable("CLAUDE_CONFIG_DIR"));
-    Application.Run(new Form { Text = "Claude" });
+    Application.Run(new Form { Text = "Claude", Width = 800, Height = 600 });
 } }
 '@
 $exe = "$pkgDir\app\Claude.exe"
@@ -72,7 +72,7 @@ Push-Location $root
 Check 'a relative data folder becomes a full path' ((Resolve-ClaudeProfile -DataDir 'work').DataDir -eq "$root\work")
 Pop-Location
 
-& "$scripts\Install.ps1" -Number 2 -SeparateCode
+& "$scripts\Install.ps1" -Number 2 -SeparateCode -Frame
 & "$scripts\Install.ps1" -Number 20 -NoDesktop
 $programs = [Environment]::GetFolderPath('Programs')
 Check 'shortcuts created' ((Test-Path "$programs\Claude 2.lnk") -and (Test-Path "$programs\Claude 2 - Login.lnk"))
@@ -97,6 +97,42 @@ function Get-AppId($Dir) {
 }
 Check 'taskbar ID of 2' (WaitFor { (Get-AppId $d2) -eq 'ClaudeProfiles.Claude2' })
 Check 'taskbar ID of 20' (WaitFor { (Get-AppId $d20) -eq 'ClaudeProfiles.Claude20' })
+
+# The frame: around profile 2 only, on top of its window, following it.
+Add-Type -TypeDefinition @'
+using System; using System.Runtime.InteropServices; using System.Text; using System.Collections.Generic;
+public static class W {
+    public struct R { public int L, T, Ri, B; }
+    [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out R r);
+    [DllImport("user32.dll")] public static extern bool MoveWindow(IntPtr h, int x, int y, int w, int hh, bool p);
+    [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int c);
+    [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr h);
+    [DllImport("user32.dll")] public static extern IntPtr GetWindow(IntPtr h, uint c);
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int GetWindowText(IntPtr h, StringBuilder s, int n);
+    delegate bool P(IntPtr h, IntPtr l);
+    [DllImport("user32.dll")] static extern bool EnumWindows(P p, IntPtr l);
+    public static IntPtr[] Frames() { var a = new List<IntPtr>(); EnumWindows(delegate(IntPtr h, IntPtr l) {
+        var s = new StringBuilder(99); GetWindowText(h, s, 99); if (s.ToString() == "Dual Claude frame" && IsWindowVisible(h)) a.Add(h); return true; }, IntPtr.Zero); return a.ToArray(); }
+    public static int Width(IntPtr h) { R r; GetWindowRect(h, out r); return r.Ri - r.L; }
+    public static int Left(IntPtr h) { R r; GetWindowRect(h, out r); return r.L; }
+}
+'@
+Check 'one frame, for profile 2 only' (WaitFor { [W]::Frames().Count -eq 1 })
+Start-Sleep 2
+$win = [ClaudeTaskbar]::WindowsOf([uint32[]]@(Get-ClaudeProfileProcess $d2 | ForEach-Object { $_.ProcessId }))[0]
+$frame = @([W]::Frames())[0]
+Check 'the frame belongs to the window' ($frame -and [W]::GetWindow($frame, 4) -eq $win)
+[void][W]::MoveWindow($win, 120, 80, 640, 480, $true)
+Check 'the frame follows the window' (WaitFor { [Math]::Abs([W]::Width($frame) - 640) -le 20 -and [Math]::Abs([W]::Left($frame) - 120) -le 12 } 5)
+[void][W]::ShowWindow($win, 0)
+Check 'the frame hides with the window' (WaitFor { [W]::Frames().Count -eq 0 } 5)
+[void][W]::ShowWindow($win, 5)
+Check 'the frame comes back' (WaitFor { [W]::Frames().Count -eq 1 } 5)
+Start-Process "$programs\Claude 2.lnk"
+Start-Sleep 6
+Check 'opening the profile again adds no second frame' ([W]::Frames().Count -eq 1)
+# The stand-in has no single-instance lock: close the copy that was just opened.
+Get-ClaudeProfileProcess $d2 | Sort-Object CreationDate | Select-Object -Skip 1 | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }
 
 # Sign-in forwarder: an old link is ignored, a new one goes to the newest listener only.
 $installed = "$root\Local\ClaudeSecondary\Watch-ClaudeLogin.ps1"
@@ -123,6 +159,7 @@ if (-not $w2.HasExited) { Stop-Process -Id $w2.Id -Force }
 & "$scripts\Uninstall.ps1" -Number 2 -RemoveProfile
 Check 'a running profile is not deleted' (Test-Path -LiteralPath $d2)
 Stop-Fake
+Check 'the frame closes with the profile' (WaitFor { [W]::Frames().Count -eq 0 } 5)
 & "$scripts\Uninstall.ps1" -Number 2 -RemoveProfile
 Check 'a closed profile is deleted' (-not (Test-Path -LiteralPath $d2))
 Check 'profile 20 is still there' ((Test-Path -LiteralPath $d20) -and (Test-Path "$programs\Claude 20.lnk"))
