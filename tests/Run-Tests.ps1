@@ -48,6 +48,8 @@ static class P { [STAThread] static void Main(string[] a) {
     // One file per process: two of them can start at the same moment.
     File.WriteAllText(Path.Combine(Environment.GetEnvironmentVariable("FAKE_CLAUDE_LOG"), Guid.NewGuid() + ".txt"),
         string.Join("|", a) + "|config=" + Environment.GetEnvironmentVariable("CLAUDE_CONFIG_DIR"));
+    File.WriteAllText(Path.Combine(Environment.GetEnvironmentVariable("FAKE_CLAUDE_LOG"), Guid.NewGuid() + ".name"),
+        "" + Environment.GetEnvironmentVariable("DUAL_CLAUDE_PROFILE"));
     Application.Run(new Form { Text = "Claude", Width = 800, Height = 600 });
 } }
 '@
@@ -72,10 +74,22 @@ Push-Location $root
 Check 'a relative data folder becomes a full path' ((Resolve-ClaudeProfile -DataDir 'work').DataDir -eq "$root\work")
 Pop-Location
 
-& "$scripts\Install.ps1" -Number 2 -SeparateCode -Frame
+& "$scripts\Install.ps1" -Number 2 -SeparateCode -Frame -Board
 & "$scripts\Install.ps1" -Number 20 -NoDesktop
 $programs = [Environment]::GetFolderPath('Programs')
 Check 'shortcuts created' ((Test-Path "$programs\Claude 2.lnk") -and (Test-Path "$programs\Claude 2 - Login.lnk"))
+$board = "$root\ClaudeProfiles\board"
+Check 'board folders' (@('todo', 'taken', 'done' | Where-Object { Test-Path -LiteralPath "$board\$_" }).Count -eq 3)
+$skills = @("$root\.claude\skills\dual-claude-board\SKILL.md", "$root\.claude-2\skills\dual-claude-board\SKILL.md")
+foreach ($f in $skills) {
+    $text = [IO.File]::ReadAllText($f)
+    Check "board skill: $f" ($text.StartsWith("---") -and $text.Contains("the folder ``$board``") -and -not $text.Contains('{{') -and $text.Contains([string][char]0x767D))
+}
+Check 'board README has the rules, no header' ([IO.File]::ReadAllText("$board\README.md").StartsWith('# Shared board'))
+Check 'board shortcut' ((New-Object -ComObject WScript.Shell).CreateShortcut("$programs\Claude Board.lnk").TargetPath -eq $board)
+Set-Content -LiteralPath "$board\todo\note.md" 'keep me'
+& "$scripts\Install.ps1" -Number 2 -SeparateCode -Frame -Board | Out-Null
+Check 'installing again keeps the notes' ((Get-Content -LiteralPath "$board\todo\note.md") -eq 'keep me')
 Check 'icon created' ((Get-Item "$root\ClaudeProfiles\profile-2.ico").Length -gt 100)
 
 # Setup.cmd passes its options on. The empty input answers its final pause.
@@ -91,6 +105,9 @@ Check 'both profiles start' (WaitFor { (Get-ClaudeProfileProcess $d2) -and (Get-
 Check 'profile 2 does not match profile 20' (@(Get-ClaudeProfileProcess $d2).Count -eq 1)
 Check 'separate Claude Code folder for 2' (WaitFor { @(Get-Starts | Where-Object { $_ -like "*claude-2|*" -and $_ -like "*config=$root\.claude-2" }).Count -eq 1 })
 Check 'shared Claude Code folder for 20' (WaitFor { @(Get-Starts | Where-Object { $_ -like "*claude-20|config=" }).Count -eq 1 })
+Check 'each profile knows its name' (WaitFor {
+    $names = @(Get-ChildItem -LiteralPath $starts -Filter *.name | ForEach-Object { [IO.File]::ReadAllText($_.FullName) })
+    $names -contains 'Claude 2' -and $names -contains 'Claude 20' })
 function Get-AppId($Dir) {
     $ids = [uint32[]]@(Get-ClaudeProfileProcess $Dir | ForEach-Object { $_.ProcessId })
     foreach ($h in [ClaudeTaskbar]::WindowsOf($ids)) { [ClaudeTaskbar]::GetStr($h, 5) }
@@ -184,6 +201,7 @@ Stop-Fake
 Check 'the frame closes with the profile' (WaitFor { [W]::Frames().Count -eq 0 } 5)
 & "$scripts\Uninstall.ps1" -Number 2 -RemoveProfile
 Check 'a closed profile is deleted' (-not (Test-Path -LiteralPath $d2))
+Check 'board skill: own copy removed, shared one kept' (-not (Test-Path -LiteralPath $skills[1]) -and (Test-Path -LiteralPath $skills[0]))
 Check 'profile 20 is still there' ((Test-Path -LiteralPath $d20) -and (Test-Path "$programs\Claude 20.lnk"))
 foreach ($keep in $root, "$root\Local\Claude-Data\claude_1", "$root\Roaming\Claude") {
     New-Item -ItemType Directory -Force -Path $keep | Out-Null
@@ -206,6 +224,8 @@ Check 'the alias is used when the exe fails' (WaitFor { @(Get-Starts | Where-Obj
 Get-Process claude-desktop -ErrorAction SilentlyContinue | Stop-Process -Force
 
 & "$scripts\Uninstall.ps1" -Number 20 -RemoveProfile
+Check 'board skill and shortcut removed with the last profile' (-not (Test-Path -LiteralPath $skills[0]) -and -not (Test-Path "$programs\Claude Board.lnk"))
+Check 'the notes are never deleted' (Test-Path -LiteralPath "$board\todo\note.md")
 Check 'nothing left' (-not (Test-Path "$root\Local\ClaudeSecondary"))
 
 Write-Host ''

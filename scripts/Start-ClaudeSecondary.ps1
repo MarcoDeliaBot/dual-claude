@@ -60,6 +60,8 @@ try {
         New-Item -ItemType Directory -Force -Path $ConfigDir | Out-Null
         $env:CLAUDE_CONFIG_DIR = $ConfigDir
     }
+    # The shared board uses this name to say who wrote a note.
+    if ($Name) { $env:DUAL_CLAUDE_PROFILE = $Name }
     Start-ClaudeApp "--user-data-dir=`"$DataDir`""
 }
 catch {

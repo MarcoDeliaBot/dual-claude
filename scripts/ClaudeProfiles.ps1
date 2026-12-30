@@ -57,6 +57,10 @@ function Get-ClaudeProfileProcess([string]$DataDir) {
 # Folder for the icons, outside AppData (see the description above).
 function Get-ClaudeIconDir { Join-Path $env:USERPROFILE 'ClaudeProfiles' }
 
+# The shared board, and the Claude Code skill that explains it to a profile.
+function Get-ClaudeBoardDir { Join-Path $env:USERPROFILE 'ClaudeProfiles\board' }
+function Get-ClaudeBoardSkillDir([string]$ConfigDir) { Join-Path $ConfigDir 'skills\dual-claude-board' }
+
 function Resolve-ClaudeProfile {
     param([int]$Number = 2, [string]$Name, [string]$DataDir, [string]$ProfileName)
     if ($Number -lt 2) { throw 'Number 1 is your main Claude app. Use 2 or higher.' }

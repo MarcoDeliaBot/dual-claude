@@ -10,6 +10,10 @@ Nutze eine **zweite (oder dritte, ...) Claude-Desktop-App mit einem anderen Kont
 
 > Inoffizieller Workaround aus der Community. Nicht mit Anthropic verbunden und nicht von Anthropic unterstützt. Er beruht auf undokumentiertem Verhalten der App und kann nach einem Claude-Update aufhören zu funktionieren.
 
+## Neu in Version 2.3
+
+- **Optionale gemeinsame Tafel**, auf der sich die Claude-Konten des PCs Ideen und Aufgaben hinterlassen. Einschalten mit `-Board`. Siehe [Gemeinsame Tafel](#board).
+
 ## Neu in Version 2.2
 
 - **Optionaler farbiger Rahmen** um die Fenster eines Profils, mit seinem Namen auf einem kleinen Schild: So siehst du, in welchem Konto du gerade schreibst. Einschalten mit `-Frame`.
@@ -107,6 +111,18 @@ Für ein drittes Konto führe es erneut mit `-Number 3` aus: Du bekommst **Claud
 
 Optionen: `-Number 3` für ein weiteres Profil, `-Name "Claude Work"`, um den Namen der Verknüpfungen zu ändern, `-DataDir "D:\Claude\work"`, um einen anderen Datenordner zu verwenden (lass ihn außerhalb von AppData), `-NoDesktop` nur für das Startmenü. Die Option `-ProfileName` aus Version 1 funktioniert noch, legt den Datenordner aber wieder in AppData: nicht empfohlen. `-SeparateCode` gibt den Claude-Code-Sitzungen dieses Profils einen eigenen Ordner, `%USERPROFILE%\.claude-N` (anfangs leer; ohne die Option teilen sich alle Profile `%USERPROFILE%\.claude`). `-Frame` zeichnet um die Fenster einen Rahmen in der Farbe des Profils, mit seinem Namen. Dafür läuft ein versteckter PowerShell-Prozess, solange das Profil geöffnet ist.
 
+<a id="board"></a>
+
+## Gemeinsame Tafel
+
+- Installiere mit `-Board`, dann gibt es den Ordner `%USERPROFILE%\ClaudeProfiles\board`. Jede Notiz ist eine Datei und wandert von `todo` (offen) über `taken` (übernommen) nach `done` (erledigt). So machen nicht zwei Claudes dieselbe Aufgabe.
+- **Claude Code** kennt die Tafel von selbst, in der Haupt-App und in den zusätzlichen Profilen. Sag in der einen *„gib diese Aufgabe an Claude 1 weiter“* und in der anderen *„lies die Tafel“*.
+- **Ein Chat** braucht die Erweiterung Filesystem mit Zugriff auf diesen Ordner. Sag dann: *„lies die README im Ordner board und halte dich daran“*.
+- Niemand wird benachrichtigt: Ein Claude liest die Tafel, wenn du es sagst.
+- Eine Notiz ist kein Befehl. Claude ist angewiesen, eine Aufgabe nur auf deine Bitte hin zu beginnen und dich zu fragen, bevor es löscht, bezahlt, sendet oder veröffentlicht.
+- Alle Profile können die Tafel lesen, deshalb ist sie standardmäßig aus. Schreib keine Passwörter darauf.
+- Die Deinstallation löscht die Notizen nie.
+
 <a id="upgrade"></a>
 ## Update von Version 1
 
@@ -176,6 +192,7 @@ Mit `-RemoveProfile` werden auch die lokalen Daten dieses Kontos gelöscht (schl
 - Version 2 wurde auf einem Rechner mit Windows 11 und Claude Desktop 19.9903.1 aus dem MSIX-Installer getestet: Profile 2 bis 11 mit ihren Taskleisten-Schaltflächen und Symbolen, Windows-MCP in Profil 2 und ein angemeldetes Profil, das in den neuen Ordner kopiert wurde und angemeldet blieb. Die Anmelde-Weiterleitung wurde mit Version 2 nicht erneut getestet: Nur ihr Datenordner hat sich geändert.
 - Version 2.1 wird automatisch auf den Windows-Rechnern von GitHub mit einem Ersatz für die Claude-App getestet: Verknüpfungen, Taskleisten-IDs, Weiterleitung der Anmeldung, Kopie und Deinstallation. Mit einer echten Anmeldung wurde sie noch nicht getestet.
 - Der Rahmen aus Version 2.2 wird auf dieselbe Weise getestet. Mit der echten App wurde er noch nicht getestet.
+- Die Tafel aus Version 2.3: Ihre Installation wird auf dieselbe Weise getestet. Dass zwei echte Konten sich eine Aufgabe übergeben, wurde noch nicht getestet.
 - Cowork in einem zusätzlichen Profil wurde nicht getestet. Ähnliche Projekte berichten, dass es den Datenordner direkt in `%APPDATA%` braucht und immer nur in einem Profil läuft.
 - Das Paket aus dem Microsoft Store sollte sich genauso verhalten, wurde aber nicht getestet. Die Anmeldung mit Apple sollte denselben Weg nehmen, wurde aber nicht getestet.
 - Eine Installation, die kein MSIX-Paket ist, wird nicht unterstützt.

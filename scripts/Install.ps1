@@ -40,6 +40,11 @@
 .PARAMETER Frame
     Draw a frame in the profile's colour, with its name, around its windows.
 
+.PARAMETER Board
+    Set up a board in %USERPROFILE%\ClaudeProfiles\board, where the Claude
+    accounts on this PC leave each other ideas and jobs. It adds a Claude Code
+    skill to the .claude folder, so the main app can use the board too.
+
 .PARAMETER NoDesktop
     Create the Start menu shortcuts only.
 #>
@@ -50,6 +55,7 @@ param(
     [string]$ProfileName,
     [switch]$SeparateCode,
     [switch]$Frame,
+    [switch]$Board,
     [switch]$NoDesktop
 )
 
@@ -136,7 +142,29 @@ foreach ($folder in $folders | Where-Object { $_ }) {
     }
 }
 
+if ($Board) {
+    $boardDir = Get-ClaudeBoardDir
+    foreach ($state in 'todo', 'taken', 'done') { New-Item -ItemType Directory -Force -Path (Join-Path $boardDir $state) | Out-Null }
+    $utf8 = New-Object System.Text.UTF8Encoding($false)
+    $skill = [IO.File]::ReadAllText((Join-Path (Split-Path $PSScriptRoot) 'board\SKILL.md'), $utf8).Replace('{{BOARD}}', $boardDir)
+    # The same rules for a chat, which reads the folder but not the skill.
+    [IO.File]::WriteAllText((Join-Path $boardDir 'README.md'), ($skill -replace '(?s)\A---.*?\n---\s+', ''), $utf8)
+    # The main app always uses .claude; this profile may have its own folder.
+    $configDirs = @(Join-Path $env:USERPROFILE '.claude')
+    if ($SeparateCode) { $configDirs += $codeDir }
+    foreach ($c in $configDirs) {
+        $skillDir = Get-ClaudeBoardSkillDir $c
+        New-Item -ItemType Directory -Force -Path $skillDir | Out-Null
+        [IO.File]::WriteAllText((Join-Path $skillDir 'SKILL.md'), $skill, $utf8)
+    }
+    $lnk = $shell.CreateShortcut((Join-Path $folders[0] 'Claude Board.lnk'))
+    $lnk.TargetPath = $boardDir
+    $lnk.Description = 'Shared board of the Claude profiles'
+    $lnk.Save()
+}
+
 Write-Host ''
+if ($Board) { Write-Host "Board: $boardDir" }
 Write-Host "Data folder: $dir"
 if ($SeparateCode) { Write-Host "Claude Code folder: $codeDir" }
 Write-Host "Done. First time: sign out of claude.ai in your default browser, then open '$($p.Name) - Login'."

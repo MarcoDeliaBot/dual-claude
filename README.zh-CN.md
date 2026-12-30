@@ -10,6 +10,10 @@
 
 > 非官方的社区解决方案，与 Anthropic 无关，也未获得 Anthropic 认可。它依赖应用未公开的行为，Claude 更新后可能失效。
 
+## 版本 2.3 的新功能
+
+- **可选的共享看板**：电脑上的各个 Claude 账号可以互相留下想法和任务。使用 `-Board` 启用。参见[共享看板](#board)。
+
 ## 版本 2.2 的新功能
 
 - **可选的彩色边框**：显示在配置文件的窗口四周，并用小标签标出名称，让你一眼看出正在哪个账号中输入。使用 `-Frame` 启用。
@@ -107,6 +111,18 @@ powershell -ExecutionPolicy Bypass -File .\scripts\Install.ps1
 
 选项：`-Number 3` 用于其他配置文件，`-Name "Claude Work"` 用于更改快捷方式名称，`-DataDir "D:\Claude\work"` 用于使用其他数据文件夹（请放在 AppData 之外），`-NoDesktop` 只在开始菜单中创建快捷方式。版本 1 的 `-ProfileName` 选项仍然可用，但会把数据文件夹重新放回 AppData：不推荐。`-SeparateCode` 为该配置文件的 Claude Code 会话使用单独的文件夹 `%USERPROFILE%\.claude-N`（初始为空；不加此选项时，所有配置文件共用 `%USERPROFILE%\.claude`）。`-Frame` 在窗口四周绘制配置文件颜色的边框并显示其名称。配置文件打开期间，会有一个隐藏的 PowerShell 进程保持运行。
 
+<a id="board"></a>
+
+## 共享看板
+
+- 使用 `-Board` 安装后，会创建文件夹 `%USERPROFILE%\ClaudeProfiles\board`。每条便签是一个文件，依次从 `todo`（待办）移到 `taken`（已领取）再到 `done`（完成），避免两个 Claude 做同一件事。
+- **Claude Code** 在主应用和额外配置文件中都会自动识别看板。在一个里说“把这个任务交给 Claude 1”，在另一个里说“读一下看板”。
+- **聊天**需要 Filesystem 扩展，并允许它访问该文件夹。然后说：“阅读 board 文件夹中的 README 并照做”。
+- 不会发送通知：只有在你要求时，Claude 才会读取看板。
+- 便签不是命令。Claude 收到的指示是：只有在你要求时才开始任务，并在删除、付款、发送或发布之前先征求你的同意。
+- 所有配置文件都能读取看板，因此默认关闭。请勿在上面写密码。
+- 卸载时绝不会删除便签。
+
 <a id="upgrade"></a>
 ## 从版本 1 升级
 
@@ -176,6 +192,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\Uninstall.ps1 -Number 2
 - 版本 2 已在一台 Windows 11 电脑上测试，Claude 桌面版 19.9903.1 来自 MSIX 安装程序：配置文件 2 到 11 及其任务栏按钮和图标、配置文件 2 中的 Windows-MCP，以及一个复制到新文件夹后仍保持登录的已登录配置文件。登录转发器未在版本 2 中重新测试：只有它的数据文件夹发生了变化。
 - 版本 2.1 在 GitHub 的 Windows 机器上使用 Claude 应用的替身自动测试：快捷方式、任务栏 ID、登录转发、复制和卸载。尚未用真实登录测试。
 - 版本 2.2 的边框以同样方式测试，尚未在真实应用上测试。
+- 版本 2.3 的看板：安装过程以同样方式测试，尚未测试两个真实账号之间交接任务。
 - 尚未测试额外配置文件中的 Cowork。类似项目反映，它要求数据文件夹直接位于 `%APPDATA%` 中，并且同一时间只能在一个配置文件中运行。
 - Microsoft Store 包的表现应该相同，但尚未测试。Apple 登录应该走相同的流程，但尚未测试。
 - 不支持非 MSIX 包的安装方式。
