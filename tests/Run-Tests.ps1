@@ -36,11 +36,14 @@ $env:APPDATA = "$root\Roaming"
 $env:FAKE_CLAUDE_LOG = $starts
 $env:FAKE_CLAUDE_PKG = $pkgDir
 $env:PSModulePath = (Split-Path $mods) + ';' + $env:PSModulePath
-Set-Content "$mods\Appx.psm1" 'function Get-AppxPackage { param($Name) if ($env:FAKE_CLAUDE_PKG) { [pscustomobject]@{ Version = "19.1.0.0"; InstallLocation = $env:FAKE_CLAUDE_PKG; PackageFamilyName = "Claude_test" } } }'
+$env:FAKE_CLAUDE_VERSION = "$root\version.txt"
+Set-Content $env:FAKE_CLAUDE_VERSION '19.1.0.0'
+Set-Content "$mods\Appx.psm1" 'function Get-AppxPackage { param($Name) if ($env:FAKE_CLAUDE_PKG) { [pscustomobject]@{ Version = (Get-Content $env:FAKE_CLAUDE_VERSION); InstallLocation = $env:FAKE_CLAUDE_PKG; PackageFamilyName = "$($Name)_test" } } }'
 
 Add-Type -AssemblyName System.Drawing
 $bmp = New-Object Drawing.Bitmap(256, 256)
 $bmp.Save("$pkgDir\assets\Square44x44Logo.targetsize-256.png")
+$bmp.Save("$pkgDir\assets\Square44x44Logo.targetsize-256_altform-unplated.png")
 $bmp.Dispose()
 Add-Type -OutputType WindowsApplication -OutputAssembly "$pkgDir\app\Claude.exe" -ReferencedAssemblies System.Windows.Forms, System.Drawing -TypeDefinition @'
 using System; using System.IO; using System.Windows.Forms;
@@ -49,7 +52,7 @@ static class P { [STAThread] static void Main(string[] a) {
     File.WriteAllText(Path.Combine(Environment.GetEnvironmentVariable("FAKE_CLAUDE_LOG"), Guid.NewGuid() + ".txt"),
         string.Join("|", a) + "|config=" + Environment.GetEnvironmentVariable("CLAUDE_CONFIG_DIR"));
     File.WriteAllText(Path.Combine(Environment.GetEnvironmentVariable("FAKE_CLAUDE_LOG"), Guid.NewGuid() + ".name"),
-        "" + Environment.GetEnvironmentVariable("DUAL_CLAUDE_PROFILE"));
+        "" + Environment.GetEnvironmentVariable("DUAL_CLAUDE_PROFILE") + Environment.GetEnvironmentVariable("CODEX_HOME"));
     Application.Run(new Form { Text = "Claude", Width = 800, Height = 600 });
 } }
 '@
@@ -89,7 +92,9 @@ foreach ($f in $skills) {
     Check "board skill: $f" ($text.StartsWith("---") -and $text.Contains("the folder ``$board``") -and -not $text.Contains('{{') -and $text.Contains([string][char]0x767D))
 }
 Check 'board README has the rules, no header' ([IO.File]::ReadAllText("$board\README.md").StartsWith('# Shared board'))
-Check 'board shortcut' ((New-Object -ComObject WScript.Shell).CreateShortcut("$programs\Claude Board.lnk").TargetPath -eq $board)
+Check 'board shortcut' ((New-Object -ComObject WScript.Shell).CreateShortcut("$programs\Claude Board.lnk").Arguments -like '*_board.vbs*')
+Check 'shortcut of the accounts window' (Test-Path "$programs\Dual Claude.lnk")
+Check 'no other PCs in the skill unless asked' (-not [IO.File]::ReadAllText($skills[0]).Contains('Other PCs') -and -not [IO.File]::ReadAllText($skills[0]).Contains('{{'))
 Set-Content -LiteralPath "$board\todo\note.md" 'keep me'
 & "$scripts\Install.ps1" -Number 2 -SeparateCode -Frame -Board | Out-Null
 Check 'installing again keeps the notes' ((Get-Content -LiteralPath "$board\todo\note.md") -eq 'keep me')
@@ -138,6 +143,176 @@ Check 'the window turns the board off, notes stay' (-not (Test-Path -LiteralPath
 $f.Close()
 Remove-Item -LiteralPath $page -Recurse -Force
 & "$scripts\Install.ps1" -Number 2 -SeparateCode -Frame -OtherAIs -ReplyAsPage | Out-Null
+
+# The rules of the board.
+. "$scripts\Board.ps1"
+Get-ChildItem "$board\todo", "$board\taken", "$board\done" -File | Remove-Item
+$n1 = New-BoardNote -Board $board -Title 'Men? <x> della trattoria' -From 'Marco' -For 'Claude 2' -Text 'uno' -CheckBy 'ChatGPT'
+$n2 = New-BoardNote -Board $board -Title 'Men? <x> della trattoria' -From 'Marco' -For 'anyone' -Text 'due'
+Check 'two notes with one title do not overwrite each other' ($n1 -ne $n2 -and (Read-BoardNote (Get-Item -LiteralPath $n1)).Text.Contains('uno'))
+$read = Read-BoardNote (Get-Item -LiteralPath $n1)
+Check 'the note is read back' ($read.Title -eq 'Men? <x> della trattoria' -and $read.For -eq 'Claude 2' -and $read.CheckBy -eq 'ChatGPT' -and $read.State -eq 'todo')
+Check 'who a note is for' ((Test-NoteForMe 'Claude 2' 'Claude 2' 'A') -and (Test-NoteForMe 'Claude 2 on A' 'Claude 2' 'A') -and -not (Test-NoteForMe 'Claude 2 on B' 'Claude 2' 'A') -and (Test-NoteForMe 'chiunque' 'Claude 1') -and -not (Test-NoteForMe 'Claude 20' 'Claude 2') -and (Test-NoteForMe 'ChatGPT or Claude 1' 'Claude 1'))
+Check 'a note moves once' ((Move-BoardNote $n1 'taken') -and -not (Move-BoardNote $n1 'taken'))
+$t1 = "$board\taken\" + (Split-Path $n1 -Leaf)
+(Get-Item -LiteralPath $t1).LastWriteTime = (Get-Date).AddHours(-5)
+[void]@(Restore-StaleNote $board)
+Check 'an old note that was just taken is not given back' ((Test-Path -LiteralPath $t1) -and [IO.File]::ReadAllText($t1).Contains('Taken by: someone'))
+[void]@(Restore-StaleNote $board)
+Check 'a fresh one stays taken' (Test-Path -LiteralPath $t1)
+(Get-Item -LiteralPath $t1).LastWriteTime = (Get-Date).AddHours(-3)
+[void]@(Restore-StaleNote $board)
+Check 'one left half way is free again' ((Test-Path -LiteralPath $n1) -and -not (Test-Path -LiteralPath $t1) -and [IO.File]::ReadAllText($n1).Contains('Back to todo:'))
+
+# Claude Code is told about the notes; the rest of its settings stays.
+$settings = "$root\.claude\settings.json"
+$mine = '{"model":"x","hooks":{"SessionStart":[{"hooks":[{"type":"command","command":"node \"C:\\a b\\x.js\"","timeout":30}]}],"Stop":[{"hooks":[{"type":"command","command":"y & z < EACUTE"}]}]},"permissions":{"allow":["Bash(ls)"],"deny":[]}}'.Replace('EACUTE', [string][char]0xE9)
+[IO.File]::WriteAllText($settings, $mine)
+& "$scripts\Install.ps1" -Number 2 -SeparateCode -Frame -BoardNews | Out-Null
+& "$scripts\Install.ps1" -Number 2 -SeparateCode -Frame -BoardNews | Out-Null
+$j = [IO.File]::ReadAllText($settings) | ConvertFrom-Json
+Check 'the news hook is there once, next to the others' (@($j.hooks.SessionStart).Count -eq 2 -and $j.hooks.SessionStart[0].hooks[0].command -eq 'node "C:\a b\x.js"' -and $j.hooks.Stop[0].hooks[0].command -eq ('y & z < ' + [char]0xE9) -and $j.permissions.allow[0] -eq 'Bash(ls)' -and @($j.permissions.deny).Count -eq 0 -and $j.model -eq 'x')
+Check 'and in the own folder of profile 2' ([IO.File]::ReadAllText("$root\.claude-2\settings.json").Contains('Get-BoardNews.ps1'))
+$hook = $j.hooks.SessionStart[1].hooks[0].command
+$env:DUAL_CLAUDE_PROFILE = 'Claude 2'
+$said = (& cmd.exe /c $hook) -join "`n"
+Check 'the news for Claude 2' ($said -like '*2 note(s) wait for Claude 2*' -and $said -like '*della trattoria*' -and $said -notlike '*<x>*')
+$env:DUAL_CLAUDE_PROFILE = $null
+$said = (& cmd.exe /c $hook) -join "`n"
+Check 'the news for Claude 1' ($said -like '*1 note(s) wait for Claude 1*')
+Write-Host "      $said"
+[IO.File]::WriteAllText("$root\.claude-2\settings.json", '{ broken')
+& "$scripts\Install.ps1" -Number 2 -SeparateCode -Frame -BoardNews:$false 3>&1 | Out-Null
+$j = [IO.File]::ReadAllText($settings) | ConvertFrom-Json
+Check 'the hook goes, the others stay' (@($j.hooks.SessionStart).Count -eq 1 -and @($j.hooks.Stop).Count -eq 1)
+Check 'settings that are not valid are left alone' ([IO.File]::ReadAllText("$root\.claude-2\settings.json") -eq '{ broken')
+Remove-Item -LiteralPath "$root\.claude-2\settings.json"
+
+# A board on a network folder.
+$share = "\\localhost\$($root.Substring(0,1))`$" + $root.Substring(2) + '\shared board'
+& "$scripts\Install.ps1" -Number 2 -SeparateCode -Frame -BoardDir $share | Out-Null
+$text = [IO.File]::ReadAllText($skills[0])
+Check 'the board moves to a network folder, with its notes' ((Get-ClaudeBoardDir) -eq $share -and (Test-Path -LiteralPath "$share\todo\$(Split-Path $n1 -Leaf)") -and -not (Test-Path -LiteralPath $n1))
+Check 'the skill knows the folder and this PC' ($text.Contains($share) -and $text.Contains("on $env:COMPUTERNAME") -and -not [IO.File]::ReadAllText("$share\README.md").Contains($env:COMPUTERNAME))
+$n3 = New-BoardNote -Board $share -Title 'Una sola volta' -From 'x' -For 'anyone' -Text 'z'
+$jobs = 1..6 | ForEach-Object { Start-Job -ArgumentList "$scripts\Board.ps1", $n3 -ScriptBlock { param($f, $n) . $f; Move-BoardNote $n 'taken' } }
+$won = @($jobs | Wait-Job | Receive-Job | Where-Object { $_ }).Count
+Check 'six programs, one takes the note' ($won -eq 1)
+$jobs | Remove-Job
+& "$scripts\Install.ps1" -Number 2 -SeparateCode -Frame -BoardDir '' | Out-Null
+Check 'and back' ((Get-ClaudeBoardDir) -eq $board -and (Test-Path -LiteralPath $n1) -and -not [IO.File]::ReadAllText($skills[0]).Contains('Other PCs'))
+
+# The board window.
+foreach ($lang in 'en-US', 'it-IT', 'es-MX', 'de-DE', 'fr-CA', 'pt-PT', 'zh-TW', 'ja-JP', 'ko-KR') {
+    . "$scripts\Show-Board.ps1" -NoShow -Language $lang
+    Check "board window in $lang" ($ui.add.Content -and $ui.todoHead.Text -match '2$' -and $ui.takenHead.Text -match '1$')
+}
+. "$scripts\Show-Board.ps1" -NoShow -Language it
+$click = { param($b) $b.RaiseEvent((New-Object Windows.RoutedEventArgs([Windows.Controls.Primitives.ButtonBase]::ClickEvent))) }
+$ui.search.Text = 'TRATTORIA'
+Check 'the search finds, also with other capitals' ($ui.todoList.Items.Count -eq 2 -and $ui.takenList.Items.Count -eq 0)
+$ui.search.Text = ''
+& $click $ui.add
+$ui.newTitle.Text = 'Dalla finestra'; $ui.newText.Text = "riga`r`naltra"; $ui.newFor.SelectedItem = 'ChatGPT'; $ui.newCheck.SelectedItem = 'Claude 1'
+& $click $ui.save
+$made = Get-BoardNote $board 'todo' | Where-Object { $_.Title -eq 'Dalla finestra' }
+Check 'the window writes a note' ($made.For -eq 'ChatGPT' -and $made.CheckBy -eq 'Claude 1' -and $made.Text.Contains('altra') -and $ui.todoList.Items.Count -eq 3)
+$ui.takenList.SelectedIndex = 0
+Check 'a click shows the note' ($ui.side.Visibility -eq 'Visible' -and $ui.noteTitle.Text -eq 'Una sola volta' -and $ui.back.Visibility -eq 'Visible')
+& $click $ui.back
+Check 'the window gives a note back' ($ui.takenList.Items.Count -eq 0 -and $ui.todoList.Items.Count -eq 4)
+[void](Move-BoardNote $made.Path 'done')
+Update-Board
+$ui.doneList.SelectedIndex = 0
+& $click $ui.check
+Check 'the window asks for a check' ($ui.newTitle.Text -eq 'Check: Dalla finestra' -and $ui.newText.Text.Contains('\done\'))
+[IO.File]::AppendAllText("$board\done\$(Split-Path $made.Path -Leaf)", "`r`nChecked by: Claude 1, 2026-12-31 08:00: OK`r`n")
+Update-Board
+Check 'a checked note shows it' ($ui.doneList.Items[0].Mark -like '*Controllato')
+$window.Close()
+Get-ChildItem "$board\todo", "$board\taken", "$board\done" -File | Remove-Item
+Set-Content -LiteralPath "$board\todo\note.md" 'keep me'
+
+# A second ChatGPT: own data, own CODEX_HOME, no sign-in shortcut.
+Copy-Item "$pkgDir\app\Claude.exe" "$pkgDir\app\ChatGPT.exe"
+& "$scripts\Install.ps1" -App ChatGPT -Number 2 -NoDesktop | Out-Null
+$gpt = "$root\ClaudeProfiles\chatgpt-2"
+Check 'ChatGPT 2 installed next to Claude 2' ((Test-Path "$programs\ChatGPT 2.lnk") -and -not (Test-Path "$programs\ChatGPT 2 - Login.lnk") -and (Get-InstalledProfile 2).Name -eq 'Claude 2' -and (Get-InstalledProfile 2 ChatGPT).DataDir -eq $gpt)
+Start-Process "$programs\ChatGPT 2.lnk"
+Check 'ChatGPT 2 starts with its own data' (WaitFor { @(Get-ChildItem -LiteralPath $starts -Filter *.name | Where-Object { [IO.File]::ReadAllText($_.FullName) -eq "$gpt\codex" }).Count -eq 1 })
+Check 'ChatGPT 2 is running' (WaitFor { Get-ClaudeProfileProcess $gpt })
+Get-Process ChatGPT -ErrorAction SilentlyContinue | Stop-Process -Force
+& "$scripts\Uninstall.ps1" -App ChatGPT -Number 2 -RemoveProfile | Out-Null
+Check 'ChatGPT 2 removed, Claude 2 kept' (-not (Test-Path "$programs\ChatGPT 2.lnk") -and -not (Test-Path -LiteralPath $gpt) -and (Test-Path "$programs\Claude 2.lnk") -and (Test-Path -LiteralPath $skills[0]))
+
+# Opened again after an update, not after the person closed it.
+& "$scripts\Install.ps1" -Number 30 -NoDesktop -KeepOpen | Out-Null
+$d30 = "$root\ClaudeProfiles\claude-30"
+Start-Process "$programs\Claude 30.lnk"
+Check 'profile 30 starts' (WaitFor { Get-ClaudeProfileProcess $d30 })
+Start-Sleep 8
+Remove-Item $env:FAKE_CLAUDE_VERSION
+Get-ClaudeProfileProcess $d30 | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }
+Start-Sleep 8
+Check 'nothing happens while the update runs' (-not (Get-ClaudeProfileProcess $d30))
+Set-Content $env:FAKE_CLAUDE_VERSION '19.2.0.0'
+Check 'opened again after the update' (WaitFor { Get-ClaudeProfileProcess $d30 } 60)
+Start-Sleep 8
+Get-ClaudeProfileProcess $d30 | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }
+Start-Sleep 25
+Check 'closed by the person: stays closed' (-not (Get-ClaudeProfileProcess $d30))
+& "$scripts\Uninstall.ps1" -Number 30 -RemoveProfile | Out-Null
+
+# Claude Code chats from account 1 to 2, which has its own .claude folder.
+$c1 = "$root\Local\Claude-Data\Claude_test\claude-code-sessions\acc-1\org-1"; $c2 = "$root\ClaudeProfiles\claude-2\claude-code-sessions\acc-2\org-2"
+New-Item -ItemType Directory -Force $c1, $c2, "$root\.claude\projects\p1" | Out-Null
+[IO.File]::WriteAllText("$c1\local_a.json", '{"sessionId":"local_a","cliSessionId":"cli-a","cwd":"C:\\org-1\\x","accountUuid":"acc-1","title":"Ciao","alwaysAllowedReasons":["y"],"remoteMcpServersConfig":[{"k":"secret"}],"gitAnchors":[{"b":1}]}')
+[IO.File]::WriteAllText("$c1\local_old.json", '{"sessionId":"local_old","cliSessionId":"cli-old"}'); (Get-Item "$c1\local_old.json").LastWriteTime = (Get-Date).AddDays(-60)
+Set-Content "$root\.claude\projects\p1\cli-a.jsonl" 'talk'
+$count = @(& "$scripts\Copy-ClaudeCodeChats.ps1" -From 1 -To 2)[-1]
+$chat = [IO.File]::ReadAllText("$c2\local_a.json")
+Check 'the chat is copied, with its conversation' ($count -eq 1 -and $chat.Contains('"Ciao"') -and $chat.Contains('"acc-2"') -and $chat.Contains('C:\\org-1\\x') -and (Test-Path "$root\.claude-2\projects\p1\cli-a.jsonl"))
+Check 'without permissions and connectors' (-not $chat.Contains('secret') -and -not $chat.Contains('alwaysAllowedReasons') -and $chat.Contains('"gitAnchors":[{"b":1}]'))
+Check 'nothing twice, nothing moved' (@(& "$scripts\Copy-ClaudeCodeChats.ps1" -From 1 -To 2)[-1] -eq 0 -and (Test-Path "$c1\local_a.json"))
+
+# Plugins, through the Claude Code that the app brings: here a stand-in for it.
+$cc = "$root\Local\Claude-Data\Claude_test\claude-code\1.0\x"; New-Item -ItemType Directory -Force $cc | Out-Null
+Add-Type -OutputType ConsoleApplication -OutputAssembly "$cc\claude.exe" -TypeDefinition @'
+using System; using System.IO;
+static class C { static int Main(string[] a) {
+    string dir = Path.Combine(Environment.GetEnvironmentVariable("CLAUDE_CONFIG_DIR"), "plugins"); Directory.CreateDirectory(dir);
+    string f = Path.Combine(dir, "installed_plugins.json"), s = File.Exists(f) ? File.ReadAllText(f) : "";
+    Console.Error.WriteLine("progress");
+    if (a[1] == "install") File.WriteAllText(f, s + "\"" + a[2] + "\"");
+    if (a[1] == "uninstall") File.WriteAllText(f, s.Replace("\"" + a[2] + "\"", ""));
+    return 0; } }
+'@
+& "$scripts\Install.ps1" -Number 2 -SeparateCode -Frame -BackgroundPills -WrongOnce | Out-Null
+Check 'plugins installed in both folders' ((Test-ClaudePlugin "$root\.claude" 'background-pills') -and (Test-ClaudePlugin "$root\.claude-2" 'background-pills') -and (Test-ClaudePlugin "$root\.claude" 'wrong-once') -and -not (Test-Path -LiteralPath $wrong))
+& "$scripts\Install.ps1" -Number 2 -SeparateCode -Frame -BackgroundPills:$false -WrongOnce:$false | Out-Null
+Check 'plugins removed again' (-not (Test-ClaudePlugin "$root\.claude" 'background-pills') -and -not (Test-ClaudePlugin "$root\.claude-2" 'wrong-once'))
+[IO.File]::WriteAllText("$root\.claude\plugins\installed_plugins.json", '"background-pills@background-pills"')
+& "$scripts\Install.ps1" -Number 2 -SeparateCode -Frame -BackgroundPills:$false | Out-Null
+Check 'a plugin of the user stays' ((Test-ClaudePlugin "$root\.claude" 'background-pills') -and (Get-ClaudeExtraState "$root\.claude" 'background-pills') -eq 'user')
+Remove-Item "$root\.claude\plugins", "$root\.claude-2\plugins" -Recurse -Force
+
+# The accounts window, from the installed copy: open, remove.
+. "$root\ClaudeProfiles\app\Setup-Window.ps1" -NoShow -Language en; $f = $form
+$f.Show()
+$sel = Find-In $f 'list'
+$sel.SelectedIndex = 1
+Check 'an account that is not installed has no buttons' (-not (Find-In $f 'open').Visible -and (Find-In $f 'go').Text -eq 'Install')
+(Find-In $f 'keep').Checked = $true
+(Find-In $f 'go').PerformClick()
+Check 'the installed copy adds Claude 3' ((Get-InstalledProfile 3).KeepOpen -and (Find-In $f 'open').Visible -and (Find-In $f 'result').Text.StartsWith('Done'))
+(Find-In $f 'remove').PerformClick()
+Check 'one click does not remove' ([bool](Get-InstalledProfile 3))
+(Find-In $f 'remove').PerformClick()
+Check 'the second click removes, the data stays' (-not (Get-InstalledProfile 3) -and (Test-Path -LiteralPath "$root\ClaudeProfiles\claude-3") -and (Get-InstalledProfile 2) -and -not (Find-In $f 'open').Visible)
+$sel.SelectedIndex = 8
+Check 'ChatGPT 2 is in the list' ($sel.Text -eq 'ChatGPT 2' -and -not (Find-In $f 'separate').Enabled)
+$f.Close()
+Remove-Item -LiteralPath "$root\ClaudeProfiles\claude-3" -Recurse -Force
 
 # Setup.cmd passes its options on. The empty input answers its final pause.
 '' | & "$repo\Setup.cmd" -Number 21 -Name "Claude Work" -NoDesktop
@@ -273,6 +448,7 @@ Get-Process claude-desktop -ErrorAction SilentlyContinue | Stop-Process -Force
 & "$scripts\Uninstall.ps1" -Number 20 -RemoveProfile
 Check 'board skill and shortcut removed with the last profile' (-not (Test-Path -LiteralPath $skills[0]) -and -not (Test-Path "$programs\Claude Board.lnk"))
 Check 'extra skills removed with the last profile' (-not (Test-Path -LiteralPath $other) -and -not (Test-Path -LiteralPath $wrong) -and -not (Test-Path -LiteralPath $page))
+Check 'the news hook is gone' (-not [IO.File]::ReadAllText($settings).Contains('Get-BoardNews'))
 Check 'the notes are never deleted' (Test-Path -LiteralPath "$board\todo\note.md")
 Check 'nothing left' (-not (Test-Path "$root\Local\ClaudeSecondary") -and -not (Test-Path -LiteralPath "$root\ClaudeProfiles\app"))
 
