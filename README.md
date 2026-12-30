@@ -11,6 +11,7 @@ Run a **second (or third, ...) Claude desktop app with a different account**, at
 ## What's new in version 2.3
 
 - **Optional shared board**, where the Claude accounts on the PC leave each other ideas and jobs. Turn it on with `-Board`. See [Shared board](#board).
+- **The scripts are now in `%USERPROFILE%\ClaudeProfiles\app`**, outside AppData. Before, an installation started from inside Claude could leave the shortcuts on the old scripts.
 
 ## What's new in version 2.2
 
@@ -188,7 +189,7 @@ Add `-RemoveProfile` to also delete that account's local data (close its window 
 - Version 1 was tested on two machines with Windows 11 (one of them an Insider Preview build) and Google sign-in, both with Claude desktop installed from the MSIX installer (`SignatureKind` `Developer`, version 18.35363 on the first one). On the second machine, a fresh install that only followed this README worked.
 - Version 2 was tested on one machine with Windows 11 and Claude desktop 19.9903.1 from the MSIX installer: profiles 2 to 11 with their taskbar buttons and icons, Windows-MCP in profile 2, and a signed-in profile copied to the new folder, which stayed signed in. The sign-in forwarder was not tested again with version 2: only its data folder changed.
 - Version 2.1 is tested automatically on GitHub's Windows machines with a stand-in for the Claude app: shortcuts, taskbar IDs, sign-in forwarding, copy and uninstall. It has not been tested yet with a real sign-in.
-- The version 2.2 frame is tested the same way. It has not been tested yet on the real app.
+- The version 2.2 frame is tested the same way, and was checked on the real app: Windows 11, Claude desktop 20.10192.1, profile 2.
 - The version 2.3 board: its installation is tested the same way. Two real accounts passing a job to each other has not been tested yet.
 - Cowork in an extra profile has not been tested. Similar projects report that it needs the data folder directly in `%APPDATA%`, and that it runs in one profile at a time.
 - The Microsoft Store package should behave the same, but has not been tested. Apple sign-in should take the same path but has not been tested.

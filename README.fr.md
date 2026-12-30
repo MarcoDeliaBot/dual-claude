@@ -13,6 +13,7 @@ Utilisez une **deuxième (ou troisième, ...) application Claude desktop avec un
 ## Nouveautés de la version 2.3
 
 - **Tableau commun en option**, où les comptes Claude du PC se laissent des idées et des tâches. À activer avec `-Board`. Voir [Tableau commun](#board).
+- **Les scripts sont maintenant dans `%USERPROFILE%\ClaudeProfiles\app`**, hors d'AppData. Avant, une installation lancée depuis Claude pouvait laisser les raccourcis sur les anciens scripts.
 
 ## Nouveautés de la version 2.2
 
@@ -191,7 +192,7 @@ Ajoutez `-RemoveProfile` pour supprimer aussi les données locales de ce compte 
 - La version 1 a été testée sur deux machines sous Windows 11 (dont une avec une build Insider Preview) et connexion Google, toutes deux avec Claude desktop installé via l'installeur MSIX (`SignatureKind` `Developer`, version 18.35363 sur la première). Sur la deuxième machine, une installation neuve faite en suivant uniquement ce README a fonctionné.
 - La version 2 a été testée sur une machine sous Windows 11 avec Claude desktop 19.9903.1 installé via l'installeur MSIX : profils 2 à 11 avec leurs boutons et leurs icônes, Windows-MCP dans le profil 2, et un profil connecté copié dans le nouveau dossier, qui est resté connecté. Le relais de connexion n'a pas été retesté avec la version 2 : seul son dossier de données a changé.
 - La version 2.1 est testée automatiquement sur les machines Windows de GitHub avec un substitut de l'application Claude : raccourcis, identifiants de la barre des tâches, relais de connexion, copie et désinstallation. Elle n'a pas encore été testée avec une vraie connexion.
-- Le cadre de la version 2.2 est testé de la même façon. Il n'a pas encore été testé sur la vraie application.
+- Le cadre de la version 2.2 est testé de la même façon et a été vérifié sur la vraie application : Windows 11, Claude desktop 20.10192.1, profil 2.
 - Le tableau de la version 2.3 : son installation est testée de la même façon. Le passage d'une tâche entre deux vrais comptes n'a pas encore été testé.
 - Cowork dans un profil supplémentaire n'a pas été testé. Des projets similaires signalent qu'il a besoin du dossier de données directement dans `%APPDATA%` et qu'il ne fonctionne que dans un profil à la fois.
 - Le paquet du Microsoft Store devrait se comporter de la même façon, mais n'a pas été testé. La connexion Apple devrait suivre le même chemin, mais n'a pas été testée.
