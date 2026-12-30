@@ -115,16 +115,16 @@ foreach ($p in $others) { [void]$ui.newFor.Items.Add($p); }
 [void]$ui.newCheck.Items.Add($bt.nobody)
 foreach ($p in $others) { [void]$ui.newCheck.Items.Add($p) }
 
-$board = @{ Stamp = ''; Selected = $null; Filling = $false }
+$view = @{ Stamp = ''; Selected = $null; Filling = $false }
 
 function Update-Board([switch]$Force) {
     try { [void]@(Restore-StaleNote $boardPath) } catch { }
     $files = @(foreach ($s in 'todo', 'taken', 'done') { Get-ChildItem -LiteralPath (Join-Path $boardPath $s) -Filter '*.md' -File -ErrorAction SilentlyContinue })
     $query = $ui.search.Text.Trim()
     $stamp = (@($files | ForEach-Object { "$($_.FullName)|$($_.LastWriteTimeUtc.Ticks)" }) -join "`n") + "`n$query"
-    if (-not $Force -and $stamp -eq $board.Stamp) { return }
-    $board.Stamp = $stamp
-    $board.Filling = $true
+    if (-not $Force -and $stamp -eq $view.Stamp) { return }
+    $view.Stamp = $stamp
+    $view.Filling = $true
     $all = @(Get-BoardNote $boardPath)
     foreach ($s in 'todo', 'taken', 'done') {
         $list = @($all | Where-Object { $_.State -eq $s })
@@ -147,17 +147,17 @@ function Update-Board([switch]$Force) {
         $ui["${s}Head"].Text = "$($bt.$s)  $count"
         if ($s -eq 'todo') { $ui.empty.Visibility = if ($count -or $query) { 'Collapsed' } else { 'Visible' } }
     }
-    $board.Filling = $false
-    if ($board.Selected) {
-        $same = $all | Where-Object { (Split-Path $_.Path -Leaf) -eq (Split-Path $board.Selected.Path -Leaf) } | Select-Object -First 1
+    $view.Filling = $false
+    if ($view.Selected) {
+        $same = $all | Where-Object { (Split-Path $_.Path -Leaf) -eq (Split-Path $view.Selected.Path -Leaf) } | Select-Object -First 1
         if ($same) { Show-Note $same } else { Hide-Side }
     }
 }
 
-function Hide-Side { $ui.side.Visibility = 'Collapsed'; $board.Selected = $null; foreach ($s in 'todo', 'taken', 'done') { $ui["${s}List"].SelectedItem = $null } }
+function Hide-Side { $ui.side.Visibility = 'Collapsed'; $view.Selected = $null; foreach ($s in 'todo', 'taken', 'done') { $ui["${s}List"].SelectedItem = $null } }
 
 function Show-Note($Note) {
-    $board.Selected = $Note
+    $view.Selected = $Note
     $ui.noteTitle.Text = $Note.Title
     if ($ui.noteText.Text -ne $Note.Text) { $ui.noteText.Text = ($Note.Text -replace '\A\s*#[^\r\n]*\s*', '') }
     $ui.back.Visibility = if ($Note.State -eq 'taken') { 'Visible' } else { 'Collapsed' }
@@ -166,7 +166,7 @@ function Show-Note($Note) {
 }
 
 function Show-NewNote([string]$Title, [string]$Text, [string]$For) {
-    $board.Selected = $null
+    $view.Selected = $null
     $ui.newTitle.Text = $Title; $ui.newText.Text = $Text
     $ui.newFor.SelectedItem = if ($For) { $For } elseif ($people.Count -gt 1) { $people[1] } else { 'ChatGPT' }
     $ui.newCheck.SelectedIndex = 0
@@ -177,7 +177,7 @@ function Show-NewNote([string]$Title, [string]$Text, [string]$For) {
 foreach ($s in 'todo', 'taken', 'done') {
     $ui["${s}List"].Add_SelectionChanged({
         param($sender, $e)
-        if ($board.Filling -or -not $sender.SelectedItem) { return }
+        if ($view.Filling -or -not $sender.SelectedItem) { return }
         foreach ($o in 'todo', 'taken', 'done') { if ($ui["${o}List"] -ne $sender) { $ui["${o}List"].SelectedItem = $null } }
         Show-Note $sender.SelectedItem.Note
     })
@@ -188,7 +188,7 @@ $ui.closeNew.Add_Click({ Hide-Side })
 $ui.folder.Add_Click({ Start-Process explorer.exe "`"$boardPath`"" })
 $ui.add.Add_Click({ Show-NewNote })
 $ui.back.Add_Click({
-    $n = $board.Selected
+    $n = $view.Selected
     if ($n -and (Move-BoardNote $n.Path 'todo')) {
         $path = Join-Path $boardPath ('todo\' + (Split-Path $n.Path -Leaf))
         [IO.File]::AppendAllText($path, "`r`nBack to todo: $((Get-Date).ToString('yyyy-MM-dd HH:mm')), given back by hand. Look at what is already done before you start.`r`n", $BoardUtf8)
@@ -196,7 +196,7 @@ $ui.back.Add_Click({
     Update-Board -Force
 })
 $ui.check.Add_Click({
-    $n = $board.Selected
+    $n = $view.Selected
     if (-not $n) { return }
     # Preferably another kind of AI than the one that did the work.
     $for = if ($n.TakenBy -match 'ChatGPT|Codex') { 'Claude 1' } else { 'ChatGPT' }
