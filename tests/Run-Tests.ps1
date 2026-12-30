@@ -126,6 +126,9 @@ $frame = @([W]::Frames())[0]
 Check 'the frame belongs to the window' ($frame -and [W]::GetWindow($frame, 4) -eq $win)
 [void][W]::MoveWindow($win, 120, 80, 640, 480, $true)
 Check 'the frame follows the window' (WaitFor { [Math]::Abs([W]::Width($frame) - 640) -le 20 -and [Math]::Abs([W]::Left($frame) - 120) -le 12 } 5)
+# Nothing else may cover it: move the window of profile 20 away.
+$win20 = [ClaudeTaskbar]::WindowsOf([uint32[]]@(Get-ClaudeProfileProcess $d20 | ForEach-Object { $_.ProcessId }))[0]
+[void][W]::ShowWindow($win20, 6)
 # What is really on the screen: colour on the edges and on the tab, the app inside.
 Start-Sleep 1
 $fl = [W]::Left($frame); $ft = [W]::Top($frame); $fw = [W]::Width($frame); $fh = [W]::Height($frame)
@@ -133,6 +136,8 @@ $shot = New-Object Drawing.Bitmap($fw, $fh)
 $gfx = [Drawing.Graphics]::FromImage($shot); $gfx.CopyFromScreen($fl, $ft, 0, 0, $shot.Size); $gfx.Dispose()
 function Test-Blue($X, $Y) { $c = $shot.GetPixel($X, $Y); $c.R -eq 0x57 -and $c.G -eq 0x77 -and $c.B -eq 0xD9 }
 $mid = [int]($fh / 2)
+$sides = [ordered]@{ left = @(1, $mid); right = @(($fw - 2), $mid); top = @(60, 1); bottom = @(60, ($fh - 2)) }
+Write-Host ('      ' + (($sides.Keys | ForEach-Object { "$_ $($shot.GetPixel($sides[$_][0], $sides[$_][1]).Name)" }) -join ', ') + ", frame at $fl,$ft")
 Check 'the frame is blue on all four sides' ((Test-Blue 1 $mid) -and (Test-Blue ($fw - 2) $mid) -and (Test-Blue 60 1) -and (Test-Blue 60 ($fh - 2)))
 Check 'the app shows inside the frame' (-not (Test-Blue 6 $mid) -and -not (Test-Blue ([int]($fw / 2)) $mid))
 $row = 0..($fw - 1) | ForEach-Object { $shot.GetPixel($_, 10) }
