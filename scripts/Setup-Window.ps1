@@ -11,7 +11,7 @@
     Language of the texts, for example "it". Default: the language of Windows.
 
 .PARAMETER NoShow
-    Return the window instead of showing it. For the tests.
+    Do not show the window. For the tests, which dot-source this script.
 #>
 param(
     [string]$Language = (Get-UICulture).Name,
@@ -58,6 +58,7 @@ $form.AutoScroll = $true
 # A small screen: the window scrolls instead of hiding the button.
 $form.MaximumSize = New-Object Drawing.Size(0, [Windows.Forms.Screen]::PrimaryScreen.WorkingArea.Height)
 
+$installer = Join-Path $PSScriptRoot 'Install.ps1'
 $body = New-Object Windows.Forms.FlowLayoutPanel
 $body.FlowDirection = 'TopDown'
 $body.WrapContents = $false
@@ -159,7 +160,7 @@ $go.Add_Click({
     $result.Visible = $true
     $form.Refresh()
     try {
-        $out = @(& (Join-Path $PSScriptRoot 'Install.ps1') @options 3>&1 6>&1)
+        $out = @(& $installer @options 3>&1 6>&1)
         $out | ForEach-Object { Write-Host "$_" }
         $name = if ($have) { $have.Name } else { "Claude $number" }
         $text = $(if ($have) { $t.updated } else { $t.installed }).Replace('{name}', $name)
@@ -179,5 +180,4 @@ $go.Add_Click({
     $form.ScrollControlIntoView($result)
 })
 
-if ($NoShow) { return $form }
-[void]$form.ShowDialog()
+if (-not $NoShow) { [void]$form.ShowDialog() }

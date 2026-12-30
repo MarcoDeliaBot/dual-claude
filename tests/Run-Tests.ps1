@@ -112,22 +112,15 @@ Check 'turned off for both folders' (-not (Test-Path -LiteralPath $other) -and -
 Check 'the board stays' (Test-Path -LiteralPath $skills[0])
 Check 'a skill of the user is not removed' ((Get-Content "$page\SKILL.md") -eq 'mine')
 
-# The window. The runner has Python, so its warning is not tested here.
-$shots = Join-Path $env:RUNNER_TEMP 'shots'; New-Item -ItemType Directory -Force $shots | Out-Null
-function Save-Window($Form, $Name) {
-    [Windows.Forms.Application]::DoEvents()
-    $b = New-Object Drawing.Bitmap($Form.Width, $Form.Height)
-    $Form.DrawToBitmap($b, (New-Object Drawing.Rectangle(0, 0, $Form.Width, $Form.Height)))
-    $b.Save("$shots\$Name.png"); $b.Dispose()
-}
+# The window, dot-sourced so that its buttons still work here. The runner has Python, so its warning is not tested here.
 function Find-In($Form, $Name) { $Form.Controls.Find($Name, $true)[0] }
 foreach ($lang in 'en-US', 'it-IT', 'es-MX', 'de-DE', 'fr-CA', 'pt-PT', 'zh-TW', 'ja-JP', 'ko-KR', 'pl-PL') {
-    $f = & "$scripts\Setup-Window.ps1" -NoShow -Language $lang
-    $f.Show(); Save-Window $f $lang
+    . "$scripts\Setup-Window.ps1" -NoShow -Language $lang; $f = $form
+    $f.Show()
     Check "window in $lang" ((Find-In $f 'go').Text.Length -gt 1 -and (Find-In $f 'frame').Checked -and (Find-In $f 'separate').Checked -and (Find-In $f 'board').Checked -and -not (Find-In $f 'others').Checked)
     $f.Close()
 }
-$f = & "$scripts\Setup-Window.ps1" -NoShow -Language it
+. "$scripts\Setup-Window.ps1" -NoShow -Language it; $f = $form
 $f.Show()
 Check 'the window leaves the skill of the user alone' (-not (Find-In $f 'page').Enabled -and (Find-In $f 'page').Checked)
 (Find-In $f 'board').Checked = $false
@@ -135,7 +128,6 @@ Check 'the window leaves the skill of the user alone' (-not (Find-In $f 'page').
 Check 'other AIs turn the board on' ((Find-In $f 'board').Checked)
 (Find-In $f 'wrong').Checked = $true
 (Find-In $f 'go').PerformClick()
-Save-Window $f 'result'
 Write-Host "      $((Find-In $f 'result').Text)"
 Check 'the window installs' ((Test-Path -LiteralPath $other) -and (Test-Path -LiteralPath $wrong) -and (Test-Path -LiteralPath $wrong2) -and (Find-In $f 'result').Text.StartsWith('Salvato'))
 $now = Get-InstalledProfile 2
