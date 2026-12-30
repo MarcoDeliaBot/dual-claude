@@ -14,8 +14,8 @@
 
 ## 版本 2.4 的新功能
 
-- **安装窗口。**双击 `Setup.cmd`，勾选需要的功能，然后点击“安装”。再次打开即可启用或关闭某项功能。支持本指南的九种语言。
-- **其他 AI 也能使用看板。**经你允许后，电脑上的 Codex、Cursor 等 AI 也可以读写便签。参见[共享看板](#board)。
+- **安装窗口**：双击 `Setup.cmd`，勾选需要的功能，然后点击“安装”。再次打开即可启用或关闭某项功能。支持本指南的九种语言。
+- **其他 AI 也能使用看板**：经你允许后，电脑上的 Codex、Cursor 等 AI 也可以读写便签。参见[共享看板](#board)。
 - **两个可选技能**，由你的所有账号共用：[wrong-once](https://github.com/MarcoDeliaBot/wrong-once) 记录项目中已经犯过的错误，[reply-as-page](https://github.com/MarcoDeliaBot/reply-as-page) 用页面回答。默认关闭。
 
 ## 版本 2.3 的新功能
