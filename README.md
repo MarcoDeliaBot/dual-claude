@@ -10,6 +10,17 @@ Run a **second (or third, ...) Claude desktop app with a different account**, at
 
 ![One PC. Two Claudes.](docs/images/overview.en.webp)
 
+## What's new in version 2.5
+
+- **Accounts window.** The *Dual Claude* shortcut shows every account on the PC: open it, sign in, change its options or remove it.
+- **Board window.** The *Claude Board* shortcut shows the notes in three columns. You can write one, search them all, or give a job back.
+- **Claude Code tells you about new notes** at the start of a session, if you tick it. A job left half way becomes free again after two hours, and a second AI can check a finished job.
+- **The board can be on several PCs**, in a folder that all of them see.
+- **A second ChatGPT app** with its own account, with `-App ChatGPT`.
+- **Reopening after an update** of Claude, and **copying Claude Code chats** from the main account to another one.
+- **[background-pills](https://github.com/MarcoDeliaBot/claude-code-background-pills)** as an option: a row in Claude Code shows the work in the background. wrong-once is now installed as a plugin when Git is on the PC, so it can also stop Claude.
+- **macOS and Linux**, experimental. See [macOS and Linux](#mac-linux).
+
 ## What's new in version 2.4
 
 - **Installation window.** Double-click `Setup.cmd`, tick what you want and press Install. Open it again to turn something on or off. It speaks the nine languages of this guide.
@@ -116,7 +127,7 @@ For a third account, run it again with `-Number 3`: you get **Claude 3** and **C
 | 4 | `%USERPROFILE%\ClaudeProfiles\claude-4` | purple |
 | 5 and more | `%USERPROFILE%\ClaudeProfiles\claude-N` | grey |
 
-Options: `-Number 3` for another profile, `-Name "Claude Work"` to change the shortcut name, `-DataDir "D:\Claude\work"` to use another data folder (keep it outside AppData), `-NoDesktop` for the Start menu only. The version 1 option `-ProfileName` still works but puts the data folder in AppData again: not recommended. `-SeparateCode` gives the Claude Code sessions of this profile their own folder, `%USERPROFILE%\.claude-N` (it starts empty; without it all profiles share `%USERPROFILE%\.claude`). `-Frame` draws a frame in the profile's colour, with its name, around its windows. It keeps one hidden PowerShell process running while the profile is open. `-Board`, `-OtherAIs`, `-WrongOnce` and `-ReplyAsPage` turn on the board, the board for other AIs and the two skills for all your accounts. Leave one out and it stays as it is; `-WrongOnce:$false` turns it off. A skill that you installed yourself is never replaced or removed. wrong-once needs Python 3.9 or later; to have it also stop the agent automatically, install its plugin instead, as its page explains.
+Options: `-Number 3` for another profile, `-Name "Claude Work"` to change the shortcut name, `-DataDir "D:\Claude\work"` to use another data folder (keep it outside AppData), `-NoDesktop` for the Start menu only. The version 1 option `-ProfileName` still works but puts the data folder in AppData again: not recommended. `-SeparateCode` gives the Claude Code sessions of this profile their own folder, `%USERPROFILE%\.claude-N` (it starts empty; without it all profiles share `%USERPROFILE%\.claude`). `-Frame` draws a frame in the profile's colour, with its name, around its windows. It keeps one hidden PowerShell process running while the profile is open. `-Board`, `-OtherAIs`, `-WrongOnce` and `-ReplyAsPage` turn on the board, the board for other AIs and the two skills for all your accounts. Leave one out and it stays as it is; `-WrongOnce:$false` turns it off. A skill that you installed yourself is never replaced or removed. `-BoardNews` makes Claude Code tell you which notes wait, `-BoardDir "Z:\board"` puts the board in another folder, `-KeepOpen` opens the profile again after an update of the app, `-BackgroundPills` adds that plugin, and `-App ChatGPT` sets up a second ChatGPT app instead of Claude. wrong-once needs Python 3.9 or later. With Git on the PC it is installed as a plugin and can also stop Claude; without Git only its instructions are copied.
 
 <a id="board"></a>
 
@@ -128,10 +139,26 @@ Options: `-Number 3` for another profile, `-Name "Claude Work"` to change the sh
 - **Claude Code** knows the board by itself, in your main app and in the extra profiles. Say *"pass this job to Claude 1"* in one, then *"read the board"* in the other.
 - **A chat** needs the Filesystem extension with access to that folder. Then say: *"read the README in the board folder and follow it"*.
 - **ChatGPT, Cursor and other AIs** can use the board too, with `-OtherAIs`. It adds the instructions to `%USERPROFILE%\.agents\skills`, the folder that these apps read. In the ChatGPT desktop app, choose **Codex** at the top left and say *"use dual-claude-board: read the board"*. Its ordinary chats can read the board but not write on it. It may ask for permission to write in the folder. What an AI reads goes to the company that runs it. ChatGPT in the browser cannot read a folder on your PC.
-- Nobody is notified: a Claude reads the board when you ask.
+- With *Claude Code tells you about new notes* (`-BoardNews`), Claude Code says which notes wait when a session starts. Otherwise nobody is notified: an AI reads the board when you ask.
+- The *Claude Board* shortcut opens the board in a window, without asking any AI.
+- A job that was taken and shows no progress for two hours becomes free again. Its note keeps what was already done.
+- To have a job checked, write in the note who checks it. The second AI looks at the work itself and writes what it found.
+- **More PCs:** put the board in a folder that all of them see (network, OneDrive, Dropbox) and choose the same one on each. With a synced folder, let it finish syncing before another PC takes the same note.
 - A note is not an order. Claude is told to start a job only when you ask, and to check with you before it deletes, pays, sends or publishes.
 - Every profile can read the board, so it is off by default. Do not write passwords on it.
 - Uninstalling never deletes the notes.
+
+<a id="mac-linux"></a>
+
+## macOS and Linux (experimental)
+
+Run this from the main folder:
+
+```bash
+bash mac-linux/dual-claude.sh add 2
+```
+
+It opens Claude with its own data folder in `~/ClaudeProfiles`, and makes a launcher. The board works here too. There is no window, coloured frame or sign-in helper: if the sign-in opens the wrong window, quit your main Claude, sign in to the other account, then open the main one again.
 
 ## Upgrade from version 1
 
@@ -205,6 +232,7 @@ Add `-RemoveProfile` to also delete that account's local data (close its window 
 - The version 2.2 frame is tested the same way, and was checked on the real app: Windows 11, Claude desktop 20.10192.1, profile 2.
 - The version 2.3 board: its installation is tested the same way. Two real accounts passed a job and the answer to each other, from chats with the Windows-MCP extension (Windows 11, Claude desktop 20.10192.1). It has not been tested yet in Claude Code sessions.
 - Version 2.4: the window and its choices are tested the same way, and the window was looked at on Windows 11. The ChatGPT desktop app (26.1215, switched to Codex) and Codex CLI 0.160.1 each took a note from Claude, did the job and left an answer. Cursor and other AIs have not been tested.
+- Version 2.5: every new function is tested the same way. On a real PC (Windows 11) these were checked: the notice of new notes with Claude Code 2.1.358, a check by a second AI (Codex CLI 0.180 found a mistake left on purpose), installing and removing background-pills, both windows, and a second ChatGPT app next to the first, up to its opening. Not yet tested on real data: signing in to that second ChatGPT, reopening after a real update, copied chats opened in the other account, and a board shared by two PCs. The macOS and Linux script was only tested with a stand-in for the app.
 - Cowork in an extra profile has not been tested. Similar projects report that it needs the data folder directly in `%APPDATA%`, and that it runs in one profile at a time.
 - The Microsoft Store package should behave the same, but has not been tested. Apple sign-in should take the same path but has not been tested.
 - An installation that is not an MSIX package is not supported.

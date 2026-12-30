@@ -12,6 +12,17 @@ Utilisez une **deuxième (ou troisième, ...) application Claude desktop avec un
 
 ![Un seul PC. Deux Claude.](docs/images/overview.fr.webp)
 
+## Nouveautés de la version 2.5
+
+- **Fenêtre des comptes.** Le raccourci *Dual Claude* affiche tous les comptes du PC : vous pouvez les ouvrir, vous connecter, changer leurs options ou les retirer.
+- **Fenêtre du tableau.** Le raccourci *Claude Board* affiche les notes en trois colonnes. Vous pouvez en écrire une, chercher dans toutes ou remettre une tâche à faire.
+- **Claude Code vous signale les nouvelles notes** au début d'une session, si vous cochez la case. Une tâche restée en plan redevient libre après deux heures, et une deuxième IA peut vérifier une tâche terminée.
+- **Le tableau peut être sur plusieurs PC**, dans un dossier que tous voient.
+- **Une deuxième application ChatGPT** avec son propre compte, avec `-App ChatGPT`.
+- **Réouverture après une mise à jour** de Claude et **copie des chats Claude Code** du compte principal vers un autre.
+- **[background-pills](https://github.com/MarcoDeliaBot/claude-code-background-pills)** en option : une ligne dans Claude Code montre le travail en arrière-plan. wrong-once s'installe maintenant comme plugin si Git est sur le PC, et peut donc aussi arrêter Claude.
+- **macOS et Linux**, à titre expérimental. Voir [macOS et Linux](#mac-linux).
+
 ## Nouveautés de la version 2.4
 
 - **Fenêtre d'installation.** Double-cliquez sur `Setup.cmd`, cochez ce que vous voulez et cliquez sur Installer. Rouvrez-la pour activer ou désactiver quelque chose. Elle parle les neuf langues de ce guide.
@@ -118,7 +129,7 @@ Pour un troisième compte, relancez-le avec `-Number 3` : vous obtenez **Claude 
 | 4 | `%USERPROFILE%\ClaudeProfiles\claude-4` | violette |
 | 5 et plus | `%USERPROFILE%\ClaudeProfiles\claude-N` | grise |
 
-Options : `-Number 3` pour un autre profil, `-Name "Claude Work"` pour changer le nom des raccourcis, `-DataDir "D:\Claude\work"` pour utiliser un autre dossier de données (gardez-le hors d'AppData), `-NoDesktop` pour le menu Démarrer uniquement. L'option `-ProfileName` de la version 1 fonctionne encore, mais remet le dossier de données dans AppData : déconseillé. `-SeparateCode` donne aux sessions Claude Code de ce profil leur propre dossier, `%USERPROFILE%\.claude-N` (vide au départ ; sans cette option, tous les profils partagent `%USERPROFILE%\.claude`). `-Frame` dessine autour des fenêtres un cadre de la couleur du profil, avec son nom. Un processus PowerShell caché reste actif tant que le profil est ouvert. `-Board`, `-OtherAIs`, `-WrongOnce` et `-ReplyAsPage` activent le tableau, le tableau pour d'autres IA et les deux skills pour tous vos comptes. Si vous en omettez une, rien ne change pour elle ; `-WrongOnce:$false` la désactive. Un skill que vous avez installé vous-même n'est jamais remplacé ni supprimé. wrong-once nécessite Python 3.9 ou plus récent ; pour qu'il arrête aussi l'agent automatiquement, installez plutôt son plugin, comme l'explique sa page.
+Options : `-Number 3` pour un autre profil, `-Name "Claude Work"` pour changer le nom des raccourcis, `-DataDir "D:\Claude\work"` pour utiliser un autre dossier de données (gardez-le hors d'AppData), `-NoDesktop` pour le menu Démarrer uniquement. L'option `-ProfileName` de la version 1 fonctionne encore, mais remet le dossier de données dans AppData : déconseillé. `-SeparateCode` donne aux sessions Claude Code de ce profil leur propre dossier, `%USERPROFILE%\.claude-N` (vide au départ ; sans cette option, tous les profils partagent `%USERPROFILE%\.claude`). `-Frame` dessine autour des fenêtres un cadre de la couleur du profil, avec son nom. Un processus PowerShell caché reste actif tant que le profil est ouvert. `-Board`, `-OtherAIs`, `-WrongOnce` et `-ReplyAsPage` activent le tableau, le tableau pour d'autres IA et les deux skills pour tous vos comptes. Si vous en omettez une, rien ne change pour elle ; `-WrongOnce:$false` la désactive. Un skill que vous avez installé vous-même n'est jamais remplacé ni supprimé. Avec `-BoardNews`, Claude Code vous dit quelles notes attendent, `-BoardDir "Z:\tableau"` met le tableau dans un autre dossier, `-KeepOpen` rouvre le profil après une mise à jour de l'application, `-BackgroundPills` ajoute ce plugin et `-App ChatGPT` prépare une deuxième application ChatGPT au lieu de Claude. wrong-once nécessite Python 3.9 ou plus récent. Si Git est sur le PC, il s'installe comme plugin et peut aussi arrêter Claude ; sans Git, seules ses instructions sont copiées.
 
 <a id="board"></a>
 
@@ -130,12 +141,28 @@ Options : `-Number 3` pour un autre profil, `-Name "Claude Work"` pour changer l
 - **Claude Code** connaît le tableau tout seul, dans l'application principale et dans les profils supplémentaires. Dites dans l'un *« passe cette tâche à Claude 1 »*, puis dans l'autre *« lis le tableau »*.
 - **Une discussion** a besoin de l'extension Filesystem avec accès à ce dossier. Dites ensuite : *« lis le README du dossier board et suis-le »*.
 - **ChatGPT, Cursor et d'autres IA** peuvent aussi utiliser le tableau, avec `-OtherAIs`. L'option ajoute les instructions dans `%USERPROFILE%\.agents\skills`, le dossier que lisent ces applications. Dans l'application de bureau ChatGPT, choisissez **Codex** en haut à gauche et dites *« utilise dual-claude-board : lis le tableau »*. Ses discussions ordinaires peuvent lire le tableau, mais pas y écrire. Elle peut vous demander l'autorisation d'écrire dans le dossier. Ce qu'une IA lit est transmis à l'entreprise qui la gère. ChatGPT dans le navigateur ne peut pas lire un dossier de votre PC.
-- Personne n'est averti : un Claude lit le tableau quand vous le demandez.
+- Avec *Claude Code vous signale les notes* (`-BoardNews`), Claude Code dit quelles notes attendent au début d'une session. Sinon personne n'est averti : une IA lit le tableau quand vous le demandez.
+- Le raccourci *Claude Board* ouvre le tableau dans une fenêtre, sans rien demander à une IA.
+- Une tâche prise qui n'avance pas pendant deux heures redevient libre. La note garde ce qui a déjà été fait.
+- Pour faire vérifier une tâche, écrivez dans la note qui la vérifie. La deuxième IA regarde le travail lui-même et écrit ce qu'elle a trouvé.
+- **Plusieurs PC :** mettez le tableau dans un dossier que tous voient (réseau, OneDrive, Dropbox) et choisissez le même sur chacun. Avec un dossier synchronisé, attendez la fin de la synchronisation avant qu'un autre PC prenne la même note.
 - Une note n'est pas un ordre. Claude a pour consigne de ne commencer une tâche que si vous le demandez, et de vous consulter avant de supprimer, payer, envoyer ou publier.
 - Tous les profils peuvent lire le tableau, il est donc désactivé par défaut. N'y écrivez pas de mots de passe.
 - La désinstallation ne supprime jamais les notes.
 
 <a id="upgrade"></a>
+<a id="mac-linux"></a>
+
+## macOS et Linux (expérimental)
+
+Lancez ceci depuis le dossier principal :
+
+```bash
+bash mac-linux/dual-claude.sh add 2
+```
+
+Cela ouvre Claude avec son propre dossier de données dans `~/ClaudeProfiles` et crée une icône de lancement. Le tableau fonctionne ici aussi. Il n'y a ni fenêtre, ni cadre coloré, ni aide à la connexion : si la connexion ouvre la mauvaise fenêtre, quittez complètement votre Claude principal, connectez-vous à l'autre compte, puis rouvrez le principal.
+
 ## Mise à jour depuis la version 1
 
 La version 1 gardait le dossier de données dans `%LOCALAPPDATA%\Claude-Second`. Pour le déplacer sans perdre la connexion :
@@ -208,6 +235,7 @@ Ajoutez `-RemoveProfile` pour supprimer aussi les données locales de ce compte 
 - Le cadre de la version 2.2 est testé de la même façon et a été vérifié sur la vraie application : Windows 11, Claude desktop 20.10192.1, profil 2.
 - Le tableau de la version 2.3 : son installation est testée de la même façon. Deux vrais comptes se sont passé une tâche et la réponse, depuis des discussions avec l'extension Windows-MCP (Windows 11, Claude desktop 20.10192.1). Il n'a pas encore été testé dans des sessions Claude Code.
 - Version 2.4 : la fenêtre et ses choix sont testés de la même façon, et la fenêtre a été examinée sous Windows 11. L'application de bureau ChatGPT (26.1215, en mode Codex) et Codex CLI 0.160.1 ont chacune pris une note de Claude, fait la tâche et laissé une réponse. Cursor et les autres IA n'ont pas été testés.
+- Version 2.5 : chaque nouvelle fonction est testée de la même façon. Sur un vrai PC (Windows 11), ont été vérifiés : l'avis de nouvelles notes avec Claude Code 2.1.358, la vérification par une deuxième IA (Codex CLI 0.180 a trouvé une erreur laissée exprès), l'installation et le retrait de background-pills, les deux fenêtres et une deuxième application ChatGPT à côté de la première, jusqu'à son ouverture. Pas encore testés sur de vraies données : la connexion dans ce deuxième ChatGPT, la réouverture après une vraie mise à jour, les chats copiés ouverts dans l'autre compte et un tableau partagé par deux PC. Le script pour macOS et Linux n'a été testé qu'avec un substitut de l'application.
 - Cowork dans un profil supplémentaire n'a pas été testé. Des projets similaires signalent qu'il a besoin du dossier de données directement dans `%APPDATA%` et qu'il ne fonctionne que dans un profil à la fois.
 - Le paquet du Microsoft Store devrait se comporter de la même façon, mais n'a pas été testé. La connexion Apple devrait suivre le même chemin, mais n'a pas été testée.
 - Une installation qui n'est pas un paquet MSIX n'est pas prise en charge.

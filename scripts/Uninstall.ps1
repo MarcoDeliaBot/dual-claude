@@ -15,6 +15,9 @@
 .PARAMETER ProfileName
     Version 1 option: data folder name under %LOCALAPPDATA%.
 
+.PARAMETER App
+    Claude (default) or ChatGPT.
+
 .PARAMETER RemoveProfile
     Also delete the profile's data folder (its sign-in, settings and local
     data). Close its Claude window first, also in the notification area.
@@ -25,12 +28,13 @@ param(
     [string]$Name,
     [string]$DataDir,
     [string]$ProfileName,
+    [ValidateSet('Claude', 'ChatGPT')][string]$App = 'Claude',
     [switch]$RemoveProfile
 )
 
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'ClaudeProfiles.ps1')
-$p = Resolve-ClaudeProfile -Number $Number -Name $Name -DataDir $DataDir -ProfileName $ProfileName
+$p = Resolve-ClaudeProfile -App $App -Number $Number -Name $Name -DataDir $DataDir -ProfileName $ProfileName
 
 foreach ($folder in [Environment]::GetFolderPath('Programs'), [Environment]::GetFolderPath('Desktop')) {
     if (-not $folder) { continue }
@@ -49,11 +53,13 @@ foreach ($dir in $installDirs) {
 }
 if (Test-Path $p.Icon) { Remove-Item $p.Icon -Force }
 # Remove the scripts only when no other installed name still uses them.
-$lastOne = -not ($installDirs | ForEach-Object { Get-ChildItem -LiteralPath $_ -Filter '*.vbs' })
+$lastOne = -not ($installDirs | ForEach-Object { Get-ChildItem -LiteralPath $_ -Filter '*.vbs' | Where-Object { -not $_.Name.StartsWith('_') } })
 # The board and the extra skills: this profile's own copy, and the shared one with the last profile.
-$configDirs = @(Join-Path $env:USERPROFILE ".claude-$($p.Number)")
+$configDirs = @()
+if ($App -eq 'Claude') { $configDirs += Join-Path $env:USERPROFILE ".claude-$($p.Number)" }
 if ($lastOne) { $configDirs += (Join-Path $env:USERPROFILE '.claude'), (Get-OtherAIsDir) }
 foreach ($c in $configDirs) {
+    if ($c -ne (Get-OtherAIsDir)) { Set-ClaudeBoardHook $c $false }
     foreach ($extra in $ClaudeExtras) { Remove-ClaudeExtra $c $extra }
     $skillDir = Get-ClaudeBoardSkillDir $c
     if (Test-Path -LiteralPath $skillDir) { Remove-Item -LiteralPath $skillDir -Recurse -Force; Write-Host "Removed: $skillDir" }
@@ -61,12 +67,17 @@ foreach ($c in $configDirs) {
 if ($lastOne) {
     $programs = [Environment]::GetFolderPath('Programs')
     if ($programs) {
-        $path = Join-Path $programs 'Claude Board.lnk'
-        if (Test-Path -LiteralPath $path) { Remove-Item -LiteralPath $path -Force; Write-Host "Removed: $path" }
+        foreach ($file in 'Claude Board.lnk', 'Dual Claude.lnk') {
+            $path = Join-Path $programs $file
+            if (Test-Path -LiteralPath $path) { Remove-Item -LiteralPath $path -Force; Write-Host "Removed: $path" }
+        }
     }
     if (Test-Path -LiteralPath (Get-ClaudeBoardDir)) { Write-Host "The board notes were not deleted: $(Get-ClaudeBoardDir)" }
+    if (Test-Path -LiteralPath (Get-ClaudeBoardFile)) { Remove-Item -LiteralPath (Get-ClaudeBoardFile) -Force }
 }
 if ($lastOne) {
+    $toolIcon = Join-Path (Get-ClaudeIconDir) 'dual-claude.ico'
+    if (Test-Path -LiteralPath $toolIcon) { Remove-Item -LiteralPath $toolIcon -Force }
     foreach ($dir in $installDirs) { Remove-Item -LiteralPath $dir -Recurse -Force; Write-Host "Removed: $dir" }
 }
 

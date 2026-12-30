@@ -12,6 +12,17 @@ Usa una **segunda (o tercera, ...) app de Claude desktop con otra cuenta**, a la
 
 ![Un solo PC. Dos Claude.](docs/images/overview.es.webp)
 
+## Novedades de la versión 2.5
+
+- **Ventana de cuentas.** El acceso directo *Dual Claude* muestra todas las cuentas del PC: puedes abrirlas, iniciar sesión, cambiar sus opciones o quitarlas.
+- **Ventana de la pizarra.** El acceso directo *Claude Board* muestra las notas en tres columnas. Puedes escribir una, buscar en todas o devolver un trabajo a los pendientes.
+- **Claude Code te avisa de las notas nuevas** al empezar una sesión, si marcas la casilla. Un trabajo que se quedó a medias vuelve a estar libre a las dos horas, y una segunda IA puede revisar un trabajo terminado.
+- **La pizarra puede estar en varios PC**, en una carpeta que todos vean.
+- **Una segunda aplicación de ChatGPT** con su propia cuenta, con `-App ChatGPT`.
+- **Reapertura tras una actualización** de Claude y **copia de los chats de Claude Code** de la cuenta principal a otra.
+- **[background-pills](https://github.com/MarcoDeliaBot/claude-code-background-pills)** como opción: una fila en Claude Code muestra el trabajo en segundo plano. wrong-once se instala ahora como plugin si el PC tiene Git, así también puede detener a Claude.
+- **macOS y Linux**, de forma experimental. Consulta [macOS y Linux](#mac-linux).
+
 ## Novedades de la versión 2.4
 
 - **Ventana de instalación.** Haz doble clic en `Setup.cmd`, marca lo que quieras y pulsa Instalar. Vuelve a abrirla para activar o desactivar algo. Habla los nueve idiomas de esta guía.
@@ -118,7 +129,7 @@ Para una tercera cuenta, ejecútalo otra vez con `-Number 3`: obtienes **Claude 
 | 4 | `%USERPROFILE%\ClaudeProfiles\claude-4` | morado |
 | del 5 en adelante | `%USERPROFILE%\ClaudeProfiles\claude-N` | gris |
 
-Opciones: `-Number 3` para otro perfil, `-Name "Claude Trabajo"` para cambiar el nombre de los accesos directos, `-DataDir "D:\Claude\trabajo"` para usar otra carpeta de datos (mantenla fuera de AppData), `-NoDesktop` para crearlos solo en el menú Inicio. La opción `-ProfileName` de la versión 1 sigue funcionando, pero vuelve a poner la carpeta de datos en AppData: no se recomienda. `-SeparateCode` da a las sesiones de Claude Code de este perfil su propia carpeta, `%USERPROFILE%\.claude-N` (empieza vacía; sin esta opción, todos los perfiles comparten `%USERPROFILE%\.claude`). `-Frame` dibuja alrededor de las ventanas un marco del color del perfil, con su nombre. Mantiene un proceso oculto de PowerShell mientras el perfil está abierto. `-Board`, `-OtherAIs`, `-WrongOnce` y `-ReplyAsPage` activan la pizarra, la pizarra para otras IA y las dos skills en todas tus cuentas. Si omites una, se queda como está; `-WrongOnce:$false` la desactiva. Una skill que instalaste tú nunca se sustituye ni se elimina. wrong-once necesita Python 3.9 o posterior; si quieres que además detenga al agente automáticamente, instala su plugin, como explica su página.
+Opciones: `-Number 3` para otro perfil, `-Name "Claude Trabajo"` para cambiar el nombre de los accesos directos, `-DataDir "D:\Claude\trabajo"` para usar otra carpeta de datos (mantenla fuera de AppData), `-NoDesktop` para crearlos solo en el menú Inicio. La opción `-ProfileName` de la versión 1 sigue funcionando, pero vuelve a poner la carpeta de datos en AppData: no se recomienda. `-SeparateCode` da a las sesiones de Claude Code de este perfil su propia carpeta, `%USERPROFILE%\.claude-N` (empieza vacía; sin esta opción, todos los perfiles comparten `%USERPROFILE%\.claude`). `-Frame` dibuja alrededor de las ventanas un marco del color del perfil, con su nombre. Mantiene un proceso oculto de PowerShell mientras el perfil está abierto. `-Board`, `-OtherAIs`, `-WrongOnce` y `-ReplyAsPage` activan la pizarra, la pizarra para otras IA y las dos skills en todas tus cuentas. Si omites una, se queda como está; `-WrongOnce:$false` la desactiva. Una skill que instalaste tú nunca se sustituye ni se elimina. `-BoardNews` hace que Claude Code te diga qué notas esperan, `-BoardDir "Z:\pizarra"` pone la pizarra en otra carpeta, `-KeepOpen` vuelve a abrir el perfil tras una actualización de la aplicación, `-BackgroundPills` añade ese plugin y `-App ChatGPT` prepara una segunda aplicación de ChatGPT en lugar de Claude. wrong-once necesita Python 3.9 o posterior. Si el PC tiene Git se instala como plugin y también puede detener a Claude; sin Git solo se copian sus instrucciones.
 
 <a id="board"></a>
 
@@ -130,12 +141,28 @@ Opciones: `-Number 3` para otro perfil, `-Name "Claude Trabajo"` para cambiar el
 - **Claude Code** conoce la pizarra por sí solo, en la app principal y en los perfiles adicionales. En uno di *«pasa este trabajo a Claude 1»* y en el otro *«lee la pizarra»*.
 - **Un chat** necesita la extensión Filesystem con acceso a esa carpeta. Después di: *«lee el README de la carpeta board y síguelo»*.
 - **ChatGPT, Cursor y otras IA** también pueden usar la pizarra, con `-OtherAIs`. Añade las instrucciones a `%USERPROFILE%\.agents\skills`, la carpeta que leen esas apps. En la app de escritorio de ChatGPT elige **Codex** arriba a la izquierda y di *«usa dual-claude-board: lee la pizarra»*. Sus chats normales pueden leer la pizarra, pero no escribir en ella. Puede pedirte permiso para escribir en la carpeta. Lo que lee una IA llega a la empresa que la gestiona. ChatGPT en el navegador no puede leer una carpeta de tu PC.
-- Nadie recibe avisos: un Claude lee la pizarra cuando se lo pides.
+- Con *Claude Code te avisa de las notas* (`-BoardNews`), Claude Code dice qué notas esperan al empezar una sesión. Si no, nadie recibe avisos: una IA lee la pizarra cuando se lo pides.
+- El acceso directo *Claude Board* abre la pizarra en una ventana, sin preguntar a ninguna IA.
+- Un trabajo cogido que no avanza durante dos horas vuelve a estar libre. La nota conserva lo que ya se hizo.
+- Para que se revise un trabajo, escribe en la nota quién lo revisa. La segunda IA mira el trabajo real y escribe lo que ha encontrado.
+- **Varios PC:** pon la pizarra en una carpeta que todos vean (red, OneDrive, Dropbox) y elige la misma en cada uno. Con una carpeta sincronizada, espera a que termine de sincronizarse antes de que otro PC coja la misma nota.
 - Una nota no es una orden. Claude tiene instrucciones de empezar un trabajo solo cuando tú lo pides y de consultarte antes de borrar, pagar, enviar o publicar.
 - Todos los perfiles pueden leer la pizarra, por eso está desactivada de forma predeterminada. No escribas contraseñas en ella.
 - La desinstalación nunca borra las notas.
 
 <a id="upgrade"></a>
+<a id="mac-linux"></a>
+
+## macOS y Linux (experimental)
+
+Ejecuta esto desde la carpeta principal:
+
+```bash
+bash mac-linux/dual-claude.sh add 2
+```
+
+Abre Claude con su propia carpeta de datos en `~/ClaudeProfiles` y crea un icono para iniciarlo. La pizarra también funciona aquí. No hay ventana, marco de color ni ayuda para iniciar sesión: si el inicio de sesión abre la ventana equivocada, cierra del todo tu Claude principal, inicia sesión en la otra cuenta y vuelve a abrir el principal.
+
 ## Actualizar desde la versión 1
 
 La versión 1 guardaba la carpeta de datos en `%LOCALAPPDATA%\Claude-Second`. Para moverla sin perder la sesión:
@@ -208,6 +235,7 @@ Añade `-RemoveProfile` para borrar también los datos locales de esa cuenta (ci
 - El marco de la versión 2.2 se prueba de la misma manera y se ha comprobado en la app real: Windows 11, Claude desktop 20.10192.1, perfil 2.
 - La pizarra de la versión 2.3: su instalación se prueba de la misma manera. Dos cuentas reales se pasaron un trabajo y la respuesta, desde chats con la extensión Windows-MCP (Windows 11, Claude desktop 20.10192.1). Aún no se ha probado en sesiones de Claude Code.
 - Versión 2.4: la ventana y sus opciones se prueban de la misma manera, y la ventana se revisó a la vista en Windows 11. La app de escritorio de ChatGPT (26.1215, en modo Codex) y Codex CLI 0.160.1 tomaron cada una una nota de Claude, hicieron el trabajo y dejaron una respuesta. Cursor y otras IA no se han probado.
+- Versión 2.5: cada función nueva se prueba de la misma manera. En un PC real (Windows 11) se comprobaron: el aviso de notas con Claude Code 2.1.358, la revisión de una segunda IA (Codex CLI 0.180 encontró un error dejado a propósito), la instalación y eliminación de background-pills, las dos ventanas y una segunda aplicación de ChatGPT junto a la primera, hasta su apertura. Aún sin probar con datos reales: el inicio de sesión en ese segundo ChatGPT, la reapertura tras una actualización real, los chats copiados abiertos en la otra cuenta y una pizarra compartida por dos PC. El script para macOS y Linux solo se probó con un sustituto de la aplicación.
 - Cowork en un perfil adicional no se ha probado. Proyectos similares indican que necesita la carpeta de datos directamente en `%APPDATA%` y que funciona en un solo perfil a la vez.
 - El paquete de Microsoft Store debería comportarse igual, pero no se ha probado. El inicio de sesión con Apple debería seguir el mismo camino, pero no se ha probado.
 - Una instalación que no sea un paquete MSIX no está soportada.

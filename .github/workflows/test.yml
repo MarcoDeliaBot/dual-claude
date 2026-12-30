@@ -11,9 +11,20 @@ permissions:
 jobs:
   windows:
     runs-on: windows-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v5
       - name: Test on Windows PowerShell 5.1
         shell: powershell
         run: .\tests\Run-Tests.ps1
+  mac-linux:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: Test the macOS and Linux script
+        run: bash tests/mac-linux.sh

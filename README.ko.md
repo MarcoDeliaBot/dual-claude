@@ -12,6 +12,17 @@ Windows에서 기본 앱과 동시에 **다른 계정으로 두 번째(또는 �
 
 ![PC는 한 대. Claude는 둘.](docs/images/overview.ko.webp)
 
+## 버전 2.5의 새로운 기능
+
+- **계정 창.** 바로 가기 *Dual Claude*가 이 PC의 모든 계정을 보여 줍니다. 열기, 로그인, 옵션 변경, 제거를 여기서 할 수 있습니다.
+- **보드 창.** 바로 가기 *Claude Board*가 메모를 세 열로 보여 줍니다. 메모를 쓰고, 전체를 검색하고, 작업을 할 일로 되돌릴 수 있습니다.
+- **Claude Code가 새 메모를 알려 줍니다.** 선택하면 세션을 시작할 때 알려 줍니다. 하다 멈춘 작업은 두 시간 뒤 다시 비게 되고, 끝난 작업을 다른 AI가 확인할 수 있습니다.
+- **보드를 여러 PC에서 쓸 수 있습니다.** 모든 PC가 볼 수 있는 폴더에 두면 됩니다.
+- **두 번째 ChatGPT 앱**을 별도 계정으로 쓸 수 있습니다(`-App ChatGPT`).
+- Claude **업데이트 후 다시 열기**와, 기본 계정의 **Claude Code 채팅을 다른 계정으로 복사**하기.
+- 선택 사항 **[background-pills](https://github.com/MarcoDeliaBot/claude-code-background-pills)**: Claude Code의 한 줄에 백그라운드 작업을 보여 줍니다. PC에 Git이 있으면 wrong-once가 이제 플러그인으로 설치되어 Claude를 멈출 수도 있습니다.
+- **macOS와 Linux**를 실험적으로 지원합니다. [macOS와 Linux](#mac-linux)를 참고하세요.
+
 ## 버전 2.4의 새로운 기능
 
 - **설치 창.** `Setup.cmd`를 두 번 클릭하고 원하는 항목에 체크한 뒤 설치를 누르세요. 다시 열면 켜거나 끌 수 있습니다. 이 안내서의 아홉 개 언어를 지원합니다.
@@ -118,7 +129,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\Install.ps1
 | 4 | `%USERPROFILE%\ClaudeProfiles\claude-4` | 보라색 |
 | 5 이상 | `%USERPROFILE%\ClaudeProfiles\claude-N` | 회색 |
 
-옵션: `-Number 3`으로 다른 프로필, `-Name "Claude Work"`로 바로 가기 이름 변경, `-DataDir "D:\Claude\work"`로 다른 데이터 폴더 사용(AppData 밖에 두세요), `-NoDesktop`으로 시작 메뉴에만 생성. 버전 1의 `-ProfileName` 옵션도 아직 작동하지만, 데이터 폴더를 다시 AppData에 두므로 권장하지 않습니다. `-SeparateCode`를 사용하면 이 프로필의 Claude Code 세션이 전용 폴더 `%USERPROFILE%\.claude-N`을 사용합니다(처음에는 비어 있습니다. 사용하지 않으면 모든 프로필이 `%USERPROFILE%\.claude`를 공유합니다). `-Frame`을 사용하면 창 둘레에 프로필 색상의 테두리와 이름을 표시합니다. 프로필이 열려 있는 동안 숨겨진 PowerShell 프로세스 하나가 실행됩니다. `-Board`, `-OtherAIs`, `-WrongOnce`, `-ReplyAsPage`는 보드, 다른 AI용 보드, 두 스킬을 모든 계정에서 켭니다. 생략하면 그대로 유지되고 `-WrongOnce:$false`로 끕니다. 직접 설치한 스킬은 절대 바꾸거나 제거하지 않습니다. wrong-once에는 Python 3.9 이상이 필요합니다. 에이전트를 자동으로 멈추는 기능까지 쓰려면 해당 페이지의 설명대로 플러그인을 설치하세요.
+옵션: `-Number 3`으로 다른 프로필, `-Name "Claude Work"`로 바로 가기 이름 변경, `-DataDir "D:\Claude\work"`로 다른 데이터 폴더 사용(AppData 밖에 두세요), `-NoDesktop`으로 시작 메뉴에만 생성. 버전 1의 `-ProfileName` 옵션도 아직 작동하지만, 데이터 폴더를 다시 AppData에 두므로 권장하지 않습니다. `-SeparateCode`를 사용하면 이 프로필의 Claude Code 세션이 전용 폴더 `%USERPROFILE%\.claude-N`을 사용합니다(처음에는 비어 있습니다. 사용하지 않으면 모든 프로필이 `%USERPROFILE%\.claude`를 공유합니다). `-Frame`을 사용하면 창 둘레에 프로필 색상의 테두리와 이름을 표시합니다. 프로필이 열려 있는 동안 숨겨진 PowerShell 프로세스 하나가 실행됩니다. `-Board`, `-OtherAIs`, `-WrongOnce`, `-ReplyAsPage`는 보드, 다른 AI용 보드, 두 스킬을 모든 계정에서 켭니다. 생략하면 그대로 유지되고 `-WrongOnce:$false`로 끕니다. 직접 설치한 스킬은 절대 바꾸거나 제거하지 않습니다. `-BoardNews`는 기다리는 메모를 Claude Code가 알려 주게 하고, `-BoardDir "Z:\board"`는 보드를 다른 폴더에 두며, `-KeepOpen`은 앱 업데이트 후 프로필을 다시 엽니다. `-BackgroundPills`는 이 플러그인을 추가하고, `-App ChatGPT`는 Claude 대신 두 번째 ChatGPT 앱을 설정합니다. wrong-once에는 Python 3.9 이상이 필요합니다. PC에 Git이 있으면 플러그인으로 설치되어 Claude를 멈출 수도 있고, Git이 없으면 지침만 복사됩니다.
 
 <a id="board"></a>
 
@@ -130,12 +141,28 @@ powershell -ExecutionPolicy Bypass -File .\scripts\Install.ps1
 - **Claude Code**는 기본 앱과 추가 프로필에서 보드를 스스로 인식합니다. 한쪽에서 "이 작업을 Claude 1에게 넘겨 줘", 다른 쪽에서 "보드를 읽어 줘"라고 말하세요.
 - **채팅**에서는 해당 폴더에 접근할 수 있는 Filesystem 확장 프로그램이 필요합니다. 그런 다음 "board 폴더의 README를 읽고 따라 줘"라고 말하세요.
 - **ChatGPT, Cursor 등 다른 AI**도 `-OtherAIs`로 보드를 쓸 수 있습니다. 이 앱들이 읽는 폴더인 `%USERPROFILE%\.agents\skills`에 안내를 추가합니다. ChatGPT 데스크톱 앱에서는 왼쪽 위에서 **Codex**를 고르고 "dual-claude-board를 사용해서 보드를 읽어 줘"라고 말하세요. 일반 채팅은 보드를 읽을 수 있지만 쓸 수는 없습니다. 폴더에 쓸 권한을 요청할 수 있습니다. AI가 읽은 내용은 해당 운영 회사로 전송됩니다. 브라우저의 ChatGPT는 PC의 폴더를 읽을 수 없습니다.
-- 알림은 없습니다. Claude는 요청할 때만 보드를 읽습니다.
+- 'Claude Code가 새 메모를 알려 줌'(`-BoardNews`)을 켜면 세션을 시작할 때 기다리는 메모를 Claude Code가 알려 줍니다. 켜지 않으면 알림은 없습니다. AI는 요청할 때만 보드를 읽습니다.
+- 바로 가기 *Claude Board*는 AI에게 묻지 않고 보드를 창으로 엽니다.
+- 맡은 작업이 두 시간 동안 진행되지 않으면 다시 비게 됩니다. 이미 한 일은 메모에 남습니다.
+- 작업을 확인받으려면 누가 확인할지 메모에 쓰세요. 두 번째 AI가 실제 결과물을 보고 알아낸 내용을 적습니다.
+- **여러 PC:** 모든 PC가 볼 수 있는 폴더(네트워크, OneDrive, Dropbox)에 보드를 두고 각 PC에서 같은 폴더를 선택하세요. 동기화 폴더라면 동기화가 끝난 뒤에 다른 PC가 같은 메모를 맡게 하세요.
 - 메모는 명령이 아닙니다. Claude는 사용자가 요청할 때만 작업을 시작하고, 삭제, 결제, 전송, 게시 전에 확인을 받도록 안내받습니다.
 - 모든 프로필이 보드를 읽을 수 있으므로 기본적으로 꺼져 있습니다. 비밀번호를 적지 마세요.
 - 제거해도 메모는 삭제되지 않습니다.
 
 <a id="upgrade"></a>
+<a id="mac-linux"></a>
+
+## macOS와 Linux(실험적)
+
+기본 폴더에서 실행하세요.
+
+```bash
+bash mac-linux/dual-claude.sh add 2
+```
+
+`~/ClaudeProfiles`의 별도 데이터 폴더로 Claude를 열고 실행 아이콘을 만듭니다. 보드도 쓸 수 있습니다. 창, 색상 테두리, 로그인 도우미는 없습니다. 로그인할 때 다른 창이 열리면 기본 Claude를 완전히 종료하고 다른 계정으로 로그인한 다음 기본 Claude를 다시 여세요.
+
 ## 버전 1에서 업데이트
 
 버전 1은 데이터 폴더를 `%LOCALAPPDATA%\Claude-Second`에 두었습니다. 로그인 상태를 유지하면서 옮기려면:
@@ -208,6 +235,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\Uninstall.ps1 -Number 2
 - 버전 2.2의 테두리도 같은 방식으로 테스트하며 실제 앱에서도 확인했습니다: Windows 11, Claude desktop 20.10192.1, 프로필 2.
 - 버전 2.3의 보드: 설치는 같은 방식으로 테스트합니다. 실제 두 계정이 Windows-MCP 확장 프로그램을 사용하는 채팅에서 작업과 답변을 주고받았습니다(Windows 11, Claude desktop 20.10192.1). Claude Code 세션에서는 아직 테스트하지 않았습니다.
 - 버전 2.4: 창과 선택 항목은 같은 방식으로 테스트하며, 창 모양은 Windows 11에서 직접 확인했습니다. ChatGPT 데스크톱 앱(26.1215, Codex로 전환)과 Codex CLI 0.160.1은 각각 Claude의 메모를 맡아 작업을 마치고 답변을 남겼습니다. Cursor와 다른 AI는 테스트하지 않았습니다.
+- 버전 2.5: 새 기능은 모두 같은 방식으로 테스트합니다. 실제 PC(Windows 11)에서 확인한 것은 Claude Code 2.1.358의 새 메모 알림, 두 번째 AI의 확인(Codex CLI 0.180이 일부러 남긴 오류를 찾아냄), background-pills 설치와 제거, 두 개의 창, 그리고 첫 번째 옆에서 두 번째 ChatGPT 앱이 열리는 것까지입니다. 실제 데이터로 아직 시험하지 않은 것은 두 번째 ChatGPT 로그인, 실제 업데이트 후 다시 열기, 다른 계정에서 복사한 채팅 열기, 두 PC가 함께 쓰는 보드입니다. macOS와 Linux 스크립트는 앱의 대체 프로그램으로만 테스트했습니다.
 - 추가 프로필의 Cowork는 테스트하지 않았습니다. 비슷한 프로젝트에 따르면 데이터 폴더가 `%APPDATA%` 바로 아래에 있어야 하며, 한 번에 한 프로필에서만 실행됩니다.
 - Microsoft Store 패키지도 같은 방식으로 동작할 것으로 보이지만 테스트하지 않았습니다. Apple 로그인도 같은 경로를 거칠 것으로 보이지만 테스트하지 않았습니다.
 - MSIX 패키지가 아닌 설치는 지원하지 않습니다.

@@ -12,6 +12,17 @@
 
 ![一台电脑， 两个 Claude。](docs/images/overview.zh-CN.webp)
 
+## 版本 2.5 的新功能
+
+- **账号窗口**。快捷方式 *Dual Claude* 会显示这台电脑上的所有账号：可以打开、登录、更改选项或移除。
+- **看板窗口**。快捷方式 *Claude Board* 分三栏显示便签。你可以写便签、搜索全部便签，或把任务退回待办。
+- **Claude Code 会提醒你有新便签**：勾选后，会话开始时就会提醒。做到一半停下的任务两小时后重新开放，还可以让另一个 AI 检查已完成的任务。
+- **看板可以供多台电脑使用**，放在它们都能访问的文件夹里即可。
+- **第二个 ChatGPT 应用**，使用自己的账号：`-App ChatGPT`。
+- Claude **更新后重新打开**，以及把主账号的 **Claude Code 聊天复制**到另一个账号。
+- 可选插件 **[background-pills](https://github.com/MarcoDeliaBot/claude-code-background-pills)**：在 Claude Code 中用一行显示后台任务。电脑上有 Git 时，wrong-once 现在以插件形式安装，因此也能让 Claude 停下。
+- **macOS 和 Linux**（实验性）。参见 [macOS 和 Linux](#mac-linux)。
+
 ## 版本 2.4 的新功能
 
 - **安装窗口**：双击 `Setup.cmd`，勾选需要的功能，然后点击“安装”。再次打开即可启用或关闭某项功能。支持本指南的九种语言。
@@ -118,7 +129,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\Install.ps1
 | 4 | `%USERPROFILE%\ClaudeProfiles\claude-4` | 紫色 |
 | 5 及以上 | `%USERPROFILE%\ClaudeProfiles\claude-N` | 灰色 |
 
-选项：`-Number 3` 用于其他配置文件，`-Name "Claude Work"` 用于更改快捷方式名称，`-DataDir "D:\Claude\work"` 用于使用其他数据文件夹（请放在 AppData 之外），`-NoDesktop` 只在开始菜单中创建快捷方式。版本 1 的 `-ProfileName` 选项仍然可用，但会把数据文件夹重新放回 AppData：不推荐。`-SeparateCode` 为该配置文件的 Claude Code 会话使用单独的文件夹 `%USERPROFILE%\.claude-N`（初始为空；不加此选项时，所有配置文件共用 `%USERPROFILE%\.claude`）。`-Frame` 在窗口四周绘制配置文件颜色的边框并显示其名称。配置文件打开期间，会有一个隐藏的 PowerShell 进程保持运行。`-Board`、`-OtherAIs`、`-WrongOnce` 和 `-ReplyAsPage` 会为你的所有账号启用看板、供其他 AI 使用的看板以及这两个技能。省略某个选项则保持原样；`-WrongOnce:$false` 将其关闭。你自行安装的技能绝不会被替换或删除。wrong-once 需要 Python 3.9 或更高版本；如果希望它还能自动阻止智能体，请按其页面说明改为安装插件。
+选项：`-Number 3` 用于其他配置文件，`-Name "Claude Work"` 用于更改快捷方式名称，`-DataDir "D:\Claude\work"` 用于使用其他数据文件夹（请放在 AppData 之外），`-NoDesktop` 只在开始菜单中创建快捷方式。版本 1 的 `-ProfileName` 选项仍然可用，但会把数据文件夹重新放回 AppData：不推荐。`-SeparateCode` 为该配置文件的 Claude Code 会话使用单独的文件夹 `%USERPROFILE%\.claude-N`（初始为空；不加此选项时，所有配置文件共用 `%USERPROFILE%\.claude`）。`-Frame` 在窗口四周绘制配置文件颜色的边框并显示其名称。配置文件打开期间，会有一个隐藏的 PowerShell 进程保持运行。`-Board`、`-OtherAIs`、`-WrongOnce` 和 `-ReplyAsPage` 会为你的所有账号启用看板、供其他 AI 使用的看板以及这两个技能。省略某个选项则保持原样；`-WrongOnce:$false` 将其关闭。你自行安装的技能绝不会被替换或删除。`-BoardNews` 让 Claude Code 告诉你有哪些便签在等待，`-BoardDir "Z:\board"` 把看板放到其他文件夹，`-KeepOpen` 在应用更新后重新打开该配置文件，`-BackgroundPills` 添加该插件，`-App ChatGPT` 则设置第二个 ChatGPT 应用而不是 Claude。wrong-once 需要 Python 3.9 或更高版本。电脑上有 Git 时，它以插件形式安装，也能让 Claude 停下；没有 Git 时只复制它的说明。
 
 <a id="board"></a>
 
@@ -130,12 +141,28 @@ powershell -ExecutionPolicy Bypass -File .\scripts\Install.ps1
 - **Claude Code** 在主应用和额外配置文件中都会自动识别看板。在一个里说“把这个任务交给 Claude 1”，在另一个里说“读一下看板”。
 - **聊天**需要 Filesystem 扩展，并允许它访问该文件夹。然后说：“阅读 board 文件夹中的 README 并照做”。
 - **ChatGPT、Cursor 等其他 AI** 也可以使用看板，只需加上 `-OtherAIs`。它会把说明放到这些应用读取的文件夹 `%USERPROFILE%\.agents\skills` 中。在 ChatGPT 桌面应用左上角选择 **Codex**，然后说“使用 dual-claude-board：读一下看板”。它的普通聊天可以读取看板，但不能写入。它可能会请求写入该文件夹的权限。AI 读取的内容会发送给其运营公司。浏览器中的 ChatGPT 无法读取你电脑上的文件夹。
-- 不会发送通知：只有在你要求时，Claude 才会读取看板。
+- 启用“Claude Code 会提醒你有新便签”（`-BoardNews`）后，会话开始时 Claude Code 会说明有哪些便签在等待。否则不会有任何通知：只有在你要求时，AI 才会读取看板。
+- 快捷方式 *Claude Board* 会在窗口中打开看板，无需询问任何 AI。
+- 已领取的任务如果两小时没有进展，就会重新开放。便签会保留已完成的内容。
+- 如果想让人检查某个任务，请在便签中写明由谁检查。第二个 AI 会查看实际成果，并写下发现的情况。
+- **多台电脑**：把看板放在它们都能访问的文件夹（网络、OneDrive、Dropbox），并在每台电脑上选择同一个文件夹。如果是同步文件夹，请等同步完成后，再让另一台电脑领取同一张便签。
 - 便签不是命令。Claude 收到的指示是：只有在你要求时才开始任务，并在删除、付款、发送或发布之前先征求你的同意。
 - 所有配置文件都能读取看板，因此默认关闭。请勿在上面写密码。
 - 卸载时绝不会删除便签。
 
 <a id="upgrade"></a>
+<a id="mac-linux"></a>
+
+## macOS 和 Linux（实验性）
+
+在主文件夹中运行：
+
+```bash
+bash mac-linux/dual-claude.sh add 2
+```
+
+它会用 `~/ClaudeProfiles` 中单独的数据文件夹打开 Claude，并创建启动图标。看板在这里也能使用。这里没有窗口、彩色边框和登录辅助：如果登录打开了错误的窗口，请完全退出主 Claude，登录另一个账号，然后再打开主 Claude。
+
 ## 从版本 1 升级
 
 版本 1 把数据文件夹放在 `%LOCALAPPDATA%\Claude-Second`。要移动它并保持登录：
@@ -208,6 +235,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\Uninstall.ps1 -Number 2
 - 版本 2.2 的边框以同样方式测试，并已在真实应用上检查：Windows 11、Claude desktop 20.10192.1、配置文件 2。
 - 版本 2.3 的看板：安装过程以同样方式测试。两个真实账号已在使用 Windows-MCP 扩展的聊天中交接了一项任务并返回结果（Windows 11、Claude desktop 20.10192.1）。尚未在 Claude Code 会话中测试。
 - 版本 2.4：窗口及其选项以同样方式测试，并在 Windows 11 上目视检查过窗口。ChatGPT 桌面应用（26.1215，切换到 Codex）和 Codex CLI 0.160.1 各自领取了 Claude 的一条便签，完成任务并留下了答复。Cursor 和其他 AI 尚未测试。
+- 版本 2.5：每项新功能都以同样方式测试。在真实电脑（Windows 11）上检查过：Claude Code 2.1.358 的新便签提醒、第二个 AI 的检查（Codex CLI 0.180 找出了故意留下的错误）、background-pills 的安装和移除、两个窗口，以及与第一个 ChatGPT 并排打开第二个 ChatGPT 应用（仅到打开为止）。尚未用真实数据测试：在第二个 ChatGPT 中登录、真实更新后的重新打开、在另一个账号中打开复制的聊天，以及两台电脑共用看板。macOS 和 Linux 脚本只用应用的替代程序测试过。
 - 尚未测试额外配置文件中的 Cowork。类似项目反映，它要求数据文件夹直接位于 `%APPDATA%` 中，并且同一时间只能在一个配置文件中运行。
 - Microsoft Store 包的表现应该相同，但尚未测试。Apple 登录应该走相同的流程，但尚未测试。
 - 不支持非 MSIX 包的安装方式。
