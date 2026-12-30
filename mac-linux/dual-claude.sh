@@ -111,11 +111,16 @@ remove_launcher() {
   elif grep -qs "$marker" "$l"; then rm -f "$l"; fi
 }
 
-running() { pgrep -f -- "--user-data-dir=$base/claude-$1( |\$)" >/dev/null 2>&1; }
+# The app keeps this lock while it is open. The search leaves the home folder
+# out: with accented letters in it, pgrep can miss it.
+running() { [ -L "$base/claude-$1/SingletonLock" ] || pgrep -f "ClaudeProfiles/claude-$1( |\$)" >/dev/null 2>&1; }
 
 remove_profile() {
   check_number "${1:-}"
-  if [ "${2:-}" = --data ] && running "$1"; then die "Close $(name_of "$1") first."; fi
+  if [ "${2:-}" = --data ]; then
+    command -v pgrep >/dev/null || die 'pgrep is missing, so an open account cannot be recognised. Nothing was deleted.'
+    if running "$1"; then die "Close $(name_of "$1") first."; fi
+  fi
   remove_launcher "$1"
   if [ "${2:-}" = --data ]; then rm -rf "$base/claude-$1"; else echo "The data stays in $base/claude-$1"; fi
   rm -f "$base/claude-$1.name"
