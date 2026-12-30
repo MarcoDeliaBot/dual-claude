@@ -113,7 +113,8 @@ $shell = New-Object -ComObject WScript.Shell
 $folders = @([Environment]::GetFolderPath('Programs'))
 if (-not $NoDesktop) { $folders += [Environment]::GetFolderPath('Desktop') }
 
-foreach ($folder in $folders) {
+# Windows returns an empty path for a folder that does not exist.
+foreach ($folder in $folders | Where-Object { $_ }) {
     foreach ($item in @(
             @{ File = "$($p.Name).lnk"; Vbs = $openVbsPath; Text = "Claude desktop, profile $($p.Number)" },
             @{ File = "$($p.Name) - Login.lnk"; Vbs = $loginVbsPath; Text = "Sign in Claude desktop, profile $($p.Number)" })) {

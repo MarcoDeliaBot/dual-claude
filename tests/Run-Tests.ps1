@@ -28,7 +28,8 @@ $root = Join-Path $env:RUNNER_TEMP ('Jos' + [char]0xE9 + ' Test')
 $pkgDir = Join-Path $root 'pkg'
 $mods = Join-Path $root 'modules\Appx'
 $starts = Join-Path $root 'starts.log'
-New-Item -ItemType Directory -Force "$pkgDir\app", "$pkgDir\assets", $mods, "$root\Local", "$root\Roaming" | Out-Null
+New-Item -ItemType Directory -Force "$pkgDir\app", "$pkgDir\assets", $mods, "$root\Local", "$root\Roaming",
+    "$root\Desktop", "$root\AppData\Roaming\Microsoft\Windows\Start Menu\Programs" | Out-Null
 $env:USERPROFILE = $root
 $env:LOCALAPPDATA = "$root\Local"
 $env:APPDATA = "$root\Roaming"

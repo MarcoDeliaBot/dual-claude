@@ -33,6 +33,7 @@ $ErrorActionPreference = 'Stop'
 $p = Resolve-ClaudeProfile -Number $Number -Name $Name -DataDir $DataDir -ProfileName $ProfileName
 
 foreach ($folder in [Environment]::GetFolderPath('Programs'), [Environment]::GetFolderPath('Desktop')) {
+    if (-not $folder) { continue }
     foreach ($file in "$($p.Name).lnk", "$($p.Name) - Login.lnk") {
         $path = Join-Path $folder $file
         if (Test-Path -LiteralPath $path) { Remove-Item -LiteralPath $path -Force; Write-Host "Removed: $path" }
