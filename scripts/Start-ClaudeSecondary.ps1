@@ -32,6 +32,10 @@
 
 .PARAMETER Icon
     Icon file of the profile.
+
+.PARAMETER FrameColor
+    Draw a frame of this colour (#RRGGBB) around the windows. This script then
+    keeps running, hidden, until the profile is closed.
 #>
 param(
     [string]$DataDir,
@@ -39,7 +43,8 @@ param(
     [string]$ConfigDir,
     [string]$AppId,
     [string]$Name,
-    [string]$Icon
+    [string]$Icon,
+    [string]$FrameColor
 )
 
 $ErrorActionPreference = 'Stop'
@@ -73,4 +78,8 @@ try {
 }
 catch {
     # The app works without it; only the taskbar button stays grouped.
+}
+
+if ($FrameColor) {
+    & (Join-Path $PSScriptRoot 'Show-ClaudeFrame.ps1') -DataDir $DataDir -Color $FrameColor -Label $Name
 }

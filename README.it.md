@@ -8,6 +8,10 @@ Usa una **seconda (o terza, ...) app Claude desktop con un altro account**, insi
 
 > Soluzione non ufficiale della community. Non è affiliata ad Anthropic né approvata da Anthropic. Si basa su un comportamento non documentato dell'app e un aggiornamento di Claude potrebbe romperla.
 
+## Novità della versione 2.2
+
+- **Bordo colorato, a scelta,** attorno alle finestre di un profilo, con il suo nome su una piccola etichetta: così vedi in quale account stai scrivendo. Si attiva con `-Frame`.
+
 ## Novità della versione 2.1
 
 - **Funziona con i nomi utente con lettere accentate o asiatiche.** Prima, su quei PC, i collegamenti non facevano nulla.
@@ -99,7 +103,7 @@ Per un terzo account, eseguilo di nuovo con `-Number 3`: ottieni **Claude 3** e 
 | 4 | `%USERPROFILE%\ClaudeProfiles\claude-4` | viola |
 | dal 5 in su | `%USERPROFILE%\ClaudeProfiles\claude-N` | grigia |
 
-Opzioni: `-Number 3` per un altro profilo, `-Name "Claude Lavoro"` per cambiare il nome dei collegamenti, `-DataDir "D:\Claude\lavoro"` per usare un'altra cartella dati (tienila fuori da AppData), `-NoDesktop` per avere solo il menu Start. L'opzione `-ProfileName` della versione 1 funziona ancora, ma rimette la cartella dati in AppData: sconsigliata. `-SeparateCode` dà alle sessioni di Claude Code di questo profilo una cartella propria, `%USERPROFILE%\.claude-N` (all'inizio è vuota; senza, tutti i profili condividono `%USERPROFILE%\.claude`).
+Opzioni: `-Number 3` per un altro profilo, `-Name "Claude Lavoro"` per cambiare il nome dei collegamenti, `-DataDir "D:\Claude\lavoro"` per usare un'altra cartella dati (tienila fuori da AppData), `-NoDesktop` per avere solo il menu Start. L'opzione `-ProfileName` della versione 1 funziona ancora, ma rimette la cartella dati in AppData: sconsigliata. `-SeparateCode` dà alle sessioni di Claude Code di questo profilo una cartella propria, `%USERPROFILE%\.claude-N` (all'inizio è vuota; senza, tutti i profili condividono `%USERPROFILE%\.claude`). `-Frame` disegna attorno alle finestre un bordo del colore del profilo, con il suo nome. Tiene attivo un processo PowerShell nascosto finché il profilo è aperto.
 
 ## Aggiornamento dalla versione 1
 
@@ -168,6 +172,7 @@ Aggiungi `-RemoveProfile` per cancellare anche i dati locali di quell'account (c
 - La versione 1 è stata provata su due computer con Windows 11 (uno con una build Insider Preview) e accesso Google, entrambi con Claude desktop installato dall'installer MSIX (`SignatureKind` `Developer`, versione 18.35363 sul primo). Sul secondo, un'installazione da zero fatta seguendo solo questo README ha funzionato.
 - La versione 2 è stata provata su un computer con Windows 11 e Claude desktop 19.9903.1 dall'installer MSIX: profili dal 2 all'11 con i loro pulsanti e icone, Windows-MCP nel profilo 2, e un profilo collegato copiato nella nuova cartella, che è rimasto collegato. L'inoltro dell'accesso non è stato riprovato con la versione 2: è cambiata solo la sua cartella dati.
 - La versione 2.1 viene provata in automatico sulle macchine Windows di GitHub con un sostituto dell'app Claude: collegamenti, ID della barra, inoltro dell'accesso, copia e disinstallazione. Non è ancora stata provata con un accesso vero.
+- Il bordo della versione 2.2 viene provato allo stesso modo. Non è ancora stato provato sull'app vera.
 - Cowork in un profilo in più non è stato provato. Progetti simili segnalano che richiede la cartella dati direttamente in `%APPDATA%` e che funziona in un solo profilo alla volta.
 - Il pacchetto del Microsoft Store dovrebbe comportarsi allo stesso modo, ma non è stato provato. L'accesso Apple dovrebbe seguire la stessa strada, ma non è stato provato.
 - Un'installazione che non è un pacchetto MSIX non è supportata.
@@ -181,3 +186,5 @@ Se ti ha fatto risparmiare tempo, puoi [offrirmi un caffè ☕](https://github.c
 ## Licenza
 
 [MIT](LICENSE)
+
+Il bordo è adattato da [claude-desktop-multi-account](https://github.com/skippzz/claude-desktop-multi-account) di skippzz (MIT).

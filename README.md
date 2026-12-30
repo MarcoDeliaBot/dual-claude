@@ -8,6 +8,10 @@ Run a **second (or third, ...) Claude desktop app with a different account**, at
 
 > Unofficial community workaround. Not affiliated with or endorsed by Anthropic. It relies on undocumented app behavior and may stop working after a Claude update.
 
+## What's new in version 2.2
+
+- **Optional coloured frame** around the windows of a profile, with its name on a small tab, so you see which account you are typing in. Turn it on with `-Frame`.
+
 ## What's new in version 2.1
 
 - **User names with accented or Asian letters work.** Before, the shortcuts did nothing on those PCs.
@@ -99,7 +103,7 @@ For a third account, run it again with `-Number 3`: you get **Claude 3** and **C
 | 4 | `%USERPROFILE%\ClaudeProfiles\claude-4` | purple |
 | 5 and more | `%USERPROFILE%\ClaudeProfiles\claude-N` | grey |
 
-Options: `-Number 3` for another profile, `-Name "Claude Work"` to change the shortcut name, `-DataDir "D:\Claude\work"` to use another data folder (keep it outside AppData), `-NoDesktop` for the Start menu only. The version 1 option `-ProfileName` still works but puts the data folder in AppData again: not recommended. `-SeparateCode` gives the Claude Code sessions of this profile their own folder, `%USERPROFILE%\.claude-N` (it starts empty; without it all profiles share `%USERPROFILE%\.claude`).
+Options: `-Number 3` for another profile, `-Name "Claude Work"` to change the shortcut name, `-DataDir "D:\Claude\work"` to use another data folder (keep it outside AppData), `-NoDesktop` for the Start menu only. The version 1 option `-ProfileName` still works but puts the data folder in AppData again: not recommended. `-SeparateCode` gives the Claude Code sessions of this profile their own folder, `%USERPROFILE%\.claude-N` (it starts empty; without it all profiles share `%USERPROFILE%\.claude`). `-Frame` draws a frame in the profile's colour, with its name, around its windows. It keeps one hidden PowerShell process running while the profile is open.
 
 ## Upgrade from version 1
 
@@ -168,6 +172,7 @@ Add `-RemoveProfile` to also delete that account's local data (close its window 
 - Version 1 was tested on two machines with Windows 11 (one of them an Insider Preview build) and Google sign-in, both with Claude desktop installed from the MSIX installer (`SignatureKind` `Developer`, version 18.35363 on the first one). On the second machine, a fresh install that only followed this README worked.
 - Version 2 was tested on one machine with Windows 11 and Claude desktop 19.9903.1 from the MSIX installer: profiles 2 to 11 with their taskbar buttons and icons, Windows-MCP in profile 2, and a signed-in profile copied to the new folder, which stayed signed in. The sign-in forwarder was not tested again with version 2: only its data folder changed.
 - Version 2.1 is tested automatically on GitHub's Windows machines with a stand-in for the Claude app: shortcuts, taskbar IDs, sign-in forwarding, copy and uninstall. It has not been tested yet with a real sign-in.
+- The version 2.2 frame is tested the same way. It has not been tested yet on the real app.
 - Cowork in an extra profile has not been tested. Similar projects report that it needs the data folder directly in `%APPDATA%`, and that it runs in one profile at a time.
 - The Microsoft Store package should behave the same, but has not been tested. Apple sign-in should take the same path but has not been tested.
 - An installation that is not an MSIX package is not supported.
@@ -187,3 +192,5 @@ If this saved you time, you can [buy me a coffee ☕](https://github.com/sponsor
 ## License
 
 [MIT](LICENSE)
+
+The frame is adapted from [claude-desktop-multi-account](https://github.com/skippzz/claude-desktop-multi-account) by skippzz (MIT).

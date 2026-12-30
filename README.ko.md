@@ -10,6 +10,10 @@ Windows에서 기본 앱과 동시에 **다른 계정으로 두 번째(또는 �
 
 > 비공식 커뮤니티 해결책입니다. Anthropic과 제휴하거나 Anthropic의 승인을 받은 것이 아닙니다. 문서화되지 않은 앱 동작에 의존하므로 Claude 업데이트 후 작동하지 않을 수 있습니다.
 
+## 버전 2.2의 새로운 기능
+
+- **색상 테두리(선택 사항)** 를 프로필 창 둘레에 표시하고 작은 탭에 이름을 보여 줍니다. 어느 계정에 입력하고 있는지 바로 알 수 있습니다. `-Frame`으로 켭니다.
+
 ## 버전 2.1의 새로운 기능
 
 - **악센트 문자나 한글 등이 포함된 사용자 이름에서도 작동합니다.** 이전에는 그런 PC에서 바로 가기가 아무 동작도 하지 않았습니다.
@@ -101,7 +105,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\Install.ps1
 | 4 | `%USERPROFILE%\ClaudeProfiles\claude-4` | 보라색 |
 | 5 이상 | `%USERPROFILE%\ClaudeProfiles\claude-N` | 회색 |
 
-옵션: `-Number 3`으로 다른 프로필, `-Name "Claude Work"`로 바로 가기 이름 변경, `-DataDir "D:\Claude\work"`로 다른 데이터 폴더 사용(AppData 밖에 두세요), `-NoDesktop`으로 시작 메뉴에만 생성. 버전 1의 `-ProfileName` 옵션도 아직 작동하지만, 데이터 폴더를 다시 AppData에 두므로 권장하지 않습니다. `-SeparateCode`를 사용하면 이 프로필의 Claude Code 세션이 전용 폴더 `%USERPROFILE%\.claude-N`을 사용합니다(처음에는 비어 있습니다. 사용하지 않으면 모든 프로필이 `%USERPROFILE%\.claude`를 공유합니다).
+옵션: `-Number 3`으로 다른 프로필, `-Name "Claude Work"`로 바로 가기 이름 변경, `-DataDir "D:\Claude\work"`로 다른 데이터 폴더 사용(AppData 밖에 두세요), `-NoDesktop`으로 시작 메뉴에만 생성. 버전 1의 `-ProfileName` 옵션도 아직 작동하지만, 데이터 폴더를 다시 AppData에 두므로 권장하지 않습니다. `-SeparateCode`를 사용하면 이 프로필의 Claude Code 세션이 전용 폴더 `%USERPROFILE%\.claude-N`을 사용합니다(처음에는 비어 있습니다. 사용하지 않으면 모든 프로필이 `%USERPROFILE%\.claude`를 공유합니다). `-Frame`을 사용하면 창 둘레에 프로필 색상의 테두리와 이름을 표시합니다. 프로필이 열려 있는 동안 숨겨진 PowerShell 프로세스 하나가 실행됩니다.
 
 <a id="upgrade"></a>
 ## 버전 1에서 업데이트
@@ -171,6 +175,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\Uninstall.ps1 -Number 2
 - 버전 1은 Windows 11 컴퓨터 두 대(그중 한 대는 Insider Preview 빌드)에서 Google 로그인으로 테스트했으며, 두 대 모두 MSIX 설치 프로그램으로 Claude 데스크톱을 설치했습니다(`SignatureKind` `Developer`, 첫 번째 컴퓨터의 버전은 18.35363). 두 번째 컴퓨터에서는 이 README만 따라 새로 설치한 환경에서 정상 작동했습니다.
 - 버전 2는 Windows 11과 MSIX 설치 프로그램의 Claude 데스크톱 19.9903.1이 설치된 컴퓨터 한 대에서 테스트했습니다: 프로필 2~11과 각 작업 표시줄 단추 및 아이콘, 프로필 2의 Windows-MCP, 그리고 새 폴더로 복사한 뒤에도 로그인 상태가 유지된 프로필. 로그인 전달기는 버전 2에서 다시 테스트하지 않았습니다. 데이터 폴더만 바뀌었습니다.
 - 버전 2.1은 GitHub의 Windows 컴퓨터에서 Claude 앱 대체 프로그램으로 자동 테스트됩니다(바로 가기, 작업 표시줄 ID, 로그인 전달, 복사, 제거). 실제 로그인으로는 아직 테스트하지 않았습니다.
+- 버전 2.2의 테두리도 같은 방식으로 테스트합니다. 실제 앱에서는 아직 테스트하지 않았습니다.
 - 추가 프로필의 Cowork는 테스트하지 않았습니다. 비슷한 프로젝트에 따르면 데이터 폴더가 `%APPDATA%` 바로 아래에 있어야 하며, 한 번에 한 프로필에서만 실행됩니다.
 - Microsoft Store 패키지도 같은 방식으로 동작할 것으로 보이지만 테스트하지 않았습니다. Apple 로그인도 같은 경로를 거칠 것으로 보이지만 테스트하지 않았습니다.
 - MSIX 패키지가 아닌 설치는 지원하지 않습니다.
@@ -184,3 +189,5 @@ powershell -ExecutionPolicy Bypass -File .\scripts\Uninstall.ps1 -Number 2
 ## 라이선스
 
 [MIT](LICENSE)
+
+테두리는 skippzz의 [claude-desktop-multi-account](https://github.com/skippzz/claude-desktop-multi-account)(MIT)를 바탕으로 만들었습니다.

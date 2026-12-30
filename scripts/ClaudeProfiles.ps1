@@ -215,6 +215,11 @@ function Get-ProfileColorMatrix([int]$Number) {
     $m
 }
 
+# The same colours for the frame: Claude's orange after the matrix above.
+function Get-ProfileColor([int]$Number) {
+    switch ($Number) { 2 { '#5777D9' } 3 { '#77D957' } 4 { '#7757D9' } default { '#919191' } }
+}
+
 # The package folder name contains the version and is deleted on every Claude
 # update, so an icon that points into it turns blank. Build a copy that stays.
 # Every frame is a PNG (supported since Windows Vista).
