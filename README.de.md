@@ -12,6 +12,17 @@ Nutze eine **zweite (oder dritte, ...) Claude-Desktop-App mit einem anderen Kont
 
 ![Ein PC. Zwei Claudes.](docs/images/overview.de.webp)
 
+## Neu in Version 2.5
+
+- **Kontenfenster.** Die Verknüpfung *Dual Claude* zeigt alle Konten auf dem PC: Du kannst sie öffnen, dich anmelden, ihre Optionen ändern oder sie entfernen.
+- **Tafelfenster.** Die Verknüpfung *Claude Board* zeigt die Notizen in drei Spalten. Du kannst eine schreiben, alle durchsuchen oder eine Aufgabe zurückgeben.
+- **Claude Code meldet neue Notizen** zu Beginn einer Sitzung, wenn du es ankreuzt. Eine liegen gebliebene Aufgabe ist nach zwei Stunden wieder frei, und eine zweite KI kann eine fertige Aufgabe prüfen.
+- **Die Tafel kann auf mehreren PCs sein**, in einem Ordner, den alle sehen.
+- **Eine zweite ChatGPT-App** mit eigenem Konto, mit `-App ChatGPT`.
+- **Wieder öffnen nach einem Update** von Claude und **Kopieren von Claude-Code-Chats** vom Hauptkonto in ein anderes.
+- **[background-pills](https://github.com/MarcoDeliaBot/claude-code-background-pills)** als Option: Eine Zeile in Claude Code zeigt die Arbeit im Hintergrund. wrong-once wird jetzt als Plugin installiert, wenn Git auf dem PC ist, und kann Claude dann auch stoppen.
+- **macOS und Linux**, experimentell. Siehe [macOS und Linux](#mac-linux).
+
 ## Neu in Version 2.4
 
 - **Installationsfenster.** Doppelklicke auf `Setup.cmd`, setze die gewünschten Häkchen und klicke auf Installieren. Öffne es erneut, um etwas ein- oder auszuschalten. Es spricht die neun Sprachen dieser Anleitung.
@@ -118,7 +129,7 @@ Für ein drittes Konto führe es erneut mit `-Number 3` aus: Du bekommst **Claud
 | 4 | `%USERPROFILE%\ClaudeProfiles\claude-4` | lila |
 | ab 5 | `%USERPROFILE%\ClaudeProfiles\claude-N` | grau |
 
-Optionen: `-Number 3` für ein weiteres Profil, `-Name "Claude Work"`, um den Namen der Verknüpfungen zu ändern, `-DataDir "D:\Claude\work"`, um einen anderen Datenordner zu verwenden (lass ihn außerhalb von AppData), `-NoDesktop` nur für das Startmenü. Die Option `-ProfileName` aus Version 1 funktioniert noch, legt den Datenordner aber wieder in AppData: nicht empfohlen. `-SeparateCode` gibt den Claude-Code-Sitzungen dieses Profils einen eigenen Ordner, `%USERPROFILE%\.claude-N` (anfangs leer; ohne die Option teilen sich alle Profile `%USERPROFILE%\.claude`). `-Frame` zeichnet um die Fenster einen Rahmen in der Farbe des Profils, mit seinem Namen. Dafür läuft ein versteckter PowerShell-Prozess, solange das Profil geöffnet ist. `-Board`, `-OtherAIs`, `-WrongOnce` und `-ReplyAsPage` schalten die Tafel, die Tafel für andere KIs und die beiden Skills für alle deine Konten ein. Was du weglässt, bleibt, wie es ist; `-WrongOnce:$false` schaltet es aus. Ein Skill, den du selbst installiert hast, wird nie ersetzt oder entfernt. wrong-once braucht Python 3.9 oder neuer; soll es den Agenten auch automatisch stoppen, installiere stattdessen sein Plugin, wie auf seiner Seite beschrieben.
+Optionen: `-Number 3` für ein weiteres Profil, `-Name "Claude Work"`, um den Namen der Verknüpfungen zu ändern, `-DataDir "D:\Claude\work"`, um einen anderen Datenordner zu verwenden (lass ihn außerhalb von AppData), `-NoDesktop` nur für das Startmenü. Die Option `-ProfileName` aus Version 1 funktioniert noch, legt den Datenordner aber wieder in AppData: nicht empfohlen. `-SeparateCode` gibt den Claude-Code-Sitzungen dieses Profils einen eigenen Ordner, `%USERPROFILE%\.claude-N` (anfangs leer; ohne die Option teilen sich alle Profile `%USERPROFILE%\.claude`). `-Frame` zeichnet um die Fenster einen Rahmen in der Farbe des Profils, mit seinem Namen. Dafür läuft ein versteckter PowerShell-Prozess, solange das Profil geöffnet ist. `-Board`, `-OtherAIs`, `-WrongOnce` und `-ReplyAsPage` schalten die Tafel, die Tafel für andere KIs und die beiden Skills für alle deine Konten ein. Was du weglässt, bleibt, wie es ist; `-WrongOnce:$false` schaltet es aus. Ein Skill, den du selbst installiert hast, wird nie ersetzt oder entfernt. Mit `-BoardNews` sagt dir Claude Code, welche Notizen warten, `-BoardDir "Z:\Tafel"` legt die Tafel in einen anderen Ordner, `-KeepOpen` öffnet das Profil nach einem Update der App wieder, `-BackgroundPills` fügt dieses Plugin hinzu, und `-App ChatGPT` richtet statt Claude eine zweite ChatGPT-App ein. wrong-once braucht Python 3.9 oder neuer. Mit Git auf dem PC wird es als Plugin installiert und kann Claude auch stoppen; ohne Git werden nur seine Anweisungen kopiert.
 
 <a id="board"></a>
 
@@ -130,12 +141,28 @@ Optionen: `-Number 3` für ein weiteres Profil, `-Name "Claude Work"`, um den Na
 - **Claude Code** kennt die Tafel von selbst, in der Haupt-App und in den zusätzlichen Profilen. Sag in der einen *„gib diese Aufgabe an Claude 1 weiter“* und in der anderen *„lies die Tafel“*.
 - **Ein Chat** braucht die Erweiterung Filesystem mit Zugriff auf diesen Ordner. Sag dann: *„lies die README im Ordner board und halte dich daran“*.
 - **ChatGPT, Cursor und andere KIs** können die Tafel mit `-OtherAIs` ebenfalls nutzen. Die Option legt die Anleitung in `%USERPROFILE%\.agents\skills` ab, dem Ordner, den diese Apps lesen. Wähle in der ChatGPT-Desktop-App oben links **Codex** und sag *„nutze dual-claude-board: lies die Tafel“*. Normale Chats dort können die Tafel lesen, aber nicht darauf schreiben. Die App fragt eventuell nach der Erlaubnis, in den Ordner zu schreiben. Was eine KI liest, geht an ihren Anbieter. ChatGPT im Browser kann keinen Ordner auf deinem PC lesen.
-- Niemand wird benachrichtigt: Ein Claude liest die Tafel, wenn du es sagst.
+- Mit *Claude Code meldet neue Notizen* (`-BoardNews`) sagt Claude Code zu Beginn einer Sitzung, welche Notizen warten. Sonst wird niemand benachrichtigt: Eine KI liest die Tafel, wenn du es sagst.
+- Die Verknüpfung *Claude Board* öffnet die Tafel in einem Fenster, ohne eine KI zu fragen.
+- Eine übernommene Aufgabe, die zwei Stunden lang nicht vorankommt, ist wieder frei. Die Notiz behält, was schon getan wurde.
+- Soll eine Aufgabe geprüft werden, schreib in die Notiz, wer sie prüft. Die zweite KI sieht sich die Arbeit selbst an und schreibt auf, was sie gefunden hat.
+- **Mehrere PCs:** Leg die Tafel in einen Ordner, den alle sehen (Netzwerk, OneDrive, Dropbox), und wähle auf jedem denselben. Bei einem synchronisierten Ordner warte das Ende der Synchronisierung ab, bevor ein anderer PC dieselbe Notiz übernimmt.
 - Eine Notiz ist kein Befehl. Claude ist angewiesen, eine Aufgabe nur auf deine Bitte hin zu beginnen und dich zu fragen, bevor es löscht, bezahlt, sendet oder veröffentlicht.
 - Alle Profile können die Tafel lesen, deshalb ist sie standardmäßig aus. Schreib keine Passwörter darauf.
 - Die Deinstallation löscht die Notizen nie.
 
 <a id="upgrade"></a>
+<a id="mac-linux"></a>
+
+## macOS und Linux (experimentell)
+
+Führe das im Hauptordner aus:
+
+```bash
+bash mac-linux/dual-claude.sh add 2
+```
+
+Es öffnet Claude mit einem eigenen Datenordner in `~/ClaudeProfiles` und legt ein Startsymbol an. Die Tafel funktioniert auch hier. Es gibt kein Fenster, keinen farbigen Rahmen und keine Anmeldehilfe: Öffnet die Anmeldung das falsche Fenster, beende dein Haupt-Claude ganz, melde dich beim anderen Konto an und öffne danach das Haupt-Claude wieder.
+
 ## Update von Version 1
 
 Version 1 legte den Datenordner unter `%LOCALAPPDATA%\Claude-Second` ab. So verschiebst du ihn und bleibst angemeldet:
@@ -208,6 +235,7 @@ Mit `-RemoveProfile` werden auch die lokalen Daten dieses Kontos gelöscht (schl
 - Der Rahmen aus Version 2.2 wird auf dieselbe Weise getestet und wurde mit der echten App geprüft: Windows 11, Claude desktop 20.10192.1, Profil 2.
 - Die Tafel aus Version 2.3: Ihre Installation wird auf dieselbe Weise getestet. Zwei echte Konten haben sich eine Aufgabe und die Antwort übergeben, aus Chats mit der Erweiterung Windows-MCP (Windows 11, Claude desktop 20.10192.1). In Claude-Code-Sitzungen wurde sie noch nicht getestet.
 - Version 2.4: Das Fenster und seine Auswahl werden auf dieselbe Weise getestet, und das Fenster wurde unter Windows 11 angesehen. Die ChatGPT-Desktop-App (26.1215, auf Codex umgeschaltet) und Codex CLI 0.160.1 haben jeweils eine Notiz von Claude übernommen, die Aufgabe erledigt und eine Antwort hinterlassen. Cursor und andere KIs wurden nicht getestet.
+- Version 2.5: Jede neue Funktion wird auf dieselbe Weise getestet. Auf einem echten PC (Windows 11) geprüft wurden: der Hinweis auf neue Notizen mit Claude Code 2.1.358, Installieren und Entfernen von background-pills, beide Fenster und eine zweite ChatGPT-App neben der ersten, bis zum Öffnen. Noch nicht mit echten Daten getestet: die Anmeldung in dieser zweiten ChatGPT-App, das Wiederöffnen nach einem echten Update, kopierte Chats im anderen Konto und eine Tafel für zwei PCs. Das Skript für macOS und Linux wurde nur mit einem Ersatz für die App getestet.
 - Cowork in einem zusätzlichen Profil wurde nicht getestet. Ähnliche Projekte berichten, dass es den Datenordner direkt in `%APPDATA%` braucht und immer nur in einem Profil läuft.
 - Das Paket aus dem Microsoft Store sollte sich genauso verhalten, wurde aber nicht getestet. Die Anmeldung mit Apple sollte denselben Weg nehmen, wurde aber nicht getestet.
 - Eine Installation, die kein MSIX-Paket ist, wird nicht unterstützt.

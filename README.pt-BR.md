@@ -12,6 +12,17 @@ Use um **segundo (ou terceiro, ...) app do Claude desktop com outra conta**, ao 
 
 ![Um só PC. Dois Claudes.](docs/images/overview.pt-BR.webp)
 
+## Novidades da versão 2.5
+
+- **Janela de contas.** O atalho *Dual Claude* mostra todas as contas do PC: você pode abrir, entrar, mudar as opções ou remover cada uma.
+- **Janela do quadro.** O atalho *Claude Board* mostra as notas em três colunas. Você pode escrever uma, buscar em todas ou devolver uma tarefa.
+- **O Claude Code avisa sobre as notas novas** no começo de uma sessão, se você marcar a opção. Uma tarefa que ficou pela metade volta a ficar livre depois de duas horas, e uma segunda IA pode conferir uma tarefa pronta.
+- **O quadro pode ficar em vários PCs**, em uma pasta que todos enxergam.
+- **Um segundo app do ChatGPT** com conta própria, com `-App ChatGPT`.
+- **Reabertura depois de uma atualização** do Claude e **cópia dos chats do Claude Code** da conta principal para outra.
+- **[background-pills](https://github.com/MarcoDeliaBot/claude-code-background-pills)** como opção: uma linha no Claude Code mostra o trabalho em segundo plano. O wrong-once agora é instalado como plugin quando o PC tem Git, então também pode parar o Claude.
+- **macOS e Linux**, em caráter experimental. Veja [macOS e Linux](#mac-linux).
+
 ## Novidades da versão 2.4
 
 - **Janela de instalação.** Dê dois cliques em `Setup.cmd`, marque o que quiser e clique em Instalar. Abra de novo para ligar ou desligar algo. Ela fala os nove idiomas deste guia.
@@ -118,7 +129,7 @@ Para uma terceira conta, execute de novo com `-Number 3`: você ganha **Claude 3
 | 4 | `%USERPROFILE%\ClaudeProfiles\claude-4` | roxo |
 | do 5 em diante | `%USERPROFILE%\ClaudeProfiles\claude-N` | cinza |
 
-Opções: `-Number 3` para outro perfil, `-Name "Claude Trabalho"` para mudar o nome dos atalhos, `-DataDir "D:\Claude\trabalho"` para usar outra pasta de dados (mantenha fora do AppData), `-NoDesktop` para criar só no menu Iniciar. A opção `-ProfileName` da versão 1 ainda funciona, mas coloca a pasta de dados de volta no AppData: não recomendado. `-SeparateCode` dá às sessões do Claude Code deste perfil uma pasta própria, `%USERPROFILE%\.claude-N` (começa vazia; sem essa opção, todos os perfis compartilham `%USERPROFILE%\.claude`). `-Frame` desenha em volta das janelas uma moldura na cor do perfil, com o nome dele. Um processo oculto do PowerShell fica ativo enquanto o perfil está aberto. `-Board`, `-OtherAIs`, `-WrongOnce` e `-ReplyAsPage` ligam o quadro, o quadro para outras IAs e as duas skills em todas as suas contas. Se você omitir uma, ela fica como está; `-WrongOnce:$false` desliga. Uma skill que você mesmo instalou nunca é substituída nem removida. O wrong-once precisa do Python 3.9 ou mais recente; para que ele também pare o agente automaticamente, instale o plugin dele, como explica a página.
+Opções: `-Number 3` para outro perfil, `-Name "Claude Trabalho"` para mudar o nome dos atalhos, `-DataDir "D:\Claude\trabalho"` para usar outra pasta de dados (mantenha fora do AppData), `-NoDesktop` para criar só no menu Iniciar. A opção `-ProfileName` da versão 1 ainda funciona, mas coloca a pasta de dados de volta no AppData: não recomendado. `-SeparateCode` dá às sessões do Claude Code deste perfil uma pasta própria, `%USERPROFILE%\.claude-N` (começa vazia; sem essa opção, todos os perfis compartilham `%USERPROFILE%\.claude`). `-Frame` desenha em volta das janelas uma moldura na cor do perfil, com o nome dele. Um processo oculto do PowerShell fica ativo enquanto o perfil está aberto. `-Board`, `-OtherAIs`, `-WrongOnce` e `-ReplyAsPage` ligam o quadro, o quadro para outras IAs e as duas skills em todas as suas contas. Se você omitir uma, ela fica como está; `-WrongOnce:$false` desliga. Uma skill que você mesmo instalou nunca é substituída nem removida. `-BoardNews` faz o Claude Code dizer quais notas esperam, `-BoardDir "Z:\quadro"` coloca o quadro em outra pasta, `-KeepOpen` reabre o perfil depois de uma atualização do app, `-BackgroundPills` adiciona esse plugin e `-App ChatGPT` prepara um segundo app do ChatGPT em vez do Claude. O wrong-once precisa do Python 3.9 ou mais recente. Se o PC tem Git, ele é instalado como plugin e também pode parar o Claude; sem Git, só as instruções são copiadas.
 
 <a id="board"></a>
 
@@ -130,12 +141,28 @@ Opções: `-Number 3` para outro perfil, `-Name "Claude Trabalho"` para mudar o 
 - **O Claude Code** conhece o quadro sozinho, no app principal e nos perfis extras. Em um, diga *"passe esta tarefa para o Claude 1"*; no outro, *"leia o quadro"*.
 - **Um chat** precisa da extensão Filesystem com acesso a essa pasta. Depois diga: *"leia o README da pasta board e siga-o"*.
 - **ChatGPT, Cursor e outras IAs** também podem usar o quadro, com `-OtherAIs`. A opção coloca as instruções em `%USERPROFILE%\.agents\skills`, a pasta que esses apps leem. No app de desktop do ChatGPT, escolha **Codex** no canto superior esquerdo e diga *"use dual-claude-board: leia o quadro"*. Os chats comuns dele conseguem ler o quadro, mas não escrever nele. Ele pode pedir permissão para escrever na pasta. O que uma IA lê vai para a empresa que a opera. O ChatGPT no navegador não consegue ler uma pasta do seu PC.
-- Ninguém é avisado: um Claude lê o quadro quando você pede.
+- Com *O Claude Code avisa sobre as notas* (`-BoardNews`), o Claude Code diz quais notas esperam quando uma sessão começa. Sem isso, ninguém é avisado: uma IA lê o quadro quando você pede.
+- O atalho *Claude Board* abre o quadro em uma janela, sem perguntar a nenhuma IA.
+- Uma tarefa assumida que fica duas horas sem avançar volta a ficar livre. A nota guarda o que já foi feito.
+- Para conferir uma tarefa, escreva na nota quem confere. A segunda IA olha o próprio trabalho e escreve o que encontrou.
+- **Vários PCs:** coloque o quadro em uma pasta que todos enxergam (rede, OneDrive, Dropbox) e escolha a mesma em cada um. Com uma pasta sincronizada, espere a sincronização terminar antes que outro PC pegue a mesma nota.
 - Uma nota não é uma ordem. O Claude é instruído a começar uma tarefa só quando você pede e a consultar você antes de apagar, pagar, enviar ou publicar.
 - Todos os perfis podem ler o quadro, por isso ele vem desativado. Não escreva senhas nele.
 - A desinstalação nunca apaga as notas.
 
 <a id="upgrade"></a>
+<a id="mac-linux"></a>
+
+## macOS e Linux (experimental)
+
+Execute isto na pasta principal:
+
+```bash
+bash mac-linux/dual-claude.sh add 2
+```
+
+Ele abre o Claude com uma pasta de dados própria em `~/ClaudeProfiles` e cria um ícone para iniciar. O quadro também funciona aqui. Não há janela, moldura colorida nem ajuda para o login: se o login abrir a janela errada, feche totalmente o Claude principal, entre na outra conta e depois abra o principal de novo.
+
 ## Atualizar a partir da versão 1
 
 A versão 1 guardava a pasta de dados em `%LOCALAPPDATA%\Claude-Second`. Para movê-la sem perder o login:
@@ -208,6 +235,7 @@ Adicione `-RemoveProfile` para apagar também os dados locais dessa conta (feche
 - A moldura da versão 2.2 é testada da mesma forma e foi conferida no app real: Windows 11, Claude desktop 20.10192.1, perfil 2.
 - O quadro da versão 2.3: a instalação é testada da mesma forma. Duas contas reais passaram uma tarefa e a resposta uma para a outra, em chats com a extensão Windows-MCP (Windows 11, Claude desktop 20.10192.1). Ainda não foi testado em sessões do Claude Code.
 - Versão 2.4: a janela e suas opções são testadas da mesma forma, e a janela foi conferida visualmente no Windows 11. O app de desktop do ChatGPT (26.1215, no modo Codex) e o Codex CLI 0.160.1 pegaram cada um uma nota do Claude, fizeram a tarefa e deixaram uma resposta. O Cursor e outras IAs não foram testados.
+- Versão 2.5: cada função nova é testada da mesma forma. Em um PC real (Windows 11) foram conferidos: o aviso de notas novas com o Claude Code 2.1.358, a instalação e a remoção do background-pills, as duas janelas e um segundo app do ChatGPT ao lado do primeiro, até a abertura. Ainda não testados com dados reais: o login nesse segundo ChatGPT, a reabertura depois de uma atualização real, os chats copiados abertos na outra conta e um quadro usado por dois PCs. O script para macOS e Linux só foi testado com um substituto do app.
 - O Cowork em um perfil extra não foi testado. Projetos parecidos relatam que ele precisa da pasta de dados diretamente em `%APPDATA%` e que funciona em um perfil por vez.
 - O pacote da Microsoft Store deve se comportar da mesma forma, mas não foi testado. O login com Apple deve seguir o mesmo caminho, mas não foi testado.
 - Uma instalação que não seja um pacote MSIX não é suportada.
