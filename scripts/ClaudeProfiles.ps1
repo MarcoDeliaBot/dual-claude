@@ -104,6 +104,7 @@ function Get-InstalledProfile([int]$Number) {
     $dir = Get-ClaudeInstallDir
     if (-not (Test-Path -LiteralPath $dir)) { return }
     foreach ($file in Get-ChildItem -LiteralPath $dir -Filter '*.vbs') {
+        if ($file.BaseName.EndsWith(' - Login')) { continue }
         $text = [IO.File]::ReadAllText($file.FullName).Replace('""', '"')
         if (-not $text.Contains("-AppId `"ClaudeProfiles.Claude$Number`"")) { continue }
         $m = [regex]::Match($text, '-DataDir "([^"]+)"')
