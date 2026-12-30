@@ -27,8 +27,8 @@ foreach ($f in Get-ChildItem $scripts -Filter *.ps1) {
 $root = Join-Path $env:RUNNER_TEMP ('Jos' + [char]0xE9 + ' Test')
 $pkgDir = Join-Path $root 'pkg'
 $mods = Join-Path $root 'modules\Appx'
-$starts = Join-Path $root 'starts.log'
-New-Item -ItemType Directory -Force "$pkgDir\app", "$pkgDir\assets", $mods, "$root\Local", "$root\Roaming",
+$starts = Join-Path $root 'starts'
+New-Item -ItemType Directory -Force "$pkgDir\app", "$pkgDir\assets", $mods, $starts, "$root\Local", "$root\Roaming",
     "$root\Desktop", "$root\AppData\Roaming\Microsoft\Windows\Start Menu\Programs" | Out-Null
 $env:USERPROFILE = $root
 $env:LOCALAPPDATA = "$root\Local"
@@ -45,13 +45,14 @@ $bmp.Dispose()
 Add-Type -OutputType WindowsApplication -OutputAssembly "$pkgDir\app\Claude.exe" -ReferencedAssemblies System.Windows.Forms, System.Drawing -TypeDefinition @'
 using System; using System.IO; using System.Windows.Forms;
 static class P { [STAThread] static void Main(string[] a) {
-    File.AppendAllText(Environment.GetEnvironmentVariable("FAKE_CLAUDE_LOG"),
-        string.Join("|", a) + "|config=" + Environment.GetEnvironmentVariable("CLAUDE_CONFIG_DIR") + Environment.NewLine);
+    // One file per process: two of them can start at the same moment.
+    File.WriteAllText(Path.Combine(Environment.GetEnvironmentVariable("FAKE_CLAUDE_LOG"), Guid.NewGuid() + ".txt"),
+        string.Join("|", a) + "|config=" + Environment.GetEnvironmentVariable("CLAUDE_CONFIG_DIR"));
     Application.Run(new Form { Text = "Claude" });
 } }
 '@
 $exe = "$pkgDir\app\Claude.exe"
-function Get-Starts { if (Test-Path -LiteralPath $starts) { @(Get-Content -LiteralPath $starts -Encoding UTF8) } else { @() } }
+function Get-Starts { Get-ChildItem -LiteralPath $starts -Filter *.txt | ForEach-Object { [IO.File]::ReadAllText($_.FullName) } }
 function Stop-Fake { Get-Process Claude -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 1 }
 
 . "$scripts\ClaudeProfiles.ps1"
@@ -83,8 +84,8 @@ Start-Process "$programs\Claude 20.lnk"
 Start-Process "$programs\Claude 2.lnk"
 Check 'both profiles start' (WaitFor { (Get-ClaudeProfileProcess $d2) -and (Get-ClaudeProfileProcess $d20) })
 Check 'profile 2 does not match profile 20' (@(Get-ClaudeProfileProcess $d2).Count -eq 1)
-Check 'separate Claude Code folder for 2' (@(Get-Starts | Where-Object { $_ -like "*claude-2|*" -and $_ -like "*config=$root\.claude-2" }).Count -eq 1)
-Check 'shared Claude Code folder for 20' (@(Get-Starts | Where-Object { $_ -like "*claude-20|config=" }).Count -eq 1)
+Check 'separate Claude Code folder for 2' (WaitFor { @(Get-Starts | Where-Object { $_ -like "*claude-2|*" -and $_ -like "*config=$root\.claude-2" }).Count -eq 1 })
+Check 'shared Claude Code folder for 20' (WaitFor { @(Get-Starts | Where-Object { $_ -like "*claude-20|config=" }).Count -eq 1 })
 function Get-AppId($Dir) {
     $ids = [uint32[]]@(Get-ClaudeProfileProcess $Dir | ForEach-Object { $_.ProcessId })
     foreach ($h in [ClaudeTaskbar]::WindowsOf($ids)) { [ClaudeTaskbar]::GetStr($h, 5) }
