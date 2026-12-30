@@ -114,6 +114,8 @@ public static class W {
     public static IntPtr[] Frames() { var a = new List<IntPtr>(); EnumWindows(delegate(IntPtr h, IntPtr l) {
         var s = new StringBuilder(99); GetWindowText(h, s, 99); if (s.ToString() == "Dual Claude frame" && IsWindowVisible(h)) a.Add(h); return true; }, IntPtr.Zero); return a.ToArray(); }
     public static int Width(IntPtr h) { R r; GetWindowRect(h, out r); return r.Ri - r.L; }
+    public static int Height(IntPtr h) { R r; GetWindowRect(h, out r); return r.B - r.T; }
+    public static int Top(IntPtr h) { R r; GetWindowRect(h, out r); return r.T; }
     public static int Left(IntPtr h) { R r; GetWindowRect(h, out r); return r.L; }
 }
 '@
@@ -124,6 +126,21 @@ $frame = @([W]::Frames())[0]
 Check 'the frame belongs to the window' ($frame -and [W]::GetWindow($frame, 4) -eq $win)
 [void][W]::MoveWindow($win, 120, 80, 640, 480, $true)
 Check 'the frame follows the window' (WaitFor { [Math]::Abs([W]::Width($frame) - 640) -le 20 -and [Math]::Abs([W]::Left($frame) - 120) -le 12 } 5)
+# What is really on the screen: colour on the edges and on the tab, the app inside.
+Start-Sleep 1
+$fl = [W]::Left($frame); $ft = [W]::Top($frame); $fw = [W]::Width($frame); $fh = [W]::Height($frame)
+$shot = New-Object Drawing.Bitmap($fw, $fh)
+$gfx = [Drawing.Graphics]::FromImage($shot); $gfx.CopyFromScreen($fl, $ft, 0, 0, $shot.Size); $gfx.Dispose()
+function Test-Blue($X, $Y) { $c = $shot.GetPixel($X, $Y); $c.R -eq 0x57 -and $c.G -eq 0x77 -and $c.B -eq 0xD9 }
+$mid = [int]($fh / 2)
+Check 'the frame is blue on all four sides' ((Test-Blue 1 $mid) -and (Test-Blue ($fw - 2) $mid) -and (Test-Blue 60 1) -and (Test-Blue 60 ($fh - 2)))
+Check 'the app shows inside the frame' (-not (Test-Blue 6 $mid) -and -not (Test-Blue ([int]($fw / 2)) $mid))
+$row = 0..($fw - 1) | ForEach-Object { $shot.GetPixel($_, 10) }
+$blue = @($row | Where-Object { $_.R -eq 0x57 -and $_.G -eq 0x77 -and $_.B -eq 0xD9 }).Count
+$white = @($row[([int]($fw / 2) - 25)..([int]($fw / 2) + 25)] | Where-Object { $_.R -gt 200 -and $_.G -gt 200 -and $_.B -gt 200 }).Count
+Write-Host "      frame ${fw}x${fh}; row 10: $blue blue, $white light in the middle"
+Check 'the tab shows the name' ($blue -gt 15 -and $white -ge 3)
+$shot.Dispose()
 [void][W]::ShowWindow($win, 0)
 Check 'the frame hides with the window' (WaitFor { [W]::Frames().Count -eq 0 } 5)
 [void][W]::ShowWindow($win, 5)
