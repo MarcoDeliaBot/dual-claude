@@ -12,6 +12,12 @@ Utilisez une **deuxième (ou troisième, ...) application Claude desktop avec un
 
 ![Un seul PC. Deux Claude.](docs/images/overview.fr.webp)
 
+## Nouveautés de la version 2.4
+
+- **Fenêtre d'installation.** Double-cliquez sur `Setup.cmd`, cochez ce que vous voulez et cliquez sur Installer. Rouvrez-la pour activer ou désactiver quelque chose. Elle parle les neuf langues de ce guide.
+- **D'autres IA sur le tableau.** Codex, Cursor et d'autres IA du PC peuvent aussi lire et écrire des notes, si vous le permettez. Voir [Tableau commun](#board).
+- **Deux skills en option**, communs à vos comptes : [wrong-once](https://github.com/MarcoDeliaBot/wrong-once), qui tient le compte des erreurs déjà faites dans un projet, et [reply-as-page](https://github.com/MarcoDeliaBot/reply-as-page), qui répond par une page. Ils sont désactivés par défaut.
+
 ## Nouveautés de la version 2.3
 
 - **Tableau commun en option**, où les comptes Claude du PC se laissent des idées et des tâches. À activer avec `-Board`. Voir [Tableau commun](#board).
@@ -93,7 +99,7 @@ Windows regroupe les boutons de la barre des tâches par identifiant d'applicati
 powershell -ExecutionPolicy Bypass -File .\scripts\Install.ps1
 ```
 
-Ou double-cliquez sur `Setup.cmd` dans le dossier principal : il fait la même chose pour le profil 2.
+Le plus simple : double-cliquez sur `Setup.cmd` dans le dossier principal, cochez ce que vous voulez et cliquez sur Installer. Avec des options, `Setup.cmd` n'affiche pas la fenêtre.
 
 Cela prépare le profil 2 et crée deux raccourcis, dans le menu Démarrer et sur le Bureau :
 
@@ -112,7 +118,7 @@ Pour un troisième compte, relancez-le avec `-Number 3` : vous obtenez **Claude 
 | 4 | `%USERPROFILE%\ClaudeProfiles\claude-4` | violette |
 | 5 et plus | `%USERPROFILE%\ClaudeProfiles\claude-N` | grise |
 
-Options : `-Number 3` pour un autre profil, `-Name "Claude Work"` pour changer le nom des raccourcis, `-DataDir "D:\Claude\work"` pour utiliser un autre dossier de données (gardez-le hors d'AppData), `-NoDesktop` pour le menu Démarrer uniquement. L'option `-ProfileName` de la version 1 fonctionne encore, mais remet le dossier de données dans AppData : déconseillé. `-SeparateCode` donne aux sessions Claude Code de ce profil leur propre dossier, `%USERPROFILE%\.claude-N` (vide au départ ; sans cette option, tous les profils partagent `%USERPROFILE%\.claude`). `-Frame` dessine autour des fenêtres un cadre de la couleur du profil, avec son nom. Un processus PowerShell caché reste actif tant que le profil est ouvert.
+Options : `-Number 3` pour un autre profil, `-Name "Claude Work"` pour changer le nom des raccourcis, `-DataDir "D:\Claude\work"` pour utiliser un autre dossier de données (gardez-le hors d'AppData), `-NoDesktop` pour le menu Démarrer uniquement. L'option `-ProfileName` de la version 1 fonctionne encore, mais remet le dossier de données dans AppData : déconseillé. `-SeparateCode` donne aux sessions Claude Code de ce profil leur propre dossier, `%USERPROFILE%\.claude-N` (vide au départ ; sans cette option, tous les profils partagent `%USERPROFILE%\.claude`). `-Frame` dessine autour des fenêtres un cadre de la couleur du profil, avec son nom. Un processus PowerShell caché reste actif tant que le profil est ouvert. `-Board`, `-OtherAIs`, `-WrongOnce` et `-ReplyAsPage` activent le tableau, le tableau pour d'autres IA et les deux skills pour tous vos comptes. Si vous en omettez une, rien ne change pour elle ; `-WrongOnce:$false` la désactive. Un skill que vous avez installé vous-même n'est jamais remplacé ni supprimé. wrong-once nécessite Python 3.9 ou plus récent ; pour qu'il arrête aussi l'agent automatiquement, installez plutôt son plugin, comme l'explique sa page.
 
 <a id="board"></a>
 
@@ -123,6 +129,7 @@ Options : `-Number 3` pour un autre profil, `-Name "Claude Work"` pour changer l
 - Installez avec `-Board` pour obtenir le dossier `%USERPROFILE%\ClaudeProfiles\board`. Chaque note est un fichier qui passe de `todo` (à faire) à `taken` (pris) puis à `done` (fait) : deux Claude ne font donc pas la même tâche.
 - **Claude Code** connaît le tableau tout seul, dans l'application principale et dans les profils supplémentaires. Dites dans l'un *« passe cette tâche à Claude 1 »*, puis dans l'autre *« lis le tableau »*.
 - **Une discussion** a besoin de l'extension Filesystem avec accès à ce dossier. Dites ensuite : *« lis le README du dossier board et suis-le »*.
+- **Codex, Cursor et d'autres IA** peuvent aussi utiliser le tableau, avec `-OtherAIs`. L'option ajoute les instructions dans `%USERPROFILE%\.agents\skills`, le dossier que lisent ces applications. Dites-y aussi *« lis le tableau »*. Codex peut vous demander l'autorisation d'écrire dans le dossier. Ce qu'une IA lit est transmis à l'entreprise qui la gère. ChatGPT dans le navigateur ne peut pas lire un dossier de votre PC.
 - Personne n'est averti : un Claude lit le tableau quand vous le demandez.
 - Une note n'est pas un ordre. Claude a pour consigne de ne commencer une tâche que si vous le demandez, et de vous consulter avant de supprimer, payer, envoyer ou publier.
 - Tous les profils peuvent lire le tableau, il est donc désactivé par défaut. N'y écrivez pas de mots de passe.
@@ -200,6 +207,7 @@ Ajoutez `-RemoveProfile` pour supprimer aussi les données locales de ce compte 
 - La version 2.1 est testée automatiquement sur les machines Windows de GitHub avec un substitut de l'application Claude : raccourcis, identifiants de la barre des tâches, relais de connexion, copie et désinstallation. Elle n'a pas encore été testée avec une vraie connexion.
 - Le cadre de la version 2.2 est testé de la même façon et a été vérifié sur la vraie application : Windows 11, Claude desktop 20.10192.1, profil 2.
 - Le tableau de la version 2.3 : son installation est testée de la même façon. Deux vrais comptes se sont passé une tâche et la réponse, depuis des discussions avec l'extension Windows-MCP (Windows 11, Claude desktop 20.10192.1). Il n'a pas encore été testé dans des sessions Claude Code.
+- Version 2.4 : la fenêtre et ses choix sont testés de la même façon, et la fenêtre a été examinée sous Windows 11. Codex CLI 0.160.1 a pris une note de Claude, fait la tâche et laissé une réponse, avec l'autorisation d'écrire dans le dossier du tableau. L'application de bureau Codex, Cursor et les autres IA n'ont pas été testés.
 - Cowork dans un profil supplémentaire n'a pas été testé. Des projets similaires signalent qu'il a besoin du dossier de données directement dans `%APPDATA%` et qu'il ne fonctionne que dans un profil à la fois.
 - Le paquet du Microsoft Store devrait se comporter de la même façon, mais n'a pas été testé. La connexion Apple devrait suivre le même chemin, mais n'a pas été testée.
 - Une installation qui n'est pas un paquet MSIX n'est pas prise en charge.

@@ -12,6 +12,12 @@
 
 ![一台电脑， 两个 Claude。](docs/images/overview.zh-CN.webp)
 
+## 版本 2.4 的新功能
+
+- **安装窗口。**双击 `Setup.cmd`，勾选需要的功能，然后点击“安装”。再次打开即可启用或关闭某项功能。支持本指南的九种语言。
+- **其他 AI 也能使用看板。**经你允许后，电脑上的 Codex、Cursor 等 AI 也可以读写便签。参见[共享看板](#board)。
+- **两个可选技能**，由你的所有账号共用：[wrong-once](https://github.com/MarcoDeliaBot/wrong-once) 记录项目中已经犯过的错误，[reply-as-page](https://github.com/MarcoDeliaBot/reply-as-page) 用页面回答。默认关闭。
+
 ## 版本 2.3 的新功能
 
 - **可选的共享看板**：电脑上的各个 Claude 账号可以互相留下想法和任务。使用 `-Board` 启用。参见[共享看板](#board)。
@@ -93,7 +99,7 @@ Windows 按应用 ID 对任务栏按钮分组，而两个实例的 ID 相同。�
 powershell -ExecutionPolicy Bypass -File .\scripts\Install.ps1
 ```
 
-也可以双击主文件夹中的 `Setup.cmd`：它会为配置文件 2 执行同样的操作。
+最简单的方法：双击主文件夹中的 `Setup.cmd`，勾选需要的功能，然后点击“安装”。带选项运行时，`Setup.cmd` 会跳过窗口。
 
 这会设置配置文件 2，并在开始菜单和桌面上创建两个快捷方式：
 
@@ -112,7 +118,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\Install.ps1
 | 4 | `%USERPROFILE%\ClaudeProfiles\claude-4` | 紫色 |
 | 5 及以上 | `%USERPROFILE%\ClaudeProfiles\claude-N` | 灰色 |
 
-选项：`-Number 3` 用于其他配置文件，`-Name "Claude Work"` 用于更改快捷方式名称，`-DataDir "D:\Claude\work"` 用于使用其他数据文件夹（请放在 AppData 之外），`-NoDesktop` 只在开始菜单中创建快捷方式。版本 1 的 `-ProfileName` 选项仍然可用，但会把数据文件夹重新放回 AppData：不推荐。`-SeparateCode` 为该配置文件的 Claude Code 会话使用单独的文件夹 `%USERPROFILE%\.claude-N`（初始为空；不加此选项时，所有配置文件共用 `%USERPROFILE%\.claude`）。`-Frame` 在窗口四周绘制配置文件颜色的边框并显示其名称。配置文件打开期间，会有一个隐藏的 PowerShell 进程保持运行。
+选项：`-Number 3` 用于其他配置文件，`-Name "Claude Work"` 用于更改快捷方式名称，`-DataDir "D:\Claude\work"` 用于使用其他数据文件夹（请放在 AppData 之外），`-NoDesktop` 只在开始菜单中创建快捷方式。版本 1 的 `-ProfileName` 选项仍然可用，但会把数据文件夹重新放回 AppData：不推荐。`-SeparateCode` 为该配置文件的 Claude Code 会话使用单独的文件夹 `%USERPROFILE%\.claude-N`（初始为空；不加此选项时，所有配置文件共用 `%USERPROFILE%\.claude`）。`-Frame` 在窗口四周绘制配置文件颜色的边框并显示其名称。配置文件打开期间，会有一个隐藏的 PowerShell 进程保持运行。`-Board`、`-OtherAIs`、`-WrongOnce` 和 `-ReplyAsPage` 会为你的所有账号启用看板、供其他 AI 使用的看板以及这两个技能。省略某个选项则保持原样；`-WrongOnce:$false` 将其关闭。你自行安装的技能绝不会被替换或删除。wrong-once 需要 Python 3.9 或更高版本；如果希望它还能自动阻止智能体，请按其页面说明改为安装插件。
 
 <a id="board"></a>
 
@@ -123,6 +129,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\Install.ps1
 - 使用 `-Board` 安装后，会创建文件夹 `%USERPROFILE%\ClaudeProfiles\board`。每条便签是一个文件，依次从 `todo`（待办）移到 `taken`（已领取）再到 `done`（完成），避免两个 Claude 做同一件事。
 - **Claude Code** 在主应用和额外配置文件中都会自动识别看板。在一个里说“把这个任务交给 Claude 1”，在另一个里说“读一下看板”。
 - **聊天**需要 Filesystem 扩展，并允许它访问该文件夹。然后说：“阅读 board 文件夹中的 README 并照做”。
+- **Codex、Cursor 等其他 AI** 也可以使用看板，只需加上 `-OtherAIs`。它会把说明放到这些应用读取的文件夹 `%USERPROFILE%\.agents\skills` 中。在那里同样说“读一下看板”。Codex 可能会请求写入该文件夹的权限。AI 读取的内容会发送给其运营公司。浏览器中的 ChatGPT 无法读取你电脑上的文件夹。
 - 不会发送通知：只有在你要求时，Claude 才会读取看板。
 - 便签不是命令。Claude 收到的指示是：只有在你要求时才开始任务，并在删除、付款、发送或发布之前先征求你的同意。
 - 所有配置文件都能读取看板，因此默认关闭。请勿在上面写密码。
@@ -200,6 +207,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\Uninstall.ps1 -Number 2
 - 版本 2.1 在 GitHub 的 Windows 机器上使用 Claude 应用的替身自动测试：快捷方式、任务栏 ID、登录转发、复制和卸载。尚未用真实登录测试。
 - 版本 2.2 的边框以同样方式测试，并已在真实应用上检查：Windows 11、Claude desktop 20.10192.1、配置文件 2。
 - 版本 2.3 的看板：安装过程以同样方式测试。两个真实账号已在使用 Windows-MCP 扩展的聊天中交接了一项任务并返回结果（Windows 11、Claude desktop 20.10192.1）。尚未在 Claude Code 会话中测试。
+- 版本 2.4：窗口及其选项以同样方式测试，并在 Windows 11 上目视检查过窗口。Codex CLI 0.160.1 在获准写入看板文件夹的情况下，领取了 Claude 的一条便签，完成任务并留下了答复。Codex 桌面应用、Cursor 和其他 AI 尚未测试。
 - 尚未测试额外配置文件中的 Cowork。类似项目反映，它要求数据文件夹直接位于 `%APPDATA%` 中，并且同一时间只能在一个配置文件中运行。
 - Microsoft Store 包的表现应该相同，但尚未测试。Apple 登录应该走相同的流程，但尚未测试。
 - 不支持非 MSIX 包的安装方式。
