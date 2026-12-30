@@ -47,10 +47,18 @@ if ($ConfigDir) { $env:CLAUDE_CONFIG_DIR = $ConfigDir }
 $dataDir = if ($DataDir) { $DataDir.TrimEnd('\') } else { Join-Path $env:LOCALAPPDATA $ProfileName }
 $logFile = Join-Path $env:TEMP 'claude-secondary-login.log'
 
+# Two listeners can touch the same file at the same moment: try again, and never
+# stop listening because of it.
+function Invoke-WithRetry([scriptblock]$Action) {
+    foreach ($try in 1..20) {
+        try { & $Action; return } catch { Start-Sleep -Milliseconds 50 }
+    }
+}
+
 function Write-Log([string]$Message) {
     $line = '{0} {1}' -f (Get-Date -Format 'HH:mm:ss'), $Message
     Write-Host $line
-    Add-Content -Path $logFile -Value $line -Encoding UTF8
+    Invoke-WithRetry { Add-Content -LiteralPath $logFile -Value $line -Encoding UTF8 -ErrorAction Stop }
 }
 
 function Get-LoginProcess {
@@ -62,7 +70,7 @@ function Get-LoginProcess {
 # Only one listener at a time: with two, both would take the same link. The
 # newest one writes its process ID here, and the older one then stops.
 $ownerFile = Join-Path $env:TEMP 'claude-secondary-login.pid'
-Set-Content -LiteralPath $ownerFile -Value $PID
+Invoke-WithRetry { Set-Content -LiteralPath $ownerFile -Value $PID -ErrorAction Stop }
 
 # A Claude that is already running may still have an old link in its command line.
 $seen = @{}
