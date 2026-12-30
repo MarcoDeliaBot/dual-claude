@@ -10,6 +10,16 @@ Utilisez une **deuxième (ou troisième, ...) application Claude desktop avec un
 
 > Contournement non officiel proposé par la communauté. Non affilié à Anthropic ni approuvé par Anthropic. Il repose sur un comportement non documenté de l'application et peut cesser de fonctionner après une mise à jour de Claude.
 
+## Nouveautés de la version 2.1
+
+- **Les noms d'utilisateur avec des lettres accentuées ou asiatiques fonctionnent.** Avant, les raccourcis ne faisaient rien sur ces PC.
+- **Le profil 2 n'est plus confondu avec les profils 20 à 29.**
+- **Connexion plus sûre.** Un seul relais écoute à la fois, et les anciens liens sont ignorés.
+- **Paramètres, mémoire et historique de Claude Code séparés** pour un profil, en option, avec `-SeparateCode`.
+- **Un message d'erreur s'affiche** si Claude ne peut pas démarrer, au lieu de rien. Si Windows refuse de lancer l'application directement, son alias `claude-desktop.exe` est utilisé.
+
+Pour mettre à jour, téléchargez la nouvelle version et relancez `Install.ps1` avec les mêmes options. Le compte reste connecté.
+
 ## Nouveautés de la version 2
 
 - **Les extensions fonctionnent dans l'application supplémentaire.** Son dossier de données est désormais `%USERPROFILE%\ClaudeProfiles\claude-2`, hors d'AppData. Avec le dossier de la version 1, dans AppData, des extensions comme Windows-MCP ou Filesystem ne s'installaient pas.
@@ -72,6 +82,8 @@ Windows regroupe les boutons de la barre des tâches par identifiant d'applicati
 powershell -ExecutionPolicy Bypass -File .\scripts\Install.ps1
 ```
 
+Ou double-cliquez sur `Setup.cmd` dans le dossier principal : il fait la même chose pour le profil 2.
+
 Cela prépare le profil 2 et crée deux raccourcis, dans le menu Démarrer et sur le Bureau :
 
 | Raccourci | Ce qu'il fait |
@@ -89,7 +101,7 @@ Pour un troisième compte, relancez-le avec `-Number 3` : vous obtenez **Claude 
 | 4 | `%USERPROFILE%\ClaudeProfiles\claude-4` | violette |
 | 5 et plus | `%USERPROFILE%\ClaudeProfiles\claude-N` | grise |
 
-Options : `-Number 3` pour un autre profil, `-Name "Claude Work"` pour changer le nom des raccourcis, `-DataDir "D:\Claude\work"` pour utiliser un autre dossier de données (gardez-le hors d'AppData), `-NoDesktop` pour le menu Démarrer uniquement. L'option `-ProfileName` de la version 1 fonctionne encore, mais remet le dossier de données dans AppData : déconseillé.
+Options : `-Number 3` pour un autre profil, `-Name "Claude Work"` pour changer le nom des raccourcis, `-DataDir "D:\Claude\work"` pour utiliser un autre dossier de données (gardez-le hors d'AppData), `-NoDesktop` pour le menu Démarrer uniquement. L'option `-ProfileName` de la version 1 fonctionne encore, mais remet le dossier de données dans AppData : déconseillé. `-SeparateCode` donne aux sessions Claude Code de ce profil leur propre dossier, `%USERPROFILE%\.claude-N` (vide au départ ; sans cette option, tous les profils partagent `%USERPROFILE%\.claude`).
 
 <a id="upgrade"></a>
 ## Mise à jour depuis la version 1
@@ -158,10 +170,11 @@ Ajoutez `-RemoveProfile` pour supprimer aussi les données locales de ce compte 
 
 - La version 1 a été testée sur deux machines sous Windows 11 (dont une avec une build Insider Preview) et connexion Google, toutes deux avec Claude desktop installé via l'installeur MSIX (`SignatureKind` `Developer`, version 18.35363 sur la première). Sur la deuxième machine, une installation neuve faite en suivant uniquement ce README a fonctionné.
 - La version 2 a été testée sur une machine sous Windows 11 avec Claude desktop 19.9903.1 installé via l'installeur MSIX : profils 2 à 11 avec leurs boutons et leurs icônes, Windows-MCP dans le profil 2, et un profil connecté copié dans le nouveau dossier, qui est resté connecté. Le relais de connexion n'a pas été retesté avec la version 2 : seul son dossier de données a changé.
-- Cowork dans un profil supplémentaire n'a pas été testé.
+- La version 2.1 est testée automatiquement sur les machines Windows de GitHub avec un substitut de l'application Claude : raccourcis, identifiants de la barre des tâches, relais de connexion, copie et désinstallation. Elle n'a pas encore été testée avec une vraie connexion.
+- Cowork dans un profil supplémentaire n'a pas été testé. Des projets similaires signalent qu'il a besoin du dossier de données directement dans `%APPDATA%` et qu'il ne fonctionne que dans un profil à la fois.
 - Le paquet du Microsoft Store devrait se comporter de la même façon, mais n'a pas été testé. La connexion Apple devrait suivre le même chemin, mais n'a pas été testée.
 - Une installation qui n'est pas un paquet MSIX n'est pas prise en charge.
-- L'instance principale et les instances supplémentaires sont indépendantes : paramètres, extensions, serveurs MCP et sessions Claude Code ne sont pas partagés.
+- L'instance principale et les instances supplémentaires ont une connexion, des paramètres d'application, des extensions et des serveurs MCP séparés. Les paramètres, la mémoire et l'historique de Claude Code sont partagés, sauf si vous installez avec `-SeparateCode`.
 - Si Anthropic propose un jour un changement de compte intégré, utilisez-le plutôt.
 
 ## Soutenir le projet

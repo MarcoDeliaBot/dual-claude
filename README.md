@@ -8,6 +8,16 @@ Run a **second (or third, ...) Claude desktop app with a different account**, at
 
 > Unofficial community workaround. Not affiliated with or endorsed by Anthropic. It relies on undocumented app behavior and may stop working after a Claude update.
 
+## What's new in version 2.1
+
+- **User names with accented or Asian letters work.** Before, the shortcuts did nothing on those PCs.
+- **Profile 2 is no longer mixed up with profiles 20 to 29.**
+- **Safer sign-in.** Only one forwarder listens at a time, and old links are ignored.
+- **Optional separate Claude Code settings, memory and history** for a profile, with `-SeparateCode`.
+- **An error message appears** if Claude cannot start, instead of nothing. If Windows refuses to start the app directly, its `claude-desktop.exe` alias is used.
+
+To update, download the new version and run `Install.ps1` again with the same options. You stay signed in.
+
 ## What's new in version 2
 
 - **Extensions work in the extra app.** Its data folder is now `%USERPROFILE%\ClaudeProfiles\claude-2`, outside AppData. With the version 1 folder in AppData, extensions such as Windows-MCP or Filesystem did not install.
@@ -70,6 +80,8 @@ Windows groups taskbar buttons by app ID, and both instances have the same one. 
 powershell -ExecutionPolicy Bypass -File .\scripts\Install.ps1
 ```
 
+Or double-click `Setup.cmd` in the main folder: it does the same for profile 2.
+
 This sets up profile 2 and creates two shortcuts in the Start menu and on the desktop:
 
 | Shortcut | What it does |
@@ -87,7 +99,7 @@ For a third account, run it again with `-Number 3`: you get **Claude 3** and **C
 | 4 | `%USERPROFILE%\ClaudeProfiles\claude-4` | purple |
 | 5 and more | `%USERPROFILE%\ClaudeProfiles\claude-N` | grey |
 
-Options: `-Number 3` for another profile, `-Name "Claude Work"` to change the shortcut name, `-DataDir "D:\Claude\work"` to use another data folder (keep it outside AppData), `-NoDesktop` for the Start menu only. The version 1 option `-ProfileName` still works but puts the data folder in AppData again: not recommended.
+Options: `-Number 3` for another profile, `-Name "Claude Work"` to change the shortcut name, `-DataDir "D:\Claude\work"` to use another data folder (keep it outside AppData), `-NoDesktop` for the Start menu only. The version 1 option `-ProfileName` still works but puts the data folder in AppData again: not recommended. `-SeparateCode` gives the Claude Code sessions of this profile their own folder, `%USERPROFILE%\.claude-N` (it starts empty; without it all profiles share `%USERPROFILE%\.claude`).
 
 ## Upgrade from version 1
 
@@ -155,10 +167,11 @@ Add `-RemoveProfile` to also delete that account's local data (close its window 
 
 - Version 1 was tested on two machines with Windows 11 (one of them an Insider Preview build) and Google sign-in, both with Claude desktop installed from the MSIX installer (`SignatureKind` `Developer`, version 18.35363 on the first one). On the second machine, a fresh install that only followed this README worked.
 - Version 2 was tested on one machine with Windows 11 and Claude desktop 19.9903.1 from the MSIX installer: profiles 2 to 11 with their taskbar buttons and icons, Windows-MCP in profile 2, and a signed-in profile copied to the new folder, which stayed signed in. The sign-in forwarder was not tested again with version 2: only its data folder changed.
-- Cowork in an extra profile has not been tested.
+- Version 2.1 is tested automatically on GitHub's Windows machines with a stand-in for the Claude app: shortcuts, taskbar IDs, sign-in forwarding, copy and uninstall. It has not been tested yet with a real sign-in.
+- Cowork in an extra profile has not been tested. Similar projects report that it needs the data folder directly in `%APPDATA%`, and that it runs in one profile at a time.
 - The Microsoft Store package should behave the same, but has not been tested. Apple sign-in should take the same path but has not been tested.
 - An installation that is not an MSIX package is not supported.
-- The main and the extra instances are independent: settings, extensions, MCP servers and Claude Code sessions are not shared.
+- The main and the extra instances have separate sign-ins, app settings, extensions and MCP servers. Claude Code settings, memory and history are shared, unless you install with `-SeparateCode`.
 - If Anthropic ships built-in account switching, use that instead.
 
 ## Support

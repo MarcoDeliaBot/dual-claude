@@ -32,6 +32,11 @@
     Version 1 option: data folder name under %LOCALAPPDATA%. Not recommended,
     see DataDir. To move an existing version 1 profile, use Move-ClaudeProfile.ps1.
 
+.PARAMETER SeparateCode
+    Give the Claude Code sessions of this profile their own settings, memory
+    and history, in %USERPROFILE%\.claude-<Number>. Without it, every profile
+    uses the same %USERPROFILE%\.claude folder. The new folder starts empty.
+
 .PARAMETER NoDesktop
     Create the Start menu shortcuts only.
 #>
@@ -40,6 +45,7 @@ param(
     [string]$Name,
     [string]$DataDir,
     [string]$ProfileName,
+    [switch]$SeparateCode,
     [switch]$NoDesktop
 )
 
@@ -55,7 +61,7 @@ if (Test-InAppData $p.DataDir) {
 $installDir = Join-Path $env:LOCALAPPDATA 'ClaudeSecondary'
 New-Item -ItemType Directory -Force -Path $installDir | Out-Null
 foreach ($f in 'Start-ClaudeSecondary.ps1', 'Watch-ClaudeLogin.ps1', 'ClaudeProfiles.ps1') {
-    Copy-Item -Path (Join-Path $PSScriptRoot $f) -Destination $installDir -Force
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot $f) -Destination $installDir -Force
 }
 # Created here, by PowerShell, so the folder exists before the app starts.
 New-Item -ItemType Directory -Force -Path $p.DataDir | Out-Null
@@ -76,9 +82,14 @@ $ps = 'powershell.exe -NoProfile -ExecutionPolicy Bypass'
 $start = "$installDir\Start-ClaudeSecondary.ps1"
 $watch = "$installDir\Watch-ClaudeLogin.ps1"
 $dir = $p.DataDir
+$codeArg = ''
+if ($SeparateCode) {
+    $codeDir = Join-Path $env:USERPROFILE ".claude-$($p.Number)"
+    $codeArg = " -ConfigDir `"$codeDir`""
+}
 
-$startCmd = "$ps -WindowStyle Hidden -File `"$start`" -DataDir `"$dir`" -AppId `"$($p.AppId)`" -Name `"$($p.Name)`" -Icon `"$iconPath`""
-$watchCmd = "$ps -WindowStyle Minimized -File `"$watch`" -DataDir `"$dir`" -Minutes 10"
+$startCmd = "$ps -WindowStyle Hidden -File `"$start`" -DataDir `"$dir`" -AppId `"$($p.AppId)`" -Name `"$($p.Name)`" -Icon `"$iconPath`"$codeArg"
+$watchCmd = "$ps -WindowStyle Minimized -File `"$watch`" -DataDir `"$dir`" -Minutes 10$codeArg"
 # VBScript doubles quotes inside string literals.
 $startVbs = $startCmd.Replace('"', '""')
 $watchVbs = $watchCmd.Replace('"', '""')
@@ -92,8 +103,9 @@ sh.Run "$startVbs", 0, False
 "@
 $openVbsPath = Join-Path $installDir "$($p.Name).vbs"
 $loginVbsPath = Join-Path $installDir "$($p.Name) - Login.vbs"
-Set-Content -Path $openVbsPath -Value $openVbs -Encoding ASCII
-Set-Content -Path $loginVbsPath -Value $loginVbs -Encoding ASCII
+# UTF-16: with ASCII, a user name with accented or Asian letters became ? and the shortcut did nothing.
+Set-Content -LiteralPath $openVbsPath -Value $openVbs -Encoding Unicode
+Set-Content -LiteralPath $loginVbsPath -Value $loginVbs -Encoding Unicode
 
 $wscript = Join-Path $env:WINDIR 'System32\wscript.exe'
 $shell = New-Object -ComObject WScript.Shell
@@ -101,13 +113,14 @@ $shell = New-Object -ComObject WScript.Shell
 $folders = @([Environment]::GetFolderPath('Programs'))
 if (-not $NoDesktop) { $folders += [Environment]::GetFolderPath('Desktop') }
 
-foreach ($folder in $folders) {
+# Windows returns an empty path for a folder that does not exist.
+foreach ($folder in $folders | Where-Object { $_ }) {
     foreach ($item in @(
             @{ File = "$($p.Name).lnk"; Vbs = $openVbsPath; Text = "Claude desktop, profile $($p.Number)" },
             @{ File = "$($p.Name) - Login.lnk"; Vbs = $loginVbsPath; Text = "Sign in Claude desktop, profile $($p.Number)" })) {
         $path = Join-Path $folder $item.File
         # A new file, so nothing of an older shortcut stays.
-        if (Test-Path $path) { Remove-Item $path -Force }
+        if (Test-Path -LiteralPath $path) { Remove-Item -LiteralPath $path -Force }
         $lnk = $shell.CreateShortcut($path)
         $lnk.TargetPath = $wscript
         $lnk.Arguments = "`"$($item.Vbs)`""
@@ -120,4 +133,5 @@ foreach ($folder in $folders) {
 
 Write-Host ''
 Write-Host "Data folder: $dir"
+if ($SeparateCode) { Write-Host "Claude Code folder: $codeDir" }
 Write-Host "Done. First time: sign out of claude.ai in your default browser, then open '$($p.Name) - Login'."

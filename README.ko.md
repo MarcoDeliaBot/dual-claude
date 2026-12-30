@@ -10,6 +10,16 @@ Windows에서 기본 앱과 동시에 **다른 계정으로 두 번째(또는 �
 
 > 비공식 커뮤니티 해결책입니다. Anthropic과 제휴하거나 Anthropic의 승인을 받은 것이 아닙니다. 문서화되지 않은 앱 동작에 의존하므로 Claude 업데이트 후 작동하지 않을 수 있습니다.
 
+## 버전 2.1의 새로운 기능
+
+- **악센트 문자나 한글 등이 포함된 사용자 이름에서도 작동합니다.** 이전에는 그런 PC에서 바로 가기가 아무 동작도 하지 않았습니다.
+- **프로필 2가 더 이상 프로필 20~29와 혼동되지 않습니다.**
+- **더 안전한 로그인.** 한 번에 하나의 전달기만 대기하며, 오래된 링크는 무시됩니다.
+- **Claude Code 설정, 메모리, 기록을 프로필별로 분리**할 수 있습니다(선택 사항, `-SeparateCode`).
+- **Claude를 시작할 수 없으면 오류 메시지가 표시됩니다.** 이전에는 아무것도 표시되지 않았습니다. Windows가 앱의 직접 실행을 거부하면 별칭 `claude-desktop.exe`를 사용합니다.
+
+업데이트하려면 새 버전을 다운로드하고 같은 옵션으로 `Install.ps1`을 다시 실행하세요. 로그인된 상태가 유지됩니다.
+
 ## 버전 2의 새로운 기능
 
 - **추가 앱에서 확장 프로그램이 작동합니다.** 이제 데이터 폴더는 AppData 밖의 `%USERPROFILE%\ClaudeProfiles\claude-2`입니다. AppData 안에 있던 버전 1의 폴더에서는 Windows-MCP나 Filesystem 같은 확장 프로그램이 설치되지 않았습니다.
@@ -72,6 +82,8 @@ Windows는 작업 표시줄 단추를 앱 ID별로 묶는데, 두 인스턴스�
 powershell -ExecutionPolicy Bypass -File .\scripts\Install.ps1
 ```
 
+또는 기본 폴더의 `Setup.cmd`를 두 번 클릭하세요. 프로필 2에 대해 같은 작업을 합니다.
+
 프로필 2가 준비되고, 시작 메뉴와 바탕 화면에 바로 가기 두 개가 만들어집니다:
 
 | 바로 가기 | 기능 |
@@ -89,7 +101,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\Install.ps1
 | 4 | `%USERPROFILE%\ClaudeProfiles\claude-4` | 보라색 |
 | 5 이상 | `%USERPROFILE%\ClaudeProfiles\claude-N` | 회색 |
 
-옵션: `-Number 3`으로 다른 프로필, `-Name "Claude Work"`로 바로 가기 이름 변경, `-DataDir "D:\Claude\work"`로 다른 데이터 폴더 사용(AppData 밖에 두세요), `-NoDesktop`으로 시작 메뉴에만 생성. 버전 1의 `-ProfileName` 옵션도 아직 작동하지만, 데이터 폴더를 다시 AppData에 두므로 권장하지 않습니다.
+옵션: `-Number 3`으로 다른 프로필, `-Name "Claude Work"`로 바로 가기 이름 변경, `-DataDir "D:\Claude\work"`로 다른 데이터 폴더 사용(AppData 밖에 두세요), `-NoDesktop`으로 시작 메뉴에만 생성. 버전 1의 `-ProfileName` 옵션도 아직 작동하지만, 데이터 폴더를 다시 AppData에 두므로 권장하지 않습니다. `-SeparateCode`를 사용하면 이 프로필의 Claude Code 세션이 전용 폴더 `%USERPROFILE%\.claude-N`을 사용합니다(처음에는 비어 있습니다. 사용하지 않으면 모든 프로필이 `%USERPROFILE%\.claude`를 공유합니다).
 
 <a id="upgrade"></a>
 ## 버전 1에서 업데이트
@@ -158,10 +170,11 @@ powershell -ExecutionPolicy Bypass -File .\scripts\Uninstall.ps1 -Number 2
 
 - 버전 1은 Windows 11 컴퓨터 두 대(그중 한 대는 Insider Preview 빌드)에서 Google 로그인으로 테스트했으며, 두 대 모두 MSIX 설치 프로그램으로 Claude 데스크톱을 설치했습니다(`SignatureKind` `Developer`, 첫 번째 컴퓨터의 버전은 18.35363). 두 번째 컴퓨터에서는 이 README만 따라 새로 설치한 환경에서 정상 작동했습니다.
 - 버전 2는 Windows 11과 MSIX 설치 프로그램의 Claude 데스크톱 19.9903.1이 설치된 컴퓨터 한 대에서 테스트했습니다: 프로필 2~11과 각 작업 표시줄 단추 및 아이콘, 프로필 2의 Windows-MCP, 그리고 새 폴더로 복사한 뒤에도 로그인 상태가 유지된 프로필. 로그인 전달기는 버전 2에서 다시 테스트하지 않았습니다. 데이터 폴더만 바뀌었습니다.
-- 추가 프로필의 Cowork는 테스트하지 않았습니다.
+- 버전 2.1은 GitHub의 Windows 컴퓨터에서 Claude 앱 대체 프로그램으로 자동 테스트됩니다(바로 가기, 작업 표시줄 ID, 로그인 전달, 복사, 제거). 실제 로그인으로는 아직 테스트하지 않았습니다.
+- 추가 프로필의 Cowork는 테스트하지 않았습니다. 비슷한 프로젝트에 따르면 데이터 폴더가 `%APPDATA%` 바로 아래에 있어야 하며, 한 번에 한 프로필에서만 실행됩니다.
 - Microsoft Store 패키지도 같은 방식으로 동작할 것으로 보이지만 테스트하지 않았습니다. Apple 로그인도 같은 경로를 거칠 것으로 보이지만 테스트하지 않았습니다.
 - MSIX 패키지가 아닌 설치는 지원하지 않습니다.
-- 기본 인스턴스와 추가 인스턴스는 서로 독립적입니다. 설정, 확장 프로그램, MCP 서버, Claude Code 세션은 공유되지 않습니다.
+- 기본 인스턴스와 추가 인스턴스는 로그인, 앱 설정, 확장 프로그램, MCP 서버가 서로 분리되어 있습니다. Claude Code 설정, 메모리, 기록은 `-SeparateCode`로 설치하지 않는 한 공유됩니다.
 - Anthropic이 공식 계정 전환 기능을 내놓으면 그 기능을 사용하세요.
 
 ## 후원
