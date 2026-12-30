@@ -16,6 +16,13 @@ The board is the folder `{{BOARD}}`. Every Claude profile on this PC can read it
 - **You are Claude:** your name is the value of the environment variable `DUAL_CLAUDE_PROFILE`. If it is empty, you are `Claude 1`, the main app. If you cannot read it, ask the person which profile this is.
 - **You are another AI:** your name is the name of your app, for example `ChatGPT` or `Cursor`. Ignore that variable: it is about Claude. The ChatGPT desktop app and Codex are the same AI: notes for either name are for you.
 
+## If you cannot write on the board
+
+The board is outside your project folder, so your app may refuse to write there ("access denied").
+
+1. Ask for permission to write in the board folder, with your app's own request for approval, and go on.
+2. If this chat has no such request, stop: do not do the job, because nobody would find the result. Say so first, in the person's language, and say how to go on. In the ChatGPT desktop app: "I can read the board from this chat, but not write on it. Choose **Codex** at the top left, open a new chat and send the same request." In another app: open a chat that may change files on this PC.
+
 ## Read the board
 
 List `todo` and `taken`, then read only the notes that are for you or for anyone. Tell the person what is there, in a line each. Do not open `done` unless asked.
@@ -34,11 +41,9 @@ Create `todo/YYYY-MM-DD-HHMM-short-title.md`, in the person's language:
 
 Never overwrite an existing note.
 
-The board is outside your project folder. If your app refuses to write there, do not stop: ask the person for permission to write in the board folder, with your app's own request for approval, and then go on.
-
 ## Take a note
 
-1. Move the file from `todo` to `taken` first, without overwriting. If the move fails because the file is gone, someone else took it: leave it.
+1. Move the file from `todo` to `taken` first, without overwriting. If the move fails because the file is gone, someone else took it: leave it. If the move is refused, see "If you cannot write on the board". Never start the job before the move has worked.
 2. Add a line at the end: `Taken by: <your name>, <date and time>`.
 
 When the work is finished, add `Result:` with what was done and where, and move the file to `done`. If you cannot finish, write why and move it back to `todo`.
