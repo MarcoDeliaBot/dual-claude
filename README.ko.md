@@ -15,7 +15,7 @@ Windows에서 기본 앱과 동시에 **다른 계정으로 두 번째(또는 �
 ## 버전 2.4의 새로운 기능
 
 - **설치 창.** `Setup.cmd`를 두 번 클릭하고 원하는 항목에 체크한 뒤 설치를 누르세요. 다시 열면 켜거나 끌 수 있습니다. 이 안내서의 아홉 개 언어를 지원합니다.
-- **다른 AI도 보드 사용.** 허용하면 PC의 Codex, Cursor 등 다른 AI도 메모를 읽고 쓸 수 있습니다. [공유 보드](#board)를 참고하세요.
+- **다른 AI도 보드 사용.** 허용하면 PC의 ChatGPT (Codex), Cursor 등 다른 AI도 메모를 읽고 쓸 수 있습니다. [공유 보드](#board)를 참고하세요.
 - **선택 스킬 두 가지**(모든 계정 공용): 프로젝트에서 이미 한 실수를 기록하는 [wrong-once](https://github.com/MarcoDeliaBot/wrong-once)와 페이지로 답하는 [reply-as-page](https://github.com/MarcoDeliaBot/reply-as-page). 기본적으로 꺼져 있습니다.
 
 ## 버전 2.3의 새로운 기능
@@ -124,12 +124,12 @@ powershell -ExecutionPolicy Bypass -File .\scripts\Install.ps1
 
 ## 공유 보드
 
-![“이 작업을 Claude 2에게 넘겨 줘” “보드를 읽어 줘”](docs/images/board.ko.webp)
+![“이 작업을 Claude 2에게 넘겨 줘” “보드를 읽어 줘” Claude 1, Claude 2, ChatGPT](docs/images/board.ko.webp)
 
 - `-Board`로 설치하면 `%USERPROFILE%\ClaudeProfiles\board` 폴더가 생깁니다. 메모 하나가 파일 하나이며 `todo`(할 일)에서 `taken`(진행 중), `done`(완료)으로 옮겨지므로 두 Claude가 같은 작업을 하지 않습니다.
 - **Claude Code**는 기본 앱과 추가 프로필에서 보드를 스스로 인식합니다. 한쪽에서 "이 작업을 Claude 1에게 넘겨 줘", 다른 쪽에서 "보드를 읽어 줘"라고 말하세요.
 - **채팅**에서는 해당 폴더에 접근할 수 있는 Filesystem 확장 프로그램이 필요합니다. 그런 다음 "board 폴더의 README를 읽고 따라 줘"라고 말하세요.
-- **Codex, Cursor 등 다른 AI**도 `-OtherAIs`로 보드를 쓸 수 있습니다. 이 앱들이 읽는 폴더인 `%USERPROFILE%\.agents\skills`에 안내를 추가합니다. 거기서도 "보드를 읽어 줘"라고 말하세요. Codex가 폴더에 쓸 권한을 요청할 수 있습니다. AI가 읽은 내용은 해당 운영 회사로 전송됩니다. 브라우저의 ChatGPT는 PC의 폴더를 읽을 수 없습니다.
+- **ChatGPT, Cursor 등 다른 AI**도 `-OtherAIs`로 보드를 쓸 수 있습니다. 이 앱들이 읽는 폴더인 `%USERPROFILE%\.agents\skills`에 안내를 추가합니다. ChatGPT 데스크톱 앱에서는 왼쪽 위에서 **Codex**를 고르고 "dual-claude-board를 사용해서 보드를 읽어 줘"라고 말하세요. 일반 채팅은 보드를 읽을 수 있지만 쓸 수는 없습니다. 폴더에 쓸 권한을 요청할 수 있습니다. AI가 읽은 내용은 해당 운영 회사로 전송됩니다. 브라우저의 ChatGPT는 PC의 폴더를 읽을 수 없습니다.
 - 알림은 없습니다. Claude는 요청할 때만 보드를 읽습니다.
 - 메모는 명령이 아닙니다. Claude는 사용자가 요청할 때만 작업을 시작하고, 삭제, 결제, 전송, 게시 전에 확인을 받도록 안내받습니다.
 - 모든 프로필이 보드를 읽을 수 있으므로 기본적으로 꺼져 있습니다. 비밀번호를 적지 마세요.
@@ -207,7 +207,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\Uninstall.ps1 -Number 2
 - 버전 2.1은 GitHub의 Windows 컴퓨터에서 Claude 앱 대체 프로그램으로 자동 테스트됩니다(바로 가기, 작업 표시줄 ID, 로그인 전달, 복사, 제거). 실제 로그인으로는 아직 테스트하지 않았습니다.
 - 버전 2.2의 테두리도 같은 방식으로 테스트하며 실제 앱에서도 확인했습니다: Windows 11, Claude desktop 20.10192.1, 프로필 2.
 - 버전 2.3의 보드: 설치는 같은 방식으로 테스트합니다. 실제 두 계정이 Windows-MCP 확장 프로그램을 사용하는 채팅에서 작업과 답변을 주고받았습니다(Windows 11, Claude desktop 20.10192.1). Claude Code 세션에서는 아직 테스트하지 않았습니다.
-- 버전 2.4: 창과 선택 항목은 같은 방식으로 테스트하며, 창 모양은 Windows 11에서 직접 확인했습니다. Codex CLI 0.160.1은 보드 폴더에 쓸 권한을 받은 상태에서 Claude의 메모를 맡아 작업을 마치고 답변을 남겼습니다. Codex 데스크톱 앱, Cursor, 다른 AI는 테스트하지 않았습니다.
+- 버전 2.4: 창과 선택 항목은 같은 방식으로 테스트하며, 창 모양은 Windows 11에서 직접 확인했습니다. ChatGPT 데스크톱 앱(26.1215, Codex로 전환)과 Codex CLI 0.160.1은 각각 Claude의 메모를 맡아 작업을 마치고 답변을 남겼습니다. Cursor와 다른 AI는 테스트하지 않았습니다.
 - 추가 프로필의 Cowork는 테스트하지 않았습니다. 비슷한 프로젝트에 따르면 데이터 폴더가 `%APPDATA%` 바로 아래에 있어야 하며, 한 번에 한 프로필에서만 실행됩니다.
 - Microsoft Store 패키지도 같은 방식으로 동작할 것으로 보이지만 테스트하지 않았습니다. Apple 로그인도 같은 경로를 거칠 것으로 보이지만 테스트하지 않았습니다.
 - MSIX 패키지가 아닌 설치는 지원하지 않습니다.

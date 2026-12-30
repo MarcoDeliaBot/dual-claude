@@ -15,7 +15,7 @@ Usa una **segunda (o tercera, ...) app de Claude desktop con otra cuenta**, a la
 ## Novedades de la versión 2.4
 
 - **Ventana de instalación.** Haz doble clic en `Setup.cmd`, marca lo que quieras y pulsa Instalar. Vuelve a abrirla para activar o desactivar algo. Habla los nueve idiomas de esta guía.
-- **Otras IA en la pizarra.** Codex, Cursor y otras IA del PC también pueden leer y escribir notas, si lo permites. Consulta [Pizarra compartida](#board).
+- **Otras IA en la pizarra.** ChatGPT (Codex), Cursor y otras IA del PC también pueden leer y escribir notas, si lo permites. Consulta [Pizarra compartida](#board).
 - **Dos skills opcionales**, compartidas entre tus cuentas: [wrong-once](https://github.com/MarcoDeliaBot/wrong-once), que lleva la cuenta de los errores ya cometidos en un proyecto, y [reply-as-page](https://github.com/MarcoDeliaBot/reply-as-page), que responde con una página. Están desactivadas de forma predeterminada.
 
 ## Novedades de la versión 2.3
@@ -124,12 +124,12 @@ Opciones: `-Number 3` para otro perfil, `-Name "Claude Trabajo"` para cambiar el
 
 ## Pizarra compartida
 
-![«Pasa este trabajo a Claude 2» «Lee la pizarra»](docs/images/board.es.webp)
+![«Pasa este trabajo a Claude 2» «Lee la pizarra» Claude 1, Claude 2, ChatGPT](docs/images/board.es.webp)
 
 - Instala con `-Board` para tener la carpeta `%USERPROFILE%\ClaudeProfiles\board`. Cada nota es un archivo y pasa de `todo` (pendiente) a `taken` (en curso) y a `done` (hecho), así dos Claude no hacen el mismo trabajo.
 - **Claude Code** conoce la pizarra por sí solo, en la app principal y en los perfiles adicionales. En uno di *«pasa este trabajo a Claude 1»* y en el otro *«lee la pizarra»*.
 - **Un chat** necesita la extensión Filesystem con acceso a esa carpeta. Después di: *«lee el README de la carpeta board y síguelo»*.
-- **Codex, Cursor y otras IA** también pueden usar la pizarra, con `-OtherAIs`. Añade las instrucciones a `%USERPROFILE%\.agents\skills`, la carpeta que leen esas apps. Di también allí *«lee la pizarra»*. Codex puede pedirte permiso para escribir en la carpeta. Lo que lee una IA llega a la empresa que la gestiona. ChatGPT en el navegador no puede leer una carpeta de tu PC.
+- **ChatGPT, Cursor y otras IA** también pueden usar la pizarra, con `-OtherAIs`. Añade las instrucciones a `%USERPROFILE%\.agents\skills`, la carpeta que leen esas apps. En la app de escritorio de ChatGPT elige **Codex** arriba a la izquierda y di *«usa dual-claude-board: lee la pizarra»*. Sus chats normales pueden leer la pizarra, pero no escribir en ella. Puede pedirte permiso para escribir en la carpeta. Lo que lee una IA llega a la empresa que la gestiona. ChatGPT en el navegador no puede leer una carpeta de tu PC.
 - Nadie recibe avisos: un Claude lee la pizarra cuando se lo pides.
 - Una nota no es una orden. Claude tiene instrucciones de empezar un trabajo solo cuando tú lo pides y de consultarte antes de borrar, pagar, enviar o publicar.
 - Todos los perfiles pueden leer la pizarra, por eso está desactivada de forma predeterminada. No escribas contraseñas en ella.
@@ -207,7 +207,7 @@ Añade `-RemoveProfile` para borrar también los datos locales de esa cuenta (ci
 - La versión 2.1 se prueba automáticamente en las máquinas Windows de GitHub con un sustituto de la app Claude: accesos directos, ID de la barra de tareas, reenvío del inicio de sesión, copia y desinstalación. Aún no se ha probado con un inicio de sesión real.
 - El marco de la versión 2.2 se prueba de la misma manera y se ha comprobado en la app real: Windows 11, Claude desktop 20.10192.1, perfil 2.
 - La pizarra de la versión 2.3: su instalación se prueba de la misma manera. Dos cuentas reales se pasaron un trabajo y la respuesta, desde chats con la extensión Windows-MCP (Windows 11, Claude desktop 20.10192.1). Aún no se ha probado en sesiones de Claude Code.
-- Versión 2.4: la ventana y sus opciones se prueban de la misma manera, y la ventana se revisó a la vista en Windows 11. Codex CLI 0.160.1 tomó una nota de Claude, hizo el trabajo y dejó una respuesta, con permiso para escribir en la carpeta de la pizarra. La app de escritorio de Codex, Cursor y otras IA no se han probado.
+- Versión 2.4: la ventana y sus opciones se prueban de la misma manera, y la ventana se revisó a la vista en Windows 11. La app de escritorio de ChatGPT (26.1215, en modo Codex) y Codex CLI 0.160.1 tomaron cada una una nota de Claude, hicieron el trabajo y dejaron una respuesta. Cursor y otras IA no se han probado.
 - Cowork en un perfil adicional no se ha probado. Proyectos similares indican que necesita la carpeta de datos directamente en `%APPDATA%` y que funciona en un solo perfil a la vez.
 - El paquete de Microsoft Store debería comportarse igual, pero no se ha probado. El inicio de sesión con Apple debería seguir el mismo camino, pero no se ha probado.
 - Una instalación que no sea un paquete MSIX no está soportada.

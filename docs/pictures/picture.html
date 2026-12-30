@@ -59,9 +59,14 @@ body[data-pic=overview] .overview,body[data-pic=sign-in] .sign-in,body[data-pic=
 .steps li{display:flex;gap:14px;align-items:center;font-weight:600;font-size:25px;line-height:1.2;text-wrap:balance}
 .steps b{font:800 54px/1 Gabarito,sans-serif;color:#FFB694}
 /* board */
-.board{height:860px}
+.board{height:980px}
 .board .head p{font-size:58px;min-height:206px}
-.note{position:absolute;left:170px;top:272px;width:660px;padding:44px 50px 40px;background:#FFFDF6;border-radius:6px;transform:rotate(-1.6deg);box-shadow:0 34px 60px -16px rgb(18 10 30/.55),0 6px 14px rgb(18 10 30/.2)}
+.note{position:absolute;left:84px;top:256px;width:660px;padding:44px 50px 40px;background:#FFFDF6;border-radius:6px;transform:rotate(-1.6deg);box-shadow:0 34px 60px -16px rgb(18 10 30/.55),0 6px 14px rgb(18 10 30/.2)}
+.note.next{left:400px;top:736px;width:520px;padding:28px 34px 26px;transform:rotate(1.4deg)}
+.note.next h3{font-size:36px}
+.note.next .log{margin-top:18px}
+.note.next .log div{padding-top:15px}
+.ico.g{background:#0B6B57}
 .note h3{font:800 50px/1.08 Gabarito,var(--cjk),sans-serif;text-wrap:balance}
 .note p{margin-top:14px;font-size:30px;color:#45434F;text-wrap:pretty}
 .log{margin-top:30px;border-top:3px solid #E9E3D3}
@@ -97,6 +102,9 @@ body[data-pic=overview] .overview,body[data-pic=sign-in] .sign-in,body[data-pic=
 <div><svg width="40" height="40"><use href="#wait"/></svg><i style="font-style:normal" data-t="w.0"></i><span><i class="ico">1</i>Claude 1</span><time>17:30</time></div>
 <div><svg width="40" height="40"><use href="#half"/></svg><i style="font-style:normal" data-t="w.1"></i><span><i class="ico b">2</i>Claude 2</span><time>17:34</time></div>
 <div><svg width="40" height="40"><use href="#yes"/></svg><i style="font-style:normal" data-t="w.2"></i><span><i class="ico b">2</i>Claude 2</span><time>17:41</time></div>
+</div></div>
+<div class="note next"><h3 data-t="t2"></h3><div class="log">
+<div><svg width="40" height="40"><use href="#yes"/></svg><i style="font-style:normal" data-t="w.2"></i><span><i class="ico g">G</i>ChatGPT</span><time>17:52</time></div>
 </div></div></div>
 <script>
 function fill(lang, pic, t) {
@@ -109,6 +117,12 @@ function fill(lang, pic, t) {
   let size = parseFloat(getComputedStyle(head[0]).fontSize)
   head.forEach(p => { p.style.minHeight = 0; p.style.height = 'max-content' })
   while (size > 30 && head.some(p => p.offsetHeight > room || p.scrollWidth > p.clientWidth)) head.forEach(p => p.style.fontSize = size + 'px', size -= 1)
+  // The second note hangs right under the first one, however tall that is.
+  if (pic === 'board') {
+    const [first, next] = el.querySelectorAll('.note')
+    next.style.top = first.offsetTop + first.offsetHeight - 2 + 'px'
+    el.style.height = next.offsetTop + next.offsetHeight + 52 + 'px'
+  }
   // The orange window may not reach the taskbar, nor the text of a step leave the strip.
   // Anything that does not fit its window is a mistake to report.
   return [...el.querySelectorAll('.win,.note,.steps span')].filter(e => e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1 || e.getBoundingClientRect().bottom > el.getBoundingClientRect().bottom - (pic === 'overview' ? 92 : 10)).map(e => e.className + ' ' + e.textContent.trim().slice(0, 30))

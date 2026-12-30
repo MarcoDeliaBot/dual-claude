@@ -13,7 +13,7 @@ Run a **second (or third, ...) Claude desktop app with a different account**, at
 ## What's new in version 2.4
 
 - **Installation window.** Double-click `Setup.cmd`, tick what you want and press Install. Open it again to turn something on or off. It speaks the nine languages of this guide.
-- **Other AIs on the board.** Codex, Cursor and other AIs on the PC can read and write notes too, if you allow it. See [Shared board](#board).
+- **Other AIs on the board.** ChatGPT (Codex), Cursor and other AIs on the PC can read and write notes too, if you allow it. See [Shared board](#board).
 - **Two optional skills**, shared by your accounts: [wrong-once](https://github.com/MarcoDeliaBot/wrong-once), which keeps count of the mistakes already made in a project, and [reply-as-page](https://github.com/MarcoDeliaBot/reply-as-page), which answers with a page. Both are off by default.
 
 ## What's new in version 2.3
@@ -122,12 +122,12 @@ Options: `-Number 3` for another profile, `-Name "Claude Work"` to change the sh
 
 ## Shared board
 
-![“Pass this job to Claude 2” “Read the board”](docs/images/board.en.webp)
+![“Pass this job to Claude 2” “Read the board” Claude 1, Claude 2, ChatGPT](docs/images/board.en.webp)
 
 - Install with `-Board` to get the folder `%USERPROFILE%\ClaudeProfiles\board`. One note is one file, and it moves from `todo` to `taken` to `done`, so two Claudes do not do the same job.
 - **Claude Code** knows the board by itself, in your main app and in the extra profiles. Say *"pass this job to Claude 1"* in one, then *"read the board"* in the other.
 - **A chat** needs the Filesystem extension with access to that folder. Then say: *"read the README in the board folder and follow it"*.
-- **Codex, Cursor and other AIs** can use the board too, with `-OtherAIs`. It adds the instructions to `%USERPROFILE%\.agents\skills`, the folder that these apps read. Say *"read the board"* there too. Codex may ask for permission to write in the folder. What an AI reads goes to the company that runs it. ChatGPT in the browser cannot read a folder on your PC.
+- **ChatGPT, Cursor and other AIs** can use the board too, with `-OtherAIs`. It adds the instructions to `%USERPROFILE%\.agents\skills`, the folder that these apps read. In the ChatGPT desktop app, choose **Codex** at the top left and say *"use dual-claude-board: read the board"*. Its ordinary chats can read the board but not write on it. It may ask for permission to write in the folder. What an AI reads goes to the company that runs it. ChatGPT in the browser cannot read a folder on your PC.
 - Nobody is notified: a Claude reads the board when you ask.
 - A note is not an order. Claude is told to start a job only when you ask, and to check with you before it deletes, pays, sends or publishes.
 - Every profile can read the board, so it is off by default. Do not write passwords on it.
@@ -204,7 +204,7 @@ Add `-RemoveProfile` to also delete that account's local data (close its window 
 - Version 2.1 is tested automatically on GitHub's Windows machines with a stand-in for the Claude app: shortcuts, taskbar IDs, sign-in forwarding, copy and uninstall. It has not been tested yet with a real sign-in.
 - The version 2.2 frame is tested the same way, and was checked on the real app: Windows 11, Claude desktop 20.10192.1, profile 2.
 - The version 2.3 board: its installation is tested the same way. Two real accounts passed a job and the answer to each other, from chats with the Windows-MCP extension (Windows 11, Claude desktop 20.10192.1). It has not been tested yet in Claude Code sessions.
-- Version 2.4: the window and its choices are tested the same way, and the window was looked at on Windows 11. Codex CLI 0.160.1 took a note from Claude, did the job and left an answer, with permission to write in the board folder. The Codex desktop app, Cursor and other AIs have not been tested.
+- Version 2.4: the window and its choices are tested the same way, and the window was looked at on Windows 11. The ChatGPT desktop app (26.1215, switched to Codex) and Codex CLI 0.160.1 each took a note from Claude, did the job and left an answer. Cursor and other AIs have not been tested.
 - Cowork in an extra profile has not been tested. Similar projects report that it needs the data folder directly in `%APPDATA%`, and that it runs in one profile at a time.
 - The Microsoft Store package should behave the same, but has not been tested. Apple sign-in should take the same path but has not been tested.
 - An installation that is not an MSIX package is not supported.

@@ -15,7 +15,7 @@ Use um **segundo (ou terceiro, ...) app do Claude desktop com outra conta**, ao 
 ## Novidades da versão 2.4
 
 - **Janela de instalação.** Dê dois cliques em `Setup.cmd`, marque o que quiser e clique em Instalar. Abra de novo para ligar ou desligar algo. Ela fala os nove idiomas deste guia.
-- **Outras IAs no quadro.** Codex, Cursor e outras IAs do PC também podem ler e escrever notas, se você permitir. Veja [Quadro compartilhado](#board).
+- **Outras IAs no quadro.** ChatGPT (Codex), Cursor e outras IAs do PC também podem ler e escrever notas, se você permitir. Veja [Quadro compartilhado](#board).
 - **Duas skills opcionais**, compartilhadas entre suas contas: [wrong-once](https://github.com/MarcoDeliaBot/wrong-once), que conta os erros já cometidos em um projeto, e [reply-as-page](https://github.com/MarcoDeliaBot/reply-as-page), que responde com uma página. Vêm desativadas.
 
 ## Novidades da versão 2.3
@@ -124,12 +124,12 @@ Opções: `-Number 3` para outro perfil, `-Name "Claude Trabalho"` para mudar o 
 
 ## Quadro compartilhado
 
-![“Passe esta tarefa para o Claude 2” “Leia o quadro”](docs/images/board.pt-BR.webp)
+![“Passe esta tarefa para o Claude 2” “Leia o quadro” Claude 1, Claude 2, ChatGPT](docs/images/board.pt-BR.webp)
 
 - Instale com `-Board` para ter a pasta `%USERPROFILE%\ClaudeProfiles\board`. Cada nota é um arquivo e passa de `todo` (a fazer) para `taken` (em andamento) e `done` (feito), assim dois Claudes não fazem a mesma tarefa.
 - **O Claude Code** conhece o quadro sozinho, no app principal e nos perfis extras. Em um, diga *"passe esta tarefa para o Claude 1"*; no outro, *"leia o quadro"*.
 - **Um chat** precisa da extensão Filesystem com acesso a essa pasta. Depois diga: *"leia o README da pasta board e siga-o"*.
-- **Codex, Cursor e outras IAs** também podem usar o quadro, com `-OtherAIs`. A opção coloca as instruções em `%USERPROFILE%\.agents\skills`, a pasta que esses apps leem. Diga *"leia o quadro"* lá também. O Codex pode pedir permissão para escrever na pasta. O que uma IA lê vai para a empresa que a opera. O ChatGPT no navegador não consegue ler uma pasta do seu PC.
+- **ChatGPT, Cursor e outras IAs** também podem usar o quadro, com `-OtherAIs`. A opção coloca as instruções em `%USERPROFILE%\.agents\skills`, a pasta que esses apps leem. No app de desktop do ChatGPT, escolha **Codex** no canto superior esquerdo e diga *"use dual-claude-board: leia o quadro"*. Os chats comuns dele conseguem ler o quadro, mas não escrever nele. Ele pode pedir permissão para escrever na pasta. O que uma IA lê vai para a empresa que a opera. O ChatGPT no navegador não consegue ler uma pasta do seu PC.
 - Ninguém é avisado: um Claude lê o quadro quando você pede.
 - Uma nota não é uma ordem. O Claude é instruído a começar uma tarefa só quando você pede e a consultar você antes de apagar, pagar, enviar ou publicar.
 - Todos os perfis podem ler o quadro, por isso ele vem desativado. Não escreva senhas nele.
@@ -207,7 +207,7 @@ Adicione `-RemoveProfile` para apagar também os dados locais dessa conta (feche
 - A versão 2.1 é testada automaticamente nas máquinas Windows do GitHub com um substituto do app Claude: atalhos, IDs da barra de tarefas, repasse do login, cópia e desinstalação. Ainda não foi testada com um login real.
 - A moldura da versão 2.2 é testada da mesma forma e foi conferida no app real: Windows 11, Claude desktop 20.10192.1, perfil 2.
 - O quadro da versão 2.3: a instalação é testada da mesma forma. Duas contas reais passaram uma tarefa e a resposta uma para a outra, em chats com a extensão Windows-MCP (Windows 11, Claude desktop 20.10192.1). Ainda não foi testado em sessões do Claude Code.
-- Versão 2.4: a janela e suas opções são testadas da mesma forma, e a janela foi conferida visualmente no Windows 11. O Codex CLI 0.160.1 pegou uma nota do Claude, fez a tarefa e deixou uma resposta, com permissão para escrever na pasta do quadro. O app de desktop do Codex, o Cursor e outras IAs não foram testados.
+- Versão 2.4: a janela e suas opções são testadas da mesma forma, e a janela foi conferida visualmente no Windows 11. O app de desktop do ChatGPT (26.1215, no modo Codex) e o Codex CLI 0.160.1 pegaram cada um uma nota do Claude, fizeram a tarefa e deixaram uma resposta. O Cursor e outras IAs não foram testados.
 - O Cowork em um perfil extra não foi testado. Projetos parecidos relatam que ele precisa da pasta de dados diretamente em `%APPDATA%` e que funciona em um perfil por vez.
 - O pacote da Microsoft Store deve se comportar da mesma forma, mas não foi testado. O login com Apple deve seguir o mesmo caminho, mas não foi testado.
 - Uma instalação que não seja um pacote MSIX não é suportada.

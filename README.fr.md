@@ -15,7 +15,7 @@ Utilisez une **deuxième (ou troisième, ...) application Claude desktop avec un
 ## Nouveautés de la version 2.4
 
 - **Fenêtre d'installation.** Double-cliquez sur `Setup.cmd`, cochez ce que vous voulez et cliquez sur Installer. Rouvrez-la pour activer ou désactiver quelque chose. Elle parle les neuf langues de ce guide.
-- **D'autres IA sur le tableau.** Codex, Cursor et d'autres IA du PC peuvent aussi lire et écrire des notes, si vous le permettez. Voir [Tableau commun](#board).
+- **D'autres IA sur le tableau.** ChatGPT (Codex), Cursor et d'autres IA du PC peuvent aussi lire et écrire des notes, si vous le permettez. Voir [Tableau commun](#board).
 - **Deux skills en option**, communs à vos comptes : [wrong-once](https://github.com/MarcoDeliaBot/wrong-once), qui tient le compte des erreurs déjà faites dans un projet, et [reply-as-page](https://github.com/MarcoDeliaBot/reply-as-page), qui répond par une page. Ils sont désactivés par défaut.
 
 ## Nouveautés de la version 2.3
@@ -124,12 +124,12 @@ Options : `-Number 3` pour un autre profil, `-Name "Claude Work"` pour changer l
 
 ## Tableau commun
 
-![« Passe cette tâche à Claude 2 » « Lis le tableau »](docs/images/board.fr.webp)
+![« Passe cette tâche à Claude 2 » « Lis le tableau » Claude 1, Claude 2, ChatGPT](docs/images/board.fr.webp)
 
 - Installez avec `-Board` pour obtenir le dossier `%USERPROFILE%\ClaudeProfiles\board`. Chaque note est un fichier qui passe de `todo` (à faire) à `taken` (pris) puis à `done` (fait) : deux Claude ne font donc pas la même tâche.
 - **Claude Code** connaît le tableau tout seul, dans l'application principale et dans les profils supplémentaires. Dites dans l'un *« passe cette tâche à Claude 1 »*, puis dans l'autre *« lis le tableau »*.
 - **Une discussion** a besoin de l'extension Filesystem avec accès à ce dossier. Dites ensuite : *« lis le README du dossier board et suis-le »*.
-- **Codex, Cursor et d'autres IA** peuvent aussi utiliser le tableau, avec `-OtherAIs`. L'option ajoute les instructions dans `%USERPROFILE%\.agents\skills`, le dossier que lisent ces applications. Dites-y aussi *« lis le tableau »*. Codex peut vous demander l'autorisation d'écrire dans le dossier. Ce qu'une IA lit est transmis à l'entreprise qui la gère. ChatGPT dans le navigateur ne peut pas lire un dossier de votre PC.
+- **ChatGPT, Cursor et d'autres IA** peuvent aussi utiliser le tableau, avec `-OtherAIs`. L'option ajoute les instructions dans `%USERPROFILE%\.agents\skills`, le dossier que lisent ces applications. Dans l'application de bureau ChatGPT, choisissez **Codex** en haut à gauche et dites *« utilise dual-claude-board : lis le tableau »*. Ses discussions ordinaires peuvent lire le tableau, mais pas y écrire. Elle peut vous demander l'autorisation d'écrire dans le dossier. Ce qu'une IA lit est transmis à l'entreprise qui la gère. ChatGPT dans le navigateur ne peut pas lire un dossier de votre PC.
 - Personne n'est averti : un Claude lit le tableau quand vous le demandez.
 - Une note n'est pas un ordre. Claude a pour consigne de ne commencer une tâche que si vous le demandez, et de vous consulter avant de supprimer, payer, envoyer ou publier.
 - Tous les profils peuvent lire le tableau, il est donc désactivé par défaut. N'y écrivez pas de mots de passe.
@@ -207,7 +207,7 @@ Ajoutez `-RemoveProfile` pour supprimer aussi les données locales de ce compte 
 - La version 2.1 est testée automatiquement sur les machines Windows de GitHub avec un substitut de l'application Claude : raccourcis, identifiants de la barre des tâches, relais de connexion, copie et désinstallation. Elle n'a pas encore été testée avec une vraie connexion.
 - Le cadre de la version 2.2 est testé de la même façon et a été vérifié sur la vraie application : Windows 11, Claude desktop 20.10192.1, profil 2.
 - Le tableau de la version 2.3 : son installation est testée de la même façon. Deux vrais comptes se sont passé une tâche et la réponse, depuis des discussions avec l'extension Windows-MCP (Windows 11, Claude desktop 20.10192.1). Il n'a pas encore été testé dans des sessions Claude Code.
-- Version 2.4 : la fenêtre et ses choix sont testés de la même façon, et la fenêtre a été examinée sous Windows 11. Codex CLI 0.160.1 a pris une note de Claude, fait la tâche et laissé une réponse, avec l'autorisation d'écrire dans le dossier du tableau. L'application de bureau Codex, Cursor et les autres IA n'ont pas été testés.
+- Version 2.4 : la fenêtre et ses choix sont testés de la même façon, et la fenêtre a été examinée sous Windows 11. L'application de bureau ChatGPT (26.1215, en mode Codex) et Codex CLI 0.160.1 ont chacune pris une note de Claude, fait la tâche et laissé une réponse. Cursor et les autres IA n'ont pas été testés.
 - Cowork dans un profil supplémentaire n'a pas été testé. Des projets similaires signalent qu'il a besoin du dossier de données directement dans `%APPDATA%` et qu'il ne fonctionne que dans un profil à la fois.
 - Le paquet du Microsoft Store devrait se comporter de la même façon, mais n'a pas été testé. La connexion Apple devrait suivre le même chemin, mais n'a pas été testée.
 - Une installation qui n'est pas un paquet MSIX n'est pas prise en charge.

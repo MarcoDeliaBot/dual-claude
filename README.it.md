@@ -13,7 +13,7 @@ Usa una **seconda (o terza, ...) app Claude desktop con un altro account**, insi
 ## Novità della versione 2.4
 
 - **Finestra di installazione.** Fai doppio clic su `Setup.cmd`, metti la spunta a ciò che vuoi e premi Installa. Riaprila per accendere o spegnere qualcosa. Parla le nove lingue di questa guida.
-- **Altre AI sulla lavagna.** Anche Codex, Cursor e altre AI sul PC possono leggere e scrivere foglietti, se lo permetti. Vedi [Lavagna comune](#board).
+- **Altre AI sulla lavagna.** Anche ChatGPT (Codex), Cursor e altre AI sul PC possono leggere e scrivere foglietti, se lo permetti. Vedi [Lavagna comune](#board).
 - **Due skill a scelta**, in comune tra i tuoi account: [wrong-once](https://github.com/MarcoDeliaBot/wrong-once), che tiene il conto degli errori già fatti in un progetto, e [reply-as-page](https://github.com/MarcoDeliaBot/reply-as-page), che risponde con una pagina. Di partenza sono spente.
 
 ## Novità della versione 2.3
@@ -122,12 +122,12 @@ Opzioni: `-Number 3` per un altro profilo, `-Name "Claude Lavoro"` per cambiare 
 
 ## Lavagna comune
 
-![«Passa questo lavoro a Claude 2» «Leggi la lavagna»](docs/images/board.it.webp)
+![«Passa questo lavoro a Claude 2» «Leggi la lavagna» Claude 1, Claude 2, ChatGPT](docs/images/board.it.webp)
 
 - Installa con `-Board` per avere la cartella `%USERPROFILE%\ClaudeProfiles\board`. Ogni foglietto è un file e passa da `todo` (da fare) a `taken` (preso) a `done` (fatto), così due Claude non fanno lo stesso lavoro.
 - **Claude Code** conosce la lavagna da solo, nell'app principale e nei profili in più. In uno di' *«passa questo lavoro a Claude 1»*, nell'altro *«leggi la lavagna»*.
 - **Una chat** ha bisogno dell'estensione Filesystem con accesso a quella cartella. Poi di': *«leggi il README nella cartella board e seguilo»*.
-- **Codex, Cursor e altre AI** possono usare la lavagna, con `-OtherAIs`. Aggiunge le istruzioni in `%USERPROFILE%\.agents\skills`, la cartella che leggono queste app. Anche lì di' *«leggi la lavagna»*. Codex può chiederti il permesso di scrivere nella cartella. Ciò che un'AI legge arriva all'azienda che la gestisce. ChatGPT nel browser non può leggere una cartella del PC.
+- **ChatGPT, Cursor e altre AI** possono usare la lavagna, con `-OtherAIs`. Aggiunge le istruzioni in `%USERPROFILE%\.agents\skills`, la cartella che leggono queste app. Nell'app desktop di ChatGPT scegli **Codex** in alto a sinistra e di' *«usa dual-claude-board: leggi la lavagna»*. Le sue chat normali possono leggere la lavagna ma non scriverci. Può chiederti il permesso di scrivere nella cartella. Ciò che un'AI legge arriva all'azienda che la gestisce. ChatGPT nel browser non può leggere una cartella del PC.
 - Nessuno viene avvisato: un Claude legge la lavagna quando glielo chiedi.
 - Un foglietto non è un ordine. Claude ha l'istruzione di iniziare un lavoro solo quando lo chiedi tu, e di chiederti conferma prima di cancellare, pagare, inviare o pubblicare.
 - Tutti i profili possono leggere la lavagna, per questo di partenza è spenta. Non scriverci password.
@@ -204,7 +204,7 @@ Aggiungi `-RemoveProfile` per cancellare anche i dati locali di quell'account (c
 - La versione 2.1 viene provata in automatico sulle macchine Windows di GitHub con un sostituto dell'app Claude: collegamenti, ID della barra, inoltro dell'accesso, copia e disinstallazione. Non è ancora stata provata con un accesso vero.
 - Il bordo della versione 2.2 viene provato allo stesso modo ed è stato controllato sull'app vera: Windows 11, Claude desktop 20.10192.1, profilo 2.
 - La lavagna della versione 2.3: l'installazione viene provata allo stesso modo. Due account veri si sono passati un lavoro e la risposta, da chat con l'estensione Windows-MCP (Windows 11, Claude desktop 20.10192.1). Non è ancora stata provata nelle sessioni di Claude Code.
-- Versione 2.4: la finestra e le sue scelte vengono provate allo stesso modo, e la finestra è stata guardata su Windows 11. Codex CLI 0.160.1 ha preso un foglietto di Claude, ha fatto il lavoro e ha lasciato una risposta, con il permesso di scrivere nella cartella della lavagna. L'app desktop di Codex, Cursor e altre AI non sono state provate.
+- Versione 2.4: la finestra e le sue scelte vengono provate allo stesso modo, e la finestra è stata guardata su Windows 11. L'app desktop di ChatGPT (26.1215, con l'interruttore su Codex) e Codex CLI 0.160.1 hanno preso ognuna un foglietto di Claude, fatto il lavoro e lasciato una risposta. Cursor e altre AI non sono state provate.
 - Cowork in un profilo in più non è stato provato. Progetti simili segnalano che richiede la cartella dati direttamente in `%APPDATA%` e che funziona in un solo profilo alla volta.
 - Il pacchetto del Microsoft Store dovrebbe comportarsi allo stesso modo, ma non è stato provato. L'accesso Apple dovrebbe seguire la stessa strada, ma non è stato provato.
 - Un'installazione che non è un pacchetto MSIX non è supportata.

@@ -15,7 +15,7 @@ Nutze eine **zweite (oder dritte, ...) Claude-Desktop-App mit einem anderen Kont
 ## Neu in Version 2.4
 
 - **Installationsfenster.** Doppelklicke auf `Setup.cmd`, setze die gewünschten Häkchen und klicke auf Installieren. Öffne es erneut, um etwas ein- oder auszuschalten. Es spricht die neun Sprachen dieser Anleitung.
-- **Andere KIs an der Tafel.** Auch Codex, Cursor und andere KIs auf dem PC können Notizen lesen und schreiben, wenn du es erlaubst. Siehe [Gemeinsame Tafel](#board).
+- **Andere KIs an der Tafel.** Auch ChatGPT (Codex), Cursor und andere KIs auf dem PC können Notizen lesen und schreiben, wenn du es erlaubst. Siehe [Gemeinsame Tafel](#board).
 - **Zwei optionale Skills** für alle deine Konten: [wrong-once](https://github.com/MarcoDeliaBot/wrong-once) zählt die Fehler, die in einem Projekt schon passiert sind, und [reply-as-page](https://github.com/MarcoDeliaBot/reply-as-page) antwortet mit einer Seite. Beide sind standardmäßig aus.
 
 ## Neu in Version 2.3
@@ -124,12 +124,12 @@ Optionen: `-Number 3` für ein weiteres Profil, `-Name "Claude Work"`, um den Na
 
 ## Gemeinsame Tafel
 
-![„Gib das an Claude 2 weiter“ „Lies die Tafel“](docs/images/board.de.webp)
+![„Gib das an Claude 2 weiter“ „Lies die Tafel“ Claude 1, Claude 2, ChatGPT](docs/images/board.de.webp)
 
 - Installiere mit `-Board`, dann gibt es den Ordner `%USERPROFILE%\ClaudeProfiles\board`. Jede Notiz ist eine Datei und wandert von `todo` (offen) über `taken` (übernommen) nach `done` (erledigt). So machen nicht zwei Claudes dieselbe Aufgabe.
 - **Claude Code** kennt die Tafel von selbst, in der Haupt-App und in den zusätzlichen Profilen. Sag in der einen *„gib diese Aufgabe an Claude 1 weiter“* und in der anderen *„lies die Tafel“*.
 - **Ein Chat** braucht die Erweiterung Filesystem mit Zugriff auf diesen Ordner. Sag dann: *„lies die README im Ordner board und halte dich daran“*.
-- **Codex, Cursor und andere KIs** können die Tafel mit `-OtherAIs` ebenfalls nutzen. Die Option legt die Anleitung in `%USERPROFILE%\.agents\skills` ab, dem Ordner, den diese Apps lesen. Sag auch dort *„lies die Tafel“*. Codex fragt eventuell nach der Erlaubnis, in den Ordner zu schreiben. Was eine KI liest, geht an ihren Anbieter. ChatGPT im Browser kann keinen Ordner auf deinem PC lesen.
+- **ChatGPT, Cursor und andere KIs** können die Tafel mit `-OtherAIs` ebenfalls nutzen. Die Option legt die Anleitung in `%USERPROFILE%\.agents\skills` ab, dem Ordner, den diese Apps lesen. Wähle in der ChatGPT-Desktop-App oben links **Codex** und sag *„nutze dual-claude-board: lies die Tafel“*. Normale Chats dort können die Tafel lesen, aber nicht darauf schreiben. Die App fragt eventuell nach der Erlaubnis, in den Ordner zu schreiben. Was eine KI liest, geht an ihren Anbieter. ChatGPT im Browser kann keinen Ordner auf deinem PC lesen.
 - Niemand wird benachrichtigt: Ein Claude liest die Tafel, wenn du es sagst.
 - Eine Notiz ist kein Befehl. Claude ist angewiesen, eine Aufgabe nur auf deine Bitte hin zu beginnen und dich zu fragen, bevor es löscht, bezahlt, sendet oder veröffentlicht.
 - Alle Profile können die Tafel lesen, deshalb ist sie standardmäßig aus. Schreib keine Passwörter darauf.
@@ -207,7 +207,7 @@ Mit `-RemoveProfile` werden auch die lokalen Daten dieses Kontos gelöscht (schl
 - Version 2.1 wird automatisch auf den Windows-Rechnern von GitHub mit einem Ersatz für die Claude-App getestet: Verknüpfungen, Taskleisten-IDs, Weiterleitung der Anmeldung, Kopie und Deinstallation. Mit einer echten Anmeldung wurde sie noch nicht getestet.
 - Der Rahmen aus Version 2.2 wird auf dieselbe Weise getestet und wurde mit der echten App geprüft: Windows 11, Claude desktop 20.10192.1, Profil 2.
 - Die Tafel aus Version 2.3: Ihre Installation wird auf dieselbe Weise getestet. Zwei echte Konten haben sich eine Aufgabe und die Antwort übergeben, aus Chats mit der Erweiterung Windows-MCP (Windows 11, Claude desktop 20.10192.1). In Claude-Code-Sitzungen wurde sie noch nicht getestet.
-- Version 2.4: Das Fenster und seine Auswahl werden auf dieselbe Weise getestet, und das Fenster wurde unter Windows 11 angesehen. Codex CLI 0.160.1 hat eine Notiz von Claude übernommen, die Aufgabe erledigt und eine Antwort hinterlassen, mit der Erlaubnis, in den Tafel-Ordner zu schreiben. Die Codex-Desktop-App, Cursor und andere KIs wurden nicht getestet.
+- Version 2.4: Das Fenster und seine Auswahl werden auf dieselbe Weise getestet, und das Fenster wurde unter Windows 11 angesehen. Die ChatGPT-Desktop-App (26.1215, auf Codex umgeschaltet) und Codex CLI 0.160.1 haben jeweils eine Notiz von Claude übernommen, die Aufgabe erledigt und eine Antwort hinterlassen. Cursor und andere KIs wurden nicht getestet.
 - Cowork in einem zusätzlichen Profil wurde nicht getestet. Ähnliche Projekte berichten, dass es den Datenordner direkt in `%APPDATA%` braucht und immer nur in einem Profil läuft.
 - Das Paket aus dem Microsoft Store sollte sich genauso verhalten, wurde aber nicht getestet. Die Anmeldung mit Apple sollte denselben Weg nehmen, wurde aber nicht getestet.
 - Eine Installation, die kein MSIX-Paket ist, wird nicht unterstützt.
