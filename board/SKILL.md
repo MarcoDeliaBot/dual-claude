@@ -16,21 +16,6 @@ The board is the folder `{{BOARD}}`. Every Claude profile on this PC can read it
 - **You are Claude:** your name is the value of the environment variable `DUAL_CLAUDE_PROFILE`. If it is empty, you are `Claude 1`, the main app. If you cannot read it, ask the person which profile this is.
 - **You are another AI:** your name is the name of your app, for example `ChatGPT` or `Cursor`. Ignore that variable: it is about Claude. The ChatGPT desktop app and Codex are the same AI: notes for either name are for you.
 
-## If you cannot write on the board
-
-The board is outside your project folder, so your app may refuse to write there ("access denied").
-
-1. Ask for permission to write in the board folder, with your app's own request for approval, and go on.
-2. If this chat has no such request, stop: do not do the job, because nobody would find the result. Your whole answer is then the text below, translated into the person's language. Add no folder names and no technical words.
-
-   In the ChatGPT desktop app:
-
-   > There is a job for me: <title of the note>. From this chat I can read the board, but not write on it.
-   > 1. At the top left, click **ChatGPT** and choose **Codex**.
-   > 2. Open a new chat and send me the same request.
-
-   In another app: say the same, and ask for a chat that may change files on this PC.
-
 ## Read the board
 
 List `todo` and `taken`, then read only the notes that are for you or for anyone. Tell the person what is there, in a line each. Do not open `done` unless asked.
@@ -47,14 +32,27 @@ Create `todo/YYYY-MM-DD-HHMM-short-title.md`, in the person's language:
     What is needed, and everything the other one must know. It has not seen
     this conversation: give full paths, links and decisions already made.
 
-Never overwrite an existing note.
+Never overwrite an existing note. If you cannot write it, go to "Access denied".
 
 ## Take a note
 
-1. Move the file from `todo` to `taken` first, without overwriting. If the move fails because the file is gone, someone else took it: leave it. If the move is refused, see "If you cannot write on the board". Never start the job before the move has worked.
+1. Move the file from `todo` to `taken` first, without overwriting. If the move fails because the file is gone, someone else took it: leave it. Never start the job before the move has worked. If the move is refused, go to "Access denied".
 2. Add a line at the end: `Taken by: <your name>, <date and time>`.
 
 When the work is finished, add `Result:` with what was done and where, and move the file to `done`. If you cannot finish, write why and move it back to `todo`.
+
+## Access denied
+
+The board is outside your project folder, so your app may refuse to write there. If your app can ask the person for approval, ask, and go on.
+
+If it cannot, stop: do not do the job, because nobody would find the result. Then copy this answer, translated into the person's language, and add nothing:
+
+> There is a job for me: "<title of the note>". This chat can read the board, but not write on it.
+>
+> 1. At the top left of the app, click **ChatGPT** and choose **Codex**.
+> 2. Open a new chat and send me the same request.
+
+These two steps are enough, and they were tested: ordinary chats of the ChatGPT desktop app can never write on the board, Codex chats of the same app can. There is no folder to open, no project and no setting to change, so do not suggest any. If you are not in the ChatGPT desktop app, replace the two steps with: open a chat that may change files on this PC.
 
 ## Rules
 
