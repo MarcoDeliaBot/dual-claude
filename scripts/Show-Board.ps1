@@ -133,8 +133,8 @@ function Update-Board([switch]$Force) {
         # The newest finished work first; what waits longest first.
         if ($s -eq 'done') { $list = @($list | Sort-Object Changed -Descending) }
         $cards = foreach ($n in $list) {
-            $who = "$($n.From) $([char]0x2192) $(if ($n.For) { $n.For } else { $bt.anyone })"
-            if ($n.TakenBy -and $s -ne 'todo') { $who = "$who  ($($n.TakenBy))" }
+            $who = "$($n.From) $([char]0x2192) $(if ($n.For -and $n.For -ne 'anyone') { $n.For } else { $bt.anyone })"
+            if ($n.TakenBy -and $s -ne 'todo' -and $n.TakenBy -ne $n.For) { $who = "$who  ($($n.TakenBy))" }
             $mark = ''; $color = '#1F7A4A'
             if ($n.Checked) {
                 if ($n.Checked -match ':\s*OK\b') { $mark = "$([char]0x2713) $($bt.checkedOk)" } else { $mark = $bt.checkedBad; $color = '#B02020' }
