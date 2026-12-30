@@ -66,6 +66,57 @@ function Get-ClaudeOldInstallDir { Join-Path $env:LOCALAPPDATA 'ClaudeSecondary'
 # The shared board, and the Claude Code skill that explains it to a profile.
 function Get-ClaudeBoardDir { Join-Path $env:USERPROFILE 'ClaudeProfiles\board' }
 function Get-ClaudeBoardSkillDir([string]$ConfigDir) { Join-Path $ConfigDir 'skills\dual-claude-board' }
+# The skills folder that Codex, Cursor and other AIs read. Claude does not use it.
+function Get-OtherAIsDir { Join-Path $env:USERPROFILE '.agents' }
+
+# The optional skills in the extras folder. A marker file tells the copies made
+# here from a copy the user installed: that one is never replaced or removed.
+$ClaudeExtras = 'wrong-once', 'reply-as-page'
+$ExtraMarker = '.installed-by-dual-claude'
+function Get-ClaudeExtraState([string]$ConfigDir, [string]$Name) {
+    $dir = Join-Path $ConfigDir "skills\$Name"
+    if (Test-Path -LiteralPath (Join-Path $dir $ExtraMarker)) { return 'ours' }
+    if (Test-Path -LiteralPath $dir) { return 'user' }
+    $plugins = Join-Path $ConfigDir 'plugins\installed_plugins.json'
+    if ((Test-Path -LiteralPath $plugins) -and [IO.File]::ReadAllText($plugins).Contains("`"$Name@")) { return 'user' }
+    'none'
+}
+function Remove-ClaudeExtra([string]$ConfigDir, [string]$Name) {
+    if ((Get-ClaudeExtraState $ConfigDir $Name) -ne 'ours') { return }
+    $dir = Join-Path $ConfigDir "skills\$Name"
+    Remove-Item -LiteralPath $dir -Recurse -Force
+    Write-Host "Removed: $dir"
+}
+
+# The python.exe that Windows ships only opens the Store, and prints no version.
+function Test-Python {
+    foreach ($cmd in 'python', 'python3') {
+        if (-not (Get-Command $cmd -CommandType Application -ErrorAction SilentlyContinue)) { continue }
+        $ErrorActionPreference = 'SilentlyContinue'
+        $m = [regex]::Match("$(& $cmd --version 2>&1)", 'Python (\d+)\.(\d+)')
+        if ($m.Success -and [version]"$($m.Groups[1].Value).$($m.Groups[2].Value)" -ge [version]'3.9') { return $true }
+    }
+    $false
+}
+
+# What is installed for profile N, read back from its launcher, or $null.
+function Get-InstalledProfile([int]$Number) {
+    $dir = Get-ClaudeInstallDir
+    if (-not (Test-Path -LiteralPath $dir)) { return }
+    foreach ($file in Get-ChildItem -LiteralPath $dir -Filter '*.vbs') {
+        $text = [IO.File]::ReadAllText($file.FullName).Replace('""', '"')
+        if (-not $text.Contains("-AppId `"ClaudeProfiles.Claude$Number`"")) { continue }
+        $m = [regex]::Match($text, '-DataDir "([^"]+)"')
+        $desktop = [Environment]::GetFolderPath('Desktop')
+        return [pscustomobject]@{
+            Name         = $file.BaseName
+            DataDir      = $m.Groups[1].Value
+            Frame        = $text.Contains(' -FrameColor ')
+            SeparateCode = $text.Contains(' -ConfigDir ')
+            NoDesktop    = -not ($desktop -and (Test-Path -LiteralPath (Join-Path $desktop "$($file.BaseName).lnk")))
+        }
+    }
+}
 
 function Resolve-ClaudeProfile {
     param([int]$Number = 2, [string]$Name, [string]$DataDir, [string]$ProfileName)

@@ -50,10 +50,11 @@ foreach ($dir in $installDirs) {
 if (Test-Path $p.Icon) { Remove-Item $p.Icon -Force }
 # Remove the scripts only when no other installed name still uses them.
 $lastOne = -not ($installDirs | ForEach-Object { Get-ChildItem -LiteralPath $_ -Filter '*.vbs' })
-# The board skill: this profile's own copy, and the shared one with the last profile.
+# The board and the extra skills: this profile's own copy, and the shared one with the last profile.
 $configDirs = @(Join-Path $env:USERPROFILE ".claude-$($p.Number)")
-if ($lastOne) { $configDirs += Join-Path $env:USERPROFILE '.claude' }
+if ($lastOne) { $configDirs += (Join-Path $env:USERPROFILE '.claude'), (Get-OtherAIsDir) }
 foreach ($c in $configDirs) {
+    foreach ($extra in $ClaudeExtras) { Remove-ClaudeExtra $c $extra }
     $skillDir = Get-ClaudeBoardSkillDir $c
     if (Test-Path -LiteralPath $skillDir) { Remove-Item -LiteralPath $skillDir -Recurse -Force; Write-Host "Removed: $skillDir" }
 }
