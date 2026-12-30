@@ -10,7 +10,7 @@ Windows에서 기본 앱과 동시에 **다른 계정으로 두 번째(또는 �
 
 > 비공식 커뮤니티 해결책입니다. Anthropic과 제휴하거나 Anthropic의 승인을 받은 것이 아닙니다. 문서화되지 않은 앱 동작에 의존하므로 Claude 업데이트 후 작동하지 않을 수 있습니다.
 
-![Claude 계정 두 개를 동시에](docs/images/overview.ko.svg)
+![PC는 한 대. Claude는 둘.](docs/images/overview.ko.webp)
 
 ## 버전 2.3의 새로운 기능
 
@@ -118,7 +118,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\Install.ps1
 
 ## 공유 보드
 
-![공유 보드](docs/images/board.ko.svg)
+![“이 작업을 Claude 2에게 넘겨 줘” “보드를 읽어 줘”](docs/images/board.ko.webp)
 
 - `-Board`로 설치하면 `%USERPROFILE%\ClaudeProfiles\board` 폴더가 생깁니다. 메모 하나가 파일 하나이며 `todo`(할 일)에서 `taken`(진행 중), `done`(완료)으로 옮겨지므로 두 Claude가 같은 작업을 하지 않습니다.
 - **Claude Code**는 기본 앱과 추가 프로필에서 보드를 스스로 인식합니다. 한쪽에서 "이 작업을 Claude 1에게 넘겨 줘", 다른 쪽에서 "보드를 읽어 줘"라고 말하세요.
@@ -153,7 +153,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\Install.ps1
 
 ## 첫 로그인
 
-![첫 로그인 순서](docs/images/sign-in.ko.svg)
+![Windows는 창을 착각합니다. Dual Claude가 바로잡습니다.](docs/images/sign-in.ko.webp)
 
 1. 기본 브라우저에서 **claude.ai에서 로그아웃**합니다(나중에 다시 로그인하면 됩니다).
 2. **Claude 2 - Login**을 엽니다. 최소화된 PowerShell 창이 감시를 시작하고, 두 번째 Claude 창이 열립니다.

@@ -10,7 +10,7 @@ Utilisez une **deuxième (ou troisième, ...) application Claude desktop avec un
 
 > Contournement non officiel proposé par la communauté. Non affilié à Anthropic ni approuvé par Anthropic. Il repose sur un comportement non documenté de l'application et peut cesser de fonctionner après une mise à jour de Claude.
 
-![Deux comptes Claude, ouverts ensemble](docs/images/overview.fr.svg)
+![Un seul PC. Deux Claude.](docs/images/overview.fr.webp)
 
 ## Nouveautés de la version 2.3
 
@@ -118,7 +118,7 @@ Options : `-Number 3` pour un autre profil, `-Name "Claude Work"` pour changer l
 
 ## Tableau commun
 
-![Le tableau commun](docs/images/board.fr.svg)
+![« Passe cette tâche à Claude 2 » « Lis le tableau »](docs/images/board.fr.webp)
 
 - Installez avec `-Board` pour obtenir le dossier `%USERPROFILE%\ClaudeProfiles\board`. Chaque note est un fichier qui passe de `todo` (à faire) à `taken` (pris) puis à `done` (fait) : deux Claude ne font donc pas la même tâche.
 - **Claude Code** connaît le tableau tout seul, dans l'application principale et dans les profils supplémentaires. Dites dans l'un *« passe cette tâche à Claude 1 »*, puis dans l'autre *« lis le tableau »*.
@@ -153,7 +153,7 @@ La version 1 gardait le dossier de données dans `%LOCALAPPDATA%\Claude-Second`.
 
 ## Première connexion
 
-![La première connexion, étape par étape](docs/images/sign-in.fr.svg)
+![Windows se trompe de fenêtre. Dual Claude corrige.](docs/images/sign-in.fr.webp)
 
 1. Dans votre navigateur par défaut, **déconnectez-vous de claude.ai** (vous pourrez vous reconnecter ensuite).
 2. Ouvrez **Claude 2 - Login**. Une fenêtre PowerShell réduite se met à l'écoute, et la deuxième fenêtre de Claude s'ouvre.
