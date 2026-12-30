@@ -52,11 +52,7 @@ $form.ForeColor = $ink
 $form.FormBorderStyle = 'FixedSingle'
 $form.MaximizeBox = $false
 $form.StartPosition = 'CenterScreen'
-$form.AutoSize = $true
-$form.AutoSizeMode = 'GrowAndShrink'
 $form.AutoScroll = $true
-# A small screen: the window scrolls instead of hiding the button.
-$form.MaximumSize = New-Object Drawing.Size(0, [Windows.Forms.Screen]::PrimaryScreen.WorkingArea.Height)
 
 $installer = Join-Path $PSScriptRoot 'Install.ps1'
 $body = New-Object Windows.Forms.FlowLayoutPanel
@@ -65,6 +61,18 @@ $body.WrapContents = $false
 $body.AutoSize = $true
 $body.Padding = New-Object Windows.Forms.Padding((Px 24), (Px 18), (Px 24), (Px 22))
 $form.Controls.Add($body)
+
+# As big as its content. On a small screen it scrolls instead of hiding the button.
+function Set-WindowSize {
+    $body.PerformLayout()
+    $size = $body.PreferredSize
+    $area = [Windows.Forms.Screen]::FromControl($form).WorkingArea
+    $max = $area.Height - ($form.Height - $form.ClientSize.Height)
+    $w = [Math]::Max($size.Width, $width + $body.Padding.Horizontal)
+    if ($size.Height -gt $max) { $w += [Windows.Forms.SystemInformation]::VerticalScrollBarWidth }
+    $form.ClientSize = New-Object Drawing.Size($w, [Math]::Min($size.Height, $max))
+    if ($form.Bottom -gt $area.Bottom) { $form.Top = [Math]::Max($area.Top, $area.Bottom - $form.Height) }
+}
 
 function Add-Text([string]$Text, $Font, $Color, [int]$Top, [int]$Left = 0) {
     $l = New-Object Windows.Forms.Label
@@ -143,7 +151,7 @@ $refresh = {
     }
     $go.Text = if ($have) { $t.update } else { $t.install }
 }
-$list.Add_SelectedIndexChanged({ $result.Visible = $false; & $refresh })
+$list.Add_SelectedIndexChanged({ $result.Visible = $false; & $refresh; Set-WindowSize })
 $list.SelectedIndex = 0
 
 $go.Add_Click({
@@ -176,7 +184,7 @@ $go.Add_Click({
         $result.Visible = $true
     }
     $go.Enabled = $true
-    $body.PerformLayout()
+    Set-WindowSize
     $form.ScrollControlIntoView($result)
 })
 

@@ -117,7 +117,7 @@ function Find-In($Form, $Name) { $Form.Controls.Find($Name, $true)[0] }
 foreach ($lang in 'en-US', 'it-IT', 'es-MX', 'de-DE', 'fr-CA', 'pt-PT', 'zh-TW', 'ja-JP', 'ko-KR', 'pl-PL') {
     . "$scripts\Setup-Window.ps1" -NoShow -Language $lang; $f = $form
     $f.Show()
-    Check "window in $lang" ((Find-In $f 'go').Text.Length -gt 1 -and (Find-In $f 'frame').Checked -and (Find-In $f 'separate').Checked -and (Find-In $f 'board').Checked -and -not (Find-In $f 'others').Checked)
+    Check "window in $lang" ((Find-In $f 'go').Text.Length -gt 1 -and $f.ClientSize.Width -ge 520 -and (Find-In $f 'frame').Checked -and (Find-In $f 'separate').Checked -and (Find-In $f 'board').Checked -and -not (Find-In $f 'others').Checked)
     $f.Close()
 }
 . "$scripts\Setup-Window.ps1" -NoShow -Language it; $f = $form
