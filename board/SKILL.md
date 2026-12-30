@@ -34,6 +34,8 @@ Create `todo/YYYY-MM-DD-HHMM-short-title.md`, in the person's language:
 
 Never overwrite an existing note.
 
+The board is outside your project folder. If your app refuses to write there, do not stop: ask the person for permission to write in the board folder, with your app's own request for approval, and then go on.
+
 ## Take a note
 
 1. Move the file from `todo` to `taken` first, without overwriting. If the move fails because the file is gone, someone else took it: leave it.
