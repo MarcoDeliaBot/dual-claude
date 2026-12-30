@@ -193,7 +193,7 @@ Mit `-RemoveProfile` werden auch die lokalen Daten dieses Kontos gelöscht (schl
 - Version 2 wurde auf einem Rechner mit Windows 11 und Claude Desktop 19.9903.1 aus dem MSIX-Installer getestet: Profile 2 bis 11 mit ihren Taskleisten-Schaltflächen und Symbolen, Windows-MCP in Profil 2 und ein angemeldetes Profil, das in den neuen Ordner kopiert wurde und angemeldet blieb. Die Anmelde-Weiterleitung wurde mit Version 2 nicht erneut getestet: Nur ihr Datenordner hat sich geändert.
 - Version 2.1 wird automatisch auf den Windows-Rechnern von GitHub mit einem Ersatz für die Claude-App getestet: Verknüpfungen, Taskleisten-IDs, Weiterleitung der Anmeldung, Kopie und Deinstallation. Mit einer echten Anmeldung wurde sie noch nicht getestet.
 - Der Rahmen aus Version 2.2 wird auf dieselbe Weise getestet und wurde mit der echten App geprüft: Windows 11, Claude desktop 20.10192.1, Profil 2.
-- Die Tafel aus Version 2.3: Ihre Installation wird auf dieselbe Weise getestet. Dass zwei echte Konten sich eine Aufgabe übergeben, wurde noch nicht getestet.
+- Die Tafel aus Version 2.3: Ihre Installation wird auf dieselbe Weise getestet. Zwei echte Konten haben sich eine Aufgabe und die Antwort übergeben, aus Chats mit der Erweiterung Windows-MCP (Windows 11, Claude desktop 20.10192.1). In Claude-Code-Sitzungen wurde sie noch nicht getestet.
 - Cowork in einem zusätzlichen Profil wurde nicht getestet. Ähnliche Projekte berichten, dass es den Datenordner direkt in `%APPDATA%` braucht und immer nur in einem Profil läuft.
 - Das Paket aus dem Microsoft Store sollte sich genauso verhalten, wurde aber nicht getestet. Die Anmeldung mit Apple sollte denselben Weg nehmen, wurde aber nicht getestet.
 - Eine Installation, die kein MSIX-Paket ist, wird nicht unterstützt.
