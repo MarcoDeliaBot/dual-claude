@@ -10,6 +10,12 @@ Run a **second (or third, ...) Claude desktop app with a different account**, at
 
 ![One PC. Two Claudes.](docs/images/overview.en.webp)
 
+## What's new in version 2.4
+
+- **Installation window.** Double-click `Setup.cmd`, tick what you want and press Install. Open it again to turn something on or off. It speaks the nine languages of this guide.
+- **Other AIs on the board.** Codex, Cursor and other AIs on the PC can read and write notes too, if you allow it. See [Shared board](#board).
+- **Two optional skills**, shared by your accounts: [wrong-once](https://github.com/MarcoDeliaBot/wrong-once), which keeps count of the mistakes already made in a project, and [reply-as-page](https://github.com/MarcoDeliaBot/reply-as-page), which answers with a page. Both are off by default.
+
 ## What's new in version 2.3
 
 - **Optional shared board**, where the Claude accounts on the PC leave each other ideas and jobs. Turn it on with `-Board`. See [Shared board](#board).
@@ -91,7 +97,7 @@ Windows groups taskbar buttons by app ID, and both instances have the same one. 
 powershell -ExecutionPolicy Bypass -File .\scripts\Install.ps1
 ```
 
-Or double-click `Setup.cmd` in the main folder: it does the same for profile 2.
+The easy way: double-click `Setup.cmd` in the main folder, tick what you want and press Install. With options, `Setup.cmd` skips the window.
 
 This sets up profile 2 and creates two shortcuts in the Start menu and on the desktop:
 
@@ -110,7 +116,7 @@ For a third account, run it again with `-Number 3`: you get **Claude 3** and **C
 | 4 | `%USERPROFILE%\ClaudeProfiles\claude-4` | purple |
 | 5 and more | `%USERPROFILE%\ClaudeProfiles\claude-N` | grey |
 
-Options: `-Number 3` for another profile, `-Name "Claude Work"` to change the shortcut name, `-DataDir "D:\Claude\work"` to use another data folder (keep it outside AppData), `-NoDesktop` for the Start menu only. The version 1 option `-ProfileName` still works but puts the data folder in AppData again: not recommended. `-SeparateCode` gives the Claude Code sessions of this profile their own folder, `%USERPROFILE%\.claude-N` (it starts empty; without it all profiles share `%USERPROFILE%\.claude`). `-Frame` draws a frame in the profile's colour, with its name, around its windows. It keeps one hidden PowerShell process running while the profile is open.
+Options: `-Number 3` for another profile, `-Name "Claude Work"` to change the shortcut name, `-DataDir "D:\Claude\work"` to use another data folder (keep it outside AppData), `-NoDesktop` for the Start menu only. The version 1 option `-ProfileName` still works but puts the data folder in AppData again: not recommended. `-SeparateCode` gives the Claude Code sessions of this profile their own folder, `%USERPROFILE%\.claude-N` (it starts empty; without it all profiles share `%USERPROFILE%\.claude`). `-Frame` draws a frame in the profile's colour, with its name, around its windows. It keeps one hidden PowerShell process running while the profile is open. `-Board`, `-OtherAIs`, `-WrongOnce` and `-ReplyAsPage` turn on the board, the board for other AIs and the two skills for all your accounts. Leave one out and it stays as it is; `-WrongOnce:$false` turns it off. A skill that you installed yourself is never replaced or removed. wrong-once needs Python 3.9 or later; to have it also stop the agent automatically, install its plugin instead, as its page explains.
 
 <a id="board"></a>
 
@@ -121,6 +127,7 @@ Options: `-Number 3` for another profile, `-Name "Claude Work"` to change the sh
 - Install with `-Board` to get the folder `%USERPROFILE%\ClaudeProfiles\board`. One note is one file, and it moves from `todo` to `taken` to `done`, so two Claudes do not do the same job.
 - **Claude Code** knows the board by itself, in your main app and in the extra profiles. Say *"pass this job to Claude 1"* in one, then *"read the board"* in the other.
 - **A chat** needs the Filesystem extension with access to that folder. Then say: *"read the README in the board folder and follow it"*.
+- **Codex, Cursor and other AIs** can use the board too, with `-OtherAIs`. It adds the instructions to `%USERPROFILE%\.agents\skills`, the folder that these apps read. Say *"read the board"* there too. Codex may ask for permission to write in the folder. What an AI reads goes to the company that runs it. ChatGPT in the browser cannot read a folder on your PC.
 - Nobody is notified: a Claude reads the board when you ask.
 - A note is not an order. Claude is told to start a job only when you ask, and to check with you before it deletes, pays, sends or publishes.
 - Every profile can read the board, so it is off by default. Do not write passwords on it.
@@ -197,6 +204,7 @@ Add `-RemoveProfile` to also delete that account's local data (close its window 
 - Version 2.1 is tested automatically on GitHub's Windows machines with a stand-in for the Claude app: shortcuts, taskbar IDs, sign-in forwarding, copy and uninstall. It has not been tested yet with a real sign-in.
 - The version 2.2 frame is tested the same way, and was checked on the real app: Windows 11, Claude desktop 20.10192.1, profile 2.
 - The version 2.3 board: its installation is tested the same way. Two real accounts passed a job and the answer to each other, from chats with the Windows-MCP extension (Windows 11, Claude desktop 20.10192.1). It has not been tested yet in Claude Code sessions.
+- Version 2.4: the window and its choices are tested the same way, and the window was looked at on Windows 11. Codex CLI 0.160.1 took a note from Claude, did the job and left an answer, with permission to write in the board folder. The Codex desktop app, Cursor and other AIs have not been tested.
 - Cowork in an extra profile has not been tested. Similar projects report that it needs the data folder directly in `%APPDATA%`, and that it runs in one profile at a time.
 - The Microsoft Store package should behave the same, but has not been tested. Apple sign-in should take the same path but has not been tested.
 - An installation that is not an MSIX package is not supported.

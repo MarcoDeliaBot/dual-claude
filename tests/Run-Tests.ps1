@@ -95,6 +95,50 @@ Set-Content -LiteralPath "$board\todo\note.md" 'keep me'
 Check 'installing again keeps the notes' ((Get-Content -LiteralPath "$board\todo\note.md") -eq 'keep me')
 Check 'icon created' ((Get-Item "$root\ClaudeProfiles\profile-2.ico").Length -gt 100)
 
+# The board for other AIs, and the extra skills: on, off, left alone.
+$other = "$root\.agents\skills\dual-claude-board\SKILL.md"
+$wrong = "$root\.claude\skills\wrong-once"; $wrong2 = "$root\.claude-2\skills\wrong-once"; $page = "$root\.claude\skills\reply-as-page"
+Check 'nothing for other AIs unless asked' (-not (Test-Path -LiteralPath "$root\.agents") -and -not (Test-Path -LiteralPath $wrong) -and -not (Test-Path -LiteralPath $page))
+New-Item -ItemType Directory -Force $page | Out-Null; Set-Content "$page\SKILL.md" 'mine'
+& "$scripts\Install.ps1" -Number 2 -SeparateCode -Frame -OtherAIs -WrongOnce -ReplyAsPage | Out-Null
+Check 'the board for other AIs' ([IO.File]::ReadAllText($other).Contains('another AI'))
+Check 'wrong-once in both folders' ((Test-Path "$wrong\scripts\ledger.py") -and (Test-Path "$wrong2\scripts\ledger.py"))
+Check 'reply-as-page in the own folder' (Test-Path "$root\.claude-2\skills\reply-as-page\assets\template.html")
+Check 'a skill of the user is not replaced' ((Get-Content "$page\SKILL.md") -eq 'mine')
+& "$scripts\Install.ps1" -Number 2 -SeparateCode -Frame | Out-Null
+Check 'left out means unchanged' ((Test-Path -LiteralPath $other) -and (Test-Path -LiteralPath $wrong) -and (Test-Path -LiteralPath $skills[0]))
+& "$scripts\Install.ps1" -Number 2 -SeparateCode -Frame -OtherAIs:$false -WrongOnce:$false -ReplyAsPage:$false | Out-Null
+Check 'turned off for both folders' (-not (Test-Path -LiteralPath $other) -and -not (Test-Path -LiteralPath $wrong) -and -not (Test-Path -LiteralPath $wrong2))
+Check 'the board stays' (Test-Path -LiteralPath $skills[0])
+Check 'a skill of the user is not removed' ((Get-Content "$page\SKILL.md") -eq 'mine')
+
+# The window, dot-sourced so that its buttons still work here. The runner has Python, so its warning is not tested here.
+function Find-In($Form, $Name) { $Form.Controls.Find($Name, $true)[0] }
+foreach ($lang in 'en-US', 'it-IT', 'es-MX', 'de-DE', 'fr-CA', 'pt-PT', 'zh-TW', 'ja-JP', 'ko-KR', 'pl-PL') {
+    . "$scripts\Setup-Window.ps1" -NoShow -Language $lang; $f = $form
+    $f.Show()
+    Check "window in $lang" ((Find-In $f 'go').Text.Length -gt 1 -and $f.ClientSize.Width -ge 520 -and (Find-In $f 'frame').Checked -and (Find-In $f 'separate').Checked -and (Find-In $f 'board').Checked -and -not (Find-In $f 'others').Checked)
+    $f.Close()
+}
+. "$scripts\Setup-Window.ps1" -NoShow -Language it; $f = $form
+$f.Show()
+Check 'the window leaves the skill of the user alone' (-not (Find-In $f 'page').Enabled -and (Find-In $f 'page').Checked)
+(Find-In $f 'board').Checked = $false
+(Find-In $f 'others').Checked = $true
+Check 'other AIs turn the board on' ((Find-In $f 'board').Checked)
+(Find-In $f 'wrong').Checked = $true
+(Find-In $f 'go').PerformClick()
+Write-Host "      $((Find-In $f 'result').Text)"
+Check 'the window installs' ((Test-Path -LiteralPath $other) -and (Test-Path -LiteralPath $wrong) -and (Test-Path -LiteralPath $wrong2) -and (Find-In $f 'result').Text.StartsWith('Salvato'))
+$now = Get-InstalledProfile 2
+Check 'the window keeps frame, folder and name' ($now.Frame -and $now.SeparateCode -and $now.Name -eq 'Claude 2' -and $now.DataDir -eq "$root\ClaudeProfiles\claude-2")
+(Find-In $f 'board').Checked = $false
+(Find-In $f 'go').PerformClick()
+Check 'the window turns the board off, notes stay' (-not (Test-Path -LiteralPath $other) -and -not (Test-Path -LiteralPath $skills[0]) -and -not (Test-Path -LiteralPath $skills[1]) -and -not (Test-Path "$programs\Claude Board.lnk") -and (Test-Path -LiteralPath "$board\todo\note.md"))
+$f.Close()
+Remove-Item -LiteralPath $page -Recurse -Force
+& "$scripts\Install.ps1" -Number 2 -SeparateCode -Frame -OtherAIs -ReplyAsPage | Out-Null
+
 # Setup.cmd passes its options on. The empty input answers its final pause.
 '' | & "$repo\Setup.cmd" -Number 21 -Name "Claude Work" -NoDesktop
 Check 'Setup.cmd works' ((Test-Path "$programs\Claude Work.lnk") -and (Test-Path -LiteralPath "$root\ClaudeProfiles\claude-21"))
@@ -228,6 +272,7 @@ Get-Process claude-desktop -ErrorAction SilentlyContinue | Stop-Process -Force
 
 & "$scripts\Uninstall.ps1" -Number 20 -RemoveProfile
 Check 'board skill and shortcut removed with the last profile' (-not (Test-Path -LiteralPath $skills[0]) -and -not (Test-Path "$programs\Claude Board.lnk"))
+Check 'extra skills removed with the last profile' (-not (Test-Path -LiteralPath $other) -and -not (Test-Path -LiteralPath $wrong) -and -not (Test-Path -LiteralPath $page))
 Check 'the notes are never deleted' (Test-Path -LiteralPath "$board\todo\note.md")
 Check 'nothing left' (-not (Test-Path "$root\Local\ClaudeSecondary") -and -not (Test-Path -LiteralPath "$root\ClaudeProfiles\app"))
 

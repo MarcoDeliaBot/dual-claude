@@ -10,6 +10,12 @@ Usa una **seconda (o terza, ...) app Claude desktop con un altro account**, insi
 
 ![Un solo PC. Due Claude.](docs/images/overview.it.webp)
 
+## Novità della versione 2.4
+
+- **Finestra di installazione.** Fai doppio clic su `Setup.cmd`, metti la spunta a ciò che vuoi e premi Installa. Riaprila per accendere o spegnere qualcosa. Parla le nove lingue di questa guida.
+- **Altre AI sulla lavagna.** Anche Codex, Cursor e altre AI sul PC possono leggere e scrivere foglietti, se lo permetti. Vedi [Lavagna comune](#board).
+- **Due skill a scelta**, in comune tra i tuoi account: [wrong-once](https://github.com/MarcoDeliaBot/wrong-once), che tiene il conto degli errori già fatti in un progetto, e [reply-as-page](https://github.com/MarcoDeliaBot/reply-as-page), che risponde con una pagina. Di partenza sono spente.
+
 ## Novità della versione 2.3
 
 - **Lavagna comune, a scelta,** dove gli account Claude del PC si passano idee e lavori. Si attiva con `-Board`. Vedi [Lavagna comune](#board).
@@ -91,7 +97,7 @@ Windows raggruppa i pulsanti della barra per identità dell'app, e le due istanz
 powershell -ExecutionPolicy Bypass -File .\scripts\Install.ps1
 ```
 
-Oppure fai doppio clic su `Setup.cmd` nella cartella principale: fa la stessa cosa per il profilo 2.
+Il modo facile: fai doppio clic su `Setup.cmd` nella cartella principale, metti la spunta a ciò che vuoi e premi Installa. Con delle opzioni, `Setup.cmd` salta la finestra.
 
 Viene preparato il profilo 2 e vengono creati due collegamenti, nel menu Start e sul desktop:
 
@@ -110,7 +116,7 @@ Per un terzo account, eseguilo di nuovo con `-Number 3`: ottieni **Claude 3** e 
 | 4 | `%USERPROFILE%\ClaudeProfiles\claude-4` | viola |
 | dal 5 in su | `%USERPROFILE%\ClaudeProfiles\claude-N` | grigia |
 
-Opzioni: `-Number 3` per un altro profilo, `-Name "Claude Lavoro"` per cambiare il nome dei collegamenti, `-DataDir "D:\Claude\lavoro"` per usare un'altra cartella dati (tienila fuori da AppData), `-NoDesktop` per avere solo il menu Start. L'opzione `-ProfileName` della versione 1 funziona ancora, ma rimette la cartella dati in AppData: sconsigliata. `-SeparateCode` dà alle sessioni di Claude Code di questo profilo una cartella propria, `%USERPROFILE%\.claude-N` (all'inizio è vuota; senza, tutti i profili condividono `%USERPROFILE%\.claude`). `-Frame` disegna attorno alle finestre un bordo del colore del profilo, con il suo nome. Tiene attivo un processo PowerShell nascosto finché il profilo è aperto.
+Opzioni: `-Number 3` per un altro profilo, `-Name "Claude Lavoro"` per cambiare il nome dei collegamenti, `-DataDir "D:\Claude\lavoro"` per usare un'altra cartella dati (tienila fuori da AppData), `-NoDesktop` per avere solo il menu Start. L'opzione `-ProfileName` della versione 1 funziona ancora, ma rimette la cartella dati in AppData: sconsigliata. `-SeparateCode` dà alle sessioni di Claude Code di questo profilo una cartella propria, `%USERPROFILE%\.claude-N` (all'inizio è vuota; senza, tutti i profili condividono `%USERPROFILE%\.claude`). `-Frame` disegna attorno alle finestre un bordo del colore del profilo, con il suo nome. Tiene attivo un processo PowerShell nascosto finché il profilo è aperto. `-Board`, `-OtherAIs`, `-WrongOnce` e `-ReplyAsPage` accendono la lavagna, la lavagna per le altre AI e le due skill per tutti i tuoi account. Se ne ometti una, resta com'è; `-WrongOnce:$false` la spegne. Una skill che hai installato tu non viene mai sostituita né rimossa. wrong-once richiede Python 3.9 o successivo; se vuoi che fermi anche l'agente in automatico, installa invece il suo plugin, come spiega la sua pagina.
 
 <a id="board"></a>
 
@@ -121,6 +127,7 @@ Opzioni: `-Number 3` per un altro profilo, `-Name "Claude Lavoro"` per cambiare 
 - Installa con `-Board` per avere la cartella `%USERPROFILE%\ClaudeProfiles\board`. Ogni foglietto è un file e passa da `todo` (da fare) a `taken` (preso) a `done` (fatto), così due Claude non fanno lo stesso lavoro.
 - **Claude Code** conosce la lavagna da solo, nell'app principale e nei profili in più. In uno di' *«passa questo lavoro a Claude 1»*, nell'altro *«leggi la lavagna»*.
 - **Una chat** ha bisogno dell'estensione Filesystem con accesso a quella cartella. Poi di': *«leggi il README nella cartella board e seguilo»*.
+- **Codex, Cursor e altre AI** possono usare la lavagna, con `-OtherAIs`. Aggiunge le istruzioni in `%USERPROFILE%\.agents\skills`, la cartella che leggono queste app. Anche lì di' *«leggi la lavagna»*. Codex può chiederti il permesso di scrivere nella cartella. Ciò che un'AI legge arriva all'azienda che la gestisce. ChatGPT nel browser non può leggere una cartella del PC.
 - Nessuno viene avvisato: un Claude legge la lavagna quando glielo chiedi.
 - Un foglietto non è un ordine. Claude ha l'istruzione di iniziare un lavoro solo quando lo chiedi tu, e di chiederti conferma prima di cancellare, pagare, inviare o pubblicare.
 - Tutti i profili possono leggere la lavagna, per questo di partenza è spenta. Non scriverci password.
@@ -197,6 +204,7 @@ Aggiungi `-RemoveProfile` per cancellare anche i dati locali di quell'account (c
 - La versione 2.1 viene provata in automatico sulle macchine Windows di GitHub con un sostituto dell'app Claude: collegamenti, ID della barra, inoltro dell'accesso, copia e disinstallazione. Non è ancora stata provata con un accesso vero.
 - Il bordo della versione 2.2 viene provato allo stesso modo ed è stato controllato sull'app vera: Windows 11, Claude desktop 20.10192.1, profilo 2.
 - La lavagna della versione 2.3: l'installazione viene provata allo stesso modo. Due account veri si sono passati un lavoro e la risposta, da chat con l'estensione Windows-MCP (Windows 11, Claude desktop 20.10192.1). Non è ancora stata provata nelle sessioni di Claude Code.
+- Versione 2.4: la finestra e le sue scelte vengono provate allo stesso modo, e la finestra è stata guardata su Windows 11. Codex CLI 0.160.1 ha preso un foglietto di Claude, ha fatto il lavoro e ha lasciato una risposta, con il permesso di scrivere nella cartella della lavagna. L'app desktop di Codex, Cursor e altre AI non sono state provate.
 - Cowork in un profilo in più non è stato provato. Progetti simili segnalano che richiede la cartella dati direttamente in `%APPDATA%` e che funziona in un solo profilo alla volta.
 - Il pacchetto del Microsoft Store dovrebbe comportarsi allo stesso modo, ma non è stato provato. L'accesso Apple dovrebbe seguire la stessa strada, ma non è stato provato.
 - Un'installazione che non è un pacchetto MSIX non è supportata.

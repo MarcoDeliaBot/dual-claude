@@ -44,6 +44,23 @@
     Set up a board in %USERPROFILE%\ClaudeProfiles\board, where the Claude
     accounts on this PC leave each other ideas and jobs. It adds a Claude Code
     skill to the .claude folder, so the main app can use the board too.
+    -Board:$false turns it off for every account. The notes stay.
+
+.PARAMETER OtherAIs
+    Let other AIs on this PC use the board too: it adds the same skill to
+    %USERPROFILE%\.agents\skills, which Codex, Cursor and others read. What they
+    read goes to the company that runs them. Turns the board on.
+
+.PARAMETER WrongOnce
+    Add the skill wrong-once, which keeps count of the mistakes already made in
+    a project. Every account shares it. It needs Python 3.9 or later.
+
+.PARAMETER ReplyAsPage
+    Add the skill reply-as-page: Claude answers with a page. Every account
+    shares it.
+
+    Board, OtherAIs, WrongOnce and ReplyAsPage stay as they are when you leave
+    them out. Turn one off with, for example, -WrongOnce:$false.
 
 .PARAMETER NoDesktop
     Create the Start menu shortcuts only.
@@ -56,6 +73,9 @@ param(
     [switch]$SeparateCode,
     [switch]$Frame,
     [switch]$Board,
+    [switch]$OtherAIs,
+    [switch]$WrongOnce,
+    [switch]$ReplyAsPage,
     [switch]$NoDesktop
 )
 
@@ -145,6 +165,26 @@ foreach ($folder in $folders | Where-Object { $_ }) {
     }
 }
 
+# The main app always uses .claude; this profile may have its own folder.
+$configDirs = @(Join-Path $env:USERPROFILE '.claude')
+if ($SeparateCode) { $configDirs += $codeDir }
+$otherDir = Get-OtherAIsDir
+$boardLnk = Join-Path $folders[0] 'Claude Board.lnk'
+# Turning something off is for every account, so also the folders of the others.
+$allDirs = @($configDirs) + @(Get-ChildItem -LiteralPath $env:USERPROFILE -Directory -Force -Filter '.claude-*' | ForEach-Object { $_.FullName }) | Select-Object -Unique
+
+if ($OtherAIs) { $Board = $true }
+elseif ($PSBoundParameters.ContainsKey('Board') -and -not $Board) {
+    foreach ($c in @($allDirs) + $otherDir) {
+        $skillDir = Get-ClaudeBoardSkillDir $c
+        if (Test-Path -LiteralPath $skillDir) { Remove-Item -LiteralPath $skillDir -Recurse -Force; Write-Host "Removed: $skillDir" }
+    }
+    if (Test-Path -LiteralPath $boardLnk) { Remove-Item -LiteralPath $boardLnk -Force }
+}
+if ($PSBoundParameters.ContainsKey('OtherAIs') -and -not $OtherAIs) {
+    $skillDir = Get-ClaudeBoardSkillDir $otherDir
+    if (Test-Path -LiteralPath $skillDir) { Remove-Item -LiteralPath $skillDir -Recurse -Force; Write-Host "Removed: $skillDir" }
+}
 if ($Board) {
     $boardDir = Get-ClaudeBoardDir
     foreach ($state in 'todo', 'taken', 'done') { New-Item -ItemType Directory -Force -Path (Join-Path $boardDir $state) | Out-Null }
@@ -152,18 +192,37 @@ if ($Board) {
     $skill = [IO.File]::ReadAllText((Join-Path (Split-Path $PSScriptRoot) 'board\SKILL.md'), $utf8).Replace('{{BOARD}}', $boardDir)
     # The same rules for a chat, which reads the folder but not the skill.
     [IO.File]::WriteAllText((Join-Path $boardDir 'README.md'), ($skill -replace '(?s)\A---.*?\n---\s+', ''), $utf8)
-    # The main app always uses .claude; this profile may have its own folder.
-    $configDirs = @(Join-Path $env:USERPROFILE '.claude')
-    if ($SeparateCode) { $configDirs += $codeDir }
-    foreach ($c in $configDirs) {
+    $boardDirs = @($configDirs)
+    # Already on for the other AIs: keep their copy up to date too.
+    if ($OtherAIs -or (Test-Path -LiteralPath (Get-ClaudeBoardSkillDir $otherDir))) { $boardDirs += $otherDir }
+    foreach ($c in $boardDirs) {
         $skillDir = Get-ClaudeBoardSkillDir $c
         New-Item -ItemType Directory -Force -Path $skillDir | Out-Null
         [IO.File]::WriteAllText((Join-Path $skillDir 'SKILL.md'), $skill, $utf8)
     }
-    $lnk = $shell.CreateShortcut((Join-Path $folders[0] 'Claude Board.lnk'))
+    $lnk = $shell.CreateShortcut($boardLnk)
     $lnk.TargetPath = $boardDir
     $lnk.Description = 'Shared board of the Claude profiles'
     $lnk.Save()
+}
+
+$wanted = @{}
+if ($PSBoundParameters.ContainsKey('WrongOnce')) { $wanted['wrong-once'] = [bool]$WrongOnce }
+if ($PSBoundParameters.ContainsKey('ReplyAsPage')) { $wanted['reply-as-page'] = [bool]$ReplyAsPage }
+foreach ($extra in $ClaudeExtras) {
+    if (-not $wanted.ContainsKey($extra)) { continue }
+    if (-not $wanted[$extra]) { foreach ($c in $allDirs) { Remove-ClaudeExtra $c $extra }; continue }
+    foreach ($c in $configDirs) {
+        if ((Get-ClaudeExtraState $c $extra) -eq 'user') { Write-Host "Already there, not changed: $extra in $c"; continue }
+        Remove-ClaudeExtra $c $extra
+        New-Item -ItemType Directory -Force -Path (Join-Path $c 'skills') | Out-Null
+        Copy-Item -LiteralPath (Join-Path (Split-Path $PSScriptRoot) "extras\$extra") -Destination (Join-Path $c 'skills') -Recurse -Force
+        Set-Content -LiteralPath (Join-Path $c "skills\$extra\$ExtraMarker") -Value 'https://github.com/MarcoDeliaBot/dual-claude'
+        Write-Host "Added: $extra in $c"
+    }
+}
+if ($WrongOnce -and -not (Test-Python)) {
+    Write-Warning 'wrong-once needs Python 3.9 or later, which was not found. Install it from https://www.python.org/downloads/ and tick "Add python.exe to PATH".'
 }
 
 Write-Host ''

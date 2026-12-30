@@ -12,6 +12,12 @@ Use um **segundo (ou terceiro, ...) app do Claude desktop com outra conta**, ao 
 
 ![Um só PC. Dois Claudes.](docs/images/overview.pt-BR.webp)
 
+## Novidades da versão 2.4
+
+- **Janela de instalação.** Dê dois cliques em `Setup.cmd`, marque o que quiser e clique em Instalar. Abra de novo para ligar ou desligar algo. Ela fala os nove idiomas deste guia.
+- **Outras IAs no quadro.** Codex, Cursor e outras IAs do PC também podem ler e escrever notas, se você permitir. Veja [Quadro compartilhado](#board).
+- **Duas skills opcionais**, compartilhadas entre suas contas: [wrong-once](https://github.com/MarcoDeliaBot/wrong-once), que conta os erros já cometidos em um projeto, e [reply-as-page](https://github.com/MarcoDeliaBot/reply-as-page), que responde com uma página. Vêm desativadas.
+
 ## Novidades da versão 2.3
 
 - **Quadro compartilhado opcional**, onde as contas do Claude no PC deixam ideias e tarefas umas para as outras. Ative com `-Board`. Veja [Quadro compartilhado](#board).
@@ -93,7 +99,7 @@ O Windows agrupa os botões da barra de tarefas pelo ID do app, e as duas instâ
 powershell -ExecutionPolicy Bypass -File .\scripts\Install.ps1
 ```
 
-Ou dê dois cliques em `Setup.cmd` na pasta principal: ele faz o mesmo para o perfil 2.
+O jeito fácil: dê dois cliques em `Setup.cmd` na pasta principal, marque o que quiser e clique em Instalar. Com opções, o `Setup.cmd` pula a janela.
 
 Isso prepara o perfil 2 e cria dois atalhos, no menu Iniciar e na área de trabalho:
 
@@ -112,7 +118,7 @@ Para uma terceira conta, execute de novo com `-Number 3`: você ganha **Claude 3
 | 4 | `%USERPROFILE%\ClaudeProfiles\claude-4` | roxo |
 | do 5 em diante | `%USERPROFILE%\ClaudeProfiles\claude-N` | cinza |
 
-Opções: `-Number 3` para outro perfil, `-Name "Claude Trabalho"` para mudar o nome dos atalhos, `-DataDir "D:\Claude\trabalho"` para usar outra pasta de dados (mantenha fora do AppData), `-NoDesktop` para criar só no menu Iniciar. A opção `-ProfileName` da versão 1 ainda funciona, mas coloca a pasta de dados de volta no AppData: não recomendado. `-SeparateCode` dá às sessões do Claude Code deste perfil uma pasta própria, `%USERPROFILE%\.claude-N` (começa vazia; sem essa opção, todos os perfis compartilham `%USERPROFILE%\.claude`). `-Frame` desenha em volta das janelas uma moldura na cor do perfil, com o nome dele. Um processo oculto do PowerShell fica ativo enquanto o perfil está aberto.
+Opções: `-Number 3` para outro perfil, `-Name "Claude Trabalho"` para mudar o nome dos atalhos, `-DataDir "D:\Claude\trabalho"` para usar outra pasta de dados (mantenha fora do AppData), `-NoDesktop` para criar só no menu Iniciar. A opção `-ProfileName` da versão 1 ainda funciona, mas coloca a pasta de dados de volta no AppData: não recomendado. `-SeparateCode` dá às sessões do Claude Code deste perfil uma pasta própria, `%USERPROFILE%\.claude-N` (começa vazia; sem essa opção, todos os perfis compartilham `%USERPROFILE%\.claude`). `-Frame` desenha em volta das janelas uma moldura na cor do perfil, com o nome dele. Um processo oculto do PowerShell fica ativo enquanto o perfil está aberto. `-Board`, `-OtherAIs`, `-WrongOnce` e `-ReplyAsPage` ligam o quadro, o quadro para outras IAs e as duas skills em todas as suas contas. Se você omitir uma, ela fica como está; `-WrongOnce:$false` desliga. Uma skill que você mesmo instalou nunca é substituída nem removida. O wrong-once precisa do Python 3.9 ou mais recente; para que ele também pare o agente automaticamente, instale o plugin dele, como explica a página.
 
 <a id="board"></a>
 
@@ -123,6 +129,7 @@ Opções: `-Number 3` para outro perfil, `-Name "Claude Trabalho"` para mudar o 
 - Instale com `-Board` para ter a pasta `%USERPROFILE%\ClaudeProfiles\board`. Cada nota é um arquivo e passa de `todo` (a fazer) para `taken` (em andamento) e `done` (feito), assim dois Claudes não fazem a mesma tarefa.
 - **O Claude Code** conhece o quadro sozinho, no app principal e nos perfis extras. Em um, diga *"passe esta tarefa para o Claude 1"*; no outro, *"leia o quadro"*.
 - **Um chat** precisa da extensão Filesystem com acesso a essa pasta. Depois diga: *"leia o README da pasta board e siga-o"*.
+- **Codex, Cursor e outras IAs** também podem usar o quadro, com `-OtherAIs`. A opção coloca as instruções em `%USERPROFILE%\.agents\skills`, a pasta que esses apps leem. Diga *"leia o quadro"* lá também. O Codex pode pedir permissão para escrever na pasta. O que uma IA lê vai para a empresa que a opera. O ChatGPT no navegador não consegue ler uma pasta do seu PC.
 - Ninguém é avisado: um Claude lê o quadro quando você pede.
 - Uma nota não é uma ordem. O Claude é instruído a começar uma tarefa só quando você pede e a consultar você antes de apagar, pagar, enviar ou publicar.
 - Todos os perfis podem ler o quadro, por isso ele vem desativado. Não escreva senhas nele.
@@ -200,6 +207,7 @@ Adicione `-RemoveProfile` para apagar também os dados locais dessa conta (feche
 - A versão 2.1 é testada automaticamente nas máquinas Windows do GitHub com um substituto do app Claude: atalhos, IDs da barra de tarefas, repasse do login, cópia e desinstalação. Ainda não foi testada com um login real.
 - A moldura da versão 2.2 é testada da mesma forma e foi conferida no app real: Windows 11, Claude desktop 20.10192.1, perfil 2.
 - O quadro da versão 2.3: a instalação é testada da mesma forma. Duas contas reais passaram uma tarefa e a resposta uma para a outra, em chats com a extensão Windows-MCP (Windows 11, Claude desktop 20.10192.1). Ainda não foi testado em sessões do Claude Code.
+- Versão 2.4: a janela e suas opções são testadas da mesma forma, e a janela foi conferida visualmente no Windows 11. O Codex CLI 0.160.1 pegou uma nota do Claude, fez a tarefa e deixou uma resposta, com permissão para escrever na pasta do quadro. O app de desktop do Codex, o Cursor e outras IAs não foram testados.
 - O Cowork em um perfil extra não foi testado. Projetos parecidos relatam que ele precisa da pasta de dados diretamente em `%APPDATA%` e que funciona em um perfil por vez.
 - O pacote da Microsoft Store deve se comportar da mesma forma, mas não foi testado. O login com Apple deve seguir o mesmo caminho, mas não foi testado.
 - Uma instalação que não seja um pacote MSIX não é suportada.

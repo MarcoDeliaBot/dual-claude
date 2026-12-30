@@ -12,6 +12,12 @@ Nutze eine **zweite (oder dritte, ...) Claude-Desktop-App mit einem anderen Kont
 
 ![Ein PC. Zwei Claudes.](docs/images/overview.de.webp)
 
+## Neu in Version 2.4
+
+- **Installationsfenster.** Doppelklicke auf `Setup.cmd`, setze die gewünschten Häkchen und klicke auf Installieren. Öffne es erneut, um etwas ein- oder auszuschalten. Es spricht die neun Sprachen dieser Anleitung.
+- **Andere KIs an der Tafel.** Auch Codex, Cursor und andere KIs auf dem PC können Notizen lesen und schreiben, wenn du es erlaubst. Siehe [Gemeinsame Tafel](#board).
+- **Zwei optionale Skills** für alle deine Konten: [wrong-once](https://github.com/MarcoDeliaBot/wrong-once) zählt die Fehler, die in einem Projekt schon passiert sind, und [reply-as-page](https://github.com/MarcoDeliaBot/reply-as-page) antwortet mit einer Seite. Beide sind standardmäßig aus.
+
 ## Neu in Version 2.3
 
 - **Optionale gemeinsame Tafel**, auf der sich die Claude-Konten des PCs Ideen und Aufgaben hinterlassen. Einschalten mit `-Board`. Siehe [Gemeinsame Tafel](#board).
@@ -93,7 +99,7 @@ Windows gruppiert Taskleisten-Schaltflächen nach App-ID, und beide Instanzen ha
 powershell -ExecutionPolicy Bypass -File .\scripts\Install.ps1
 ```
 
-Oder doppelklicke im Hauptordner auf `Setup.cmd`: Das macht dasselbe für Profil 2.
+Der einfache Weg: Doppelklicke im Hauptordner auf `Setup.cmd`, setze die gewünschten Häkchen und klicke auf Installieren. Mit Optionen überspringt `Setup.cmd` das Fenster.
 
 Das richtet Profil 2 ein und legt zwei Verknüpfungen im Startmenü und auf dem Desktop an:
 
@@ -112,7 +118,7 @@ Für ein drittes Konto führe es erneut mit `-Number 3` aus: Du bekommst **Claud
 | 4 | `%USERPROFILE%\ClaudeProfiles\claude-4` | lila |
 | ab 5 | `%USERPROFILE%\ClaudeProfiles\claude-N` | grau |
 
-Optionen: `-Number 3` für ein weiteres Profil, `-Name "Claude Work"`, um den Namen der Verknüpfungen zu ändern, `-DataDir "D:\Claude\work"`, um einen anderen Datenordner zu verwenden (lass ihn außerhalb von AppData), `-NoDesktop` nur für das Startmenü. Die Option `-ProfileName` aus Version 1 funktioniert noch, legt den Datenordner aber wieder in AppData: nicht empfohlen. `-SeparateCode` gibt den Claude-Code-Sitzungen dieses Profils einen eigenen Ordner, `%USERPROFILE%\.claude-N` (anfangs leer; ohne die Option teilen sich alle Profile `%USERPROFILE%\.claude`). `-Frame` zeichnet um die Fenster einen Rahmen in der Farbe des Profils, mit seinem Namen. Dafür läuft ein versteckter PowerShell-Prozess, solange das Profil geöffnet ist.
+Optionen: `-Number 3` für ein weiteres Profil, `-Name "Claude Work"`, um den Namen der Verknüpfungen zu ändern, `-DataDir "D:\Claude\work"`, um einen anderen Datenordner zu verwenden (lass ihn außerhalb von AppData), `-NoDesktop` nur für das Startmenü. Die Option `-ProfileName` aus Version 1 funktioniert noch, legt den Datenordner aber wieder in AppData: nicht empfohlen. `-SeparateCode` gibt den Claude-Code-Sitzungen dieses Profils einen eigenen Ordner, `%USERPROFILE%\.claude-N` (anfangs leer; ohne die Option teilen sich alle Profile `%USERPROFILE%\.claude`). `-Frame` zeichnet um die Fenster einen Rahmen in der Farbe des Profils, mit seinem Namen. Dafür läuft ein versteckter PowerShell-Prozess, solange das Profil geöffnet ist. `-Board`, `-OtherAIs`, `-WrongOnce` und `-ReplyAsPage` schalten die Tafel, die Tafel für andere KIs und die beiden Skills für alle deine Konten ein. Was du weglässt, bleibt, wie es ist; `-WrongOnce:$false` schaltet es aus. Ein Skill, den du selbst installiert hast, wird nie ersetzt oder entfernt. wrong-once braucht Python 3.9 oder neuer; soll es den Agenten auch automatisch stoppen, installiere stattdessen sein Plugin, wie auf seiner Seite beschrieben.
 
 <a id="board"></a>
 
@@ -123,6 +129,7 @@ Optionen: `-Number 3` für ein weiteres Profil, `-Name "Claude Work"`, um den Na
 - Installiere mit `-Board`, dann gibt es den Ordner `%USERPROFILE%\ClaudeProfiles\board`. Jede Notiz ist eine Datei und wandert von `todo` (offen) über `taken` (übernommen) nach `done` (erledigt). So machen nicht zwei Claudes dieselbe Aufgabe.
 - **Claude Code** kennt die Tafel von selbst, in der Haupt-App und in den zusätzlichen Profilen. Sag in der einen *„gib diese Aufgabe an Claude 1 weiter“* und in der anderen *„lies die Tafel“*.
 - **Ein Chat** braucht die Erweiterung Filesystem mit Zugriff auf diesen Ordner. Sag dann: *„lies die README im Ordner board und halte dich daran“*.
+- **Codex, Cursor und andere KIs** können die Tafel mit `-OtherAIs` ebenfalls nutzen. Die Option legt die Anleitung in `%USERPROFILE%\.agents\skills` ab, dem Ordner, den diese Apps lesen. Sag auch dort *„lies die Tafel“*. Codex fragt eventuell nach der Erlaubnis, in den Ordner zu schreiben. Was eine KI liest, geht an ihren Anbieter. ChatGPT im Browser kann keinen Ordner auf deinem PC lesen.
 - Niemand wird benachrichtigt: Ein Claude liest die Tafel, wenn du es sagst.
 - Eine Notiz ist kein Befehl. Claude ist angewiesen, eine Aufgabe nur auf deine Bitte hin zu beginnen und dich zu fragen, bevor es löscht, bezahlt, sendet oder veröffentlicht.
 - Alle Profile können die Tafel lesen, deshalb ist sie standardmäßig aus. Schreib keine Passwörter darauf.
@@ -200,6 +207,7 @@ Mit `-RemoveProfile` werden auch die lokalen Daten dieses Kontos gelöscht (schl
 - Version 2.1 wird automatisch auf den Windows-Rechnern von GitHub mit einem Ersatz für die Claude-App getestet: Verknüpfungen, Taskleisten-IDs, Weiterleitung der Anmeldung, Kopie und Deinstallation. Mit einer echten Anmeldung wurde sie noch nicht getestet.
 - Der Rahmen aus Version 2.2 wird auf dieselbe Weise getestet und wurde mit der echten App geprüft: Windows 11, Claude desktop 20.10192.1, Profil 2.
 - Die Tafel aus Version 2.3: Ihre Installation wird auf dieselbe Weise getestet. Zwei echte Konten haben sich eine Aufgabe und die Antwort übergeben, aus Chats mit der Erweiterung Windows-MCP (Windows 11, Claude desktop 20.10192.1). In Claude-Code-Sitzungen wurde sie noch nicht getestet.
+- Version 2.4: Das Fenster und seine Auswahl werden auf dieselbe Weise getestet, und das Fenster wurde unter Windows 11 angesehen. Codex CLI 0.160.1 hat eine Notiz von Claude übernommen, die Aufgabe erledigt und eine Antwort hinterlassen, mit der Erlaubnis, in den Tafel-Ordner zu schreiben. Die Codex-Desktop-App, Cursor und andere KIs wurden nicht getestet.
 - Cowork in einem zusätzlichen Profil wurde nicht getestet. Ähnliche Projekte berichten, dass es den Datenordner direkt in `%APPDATA%` braucht und immer nur in einem Profil läuft.
 - Das Paket aus dem Microsoft Store sollte sich genauso verhalten, wurde aber nicht getestet. Die Anmeldung mit Apple sollte denselben Weg nehmen, wurde aber nicht getestet.
 - Eine Installation, die kein MSIX-Paket ist, wird nicht unterstützt.
