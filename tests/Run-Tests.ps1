@@ -78,6 +78,11 @@ $programs = [Environment]::GetFolderPath('Programs')
 Check 'shortcuts created' ((Test-Path "$programs\Claude 2.lnk") -and (Test-Path "$programs\Claude 2 - Login.lnk"))
 Check 'icon created' ((Get-Item "$root\ClaudeProfiles\profile-2.ico").Length -gt 100)
 
+# Setup.cmd passes its options on. The empty input answers its final pause.
+'' | & "$repo\Setup.cmd" -Number 21 -Name "Claude Work" -NoDesktop
+Check 'Setup.cmd works' ((Test-Path "$programs\Claude Work.lnk") -and (Test-Path -LiteralPath "$root\ClaudeProfiles\claude-21"))
+& "$scripts\Uninstall.ps1" -Number 21 -Name "Claude Work" -RemoveProfile
+
 # Open both profiles through their real shortcuts.
 $d2 = "$root\ClaudeProfiles\claude-2"; $d20 = "$root\ClaudeProfiles\claude-20"
 Start-Process "$programs\Claude 20.lnk"
