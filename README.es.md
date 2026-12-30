@@ -10,6 +10,8 @@ Usa una **segunda (o tercera, ...) app de Claude desktop con otra cuenta**, a la
 
 > Solución no oficial de la comunidad. No está afiliada a Anthropic ni cuenta con su respaldo. Depende de un comportamiento no documentado de la app y puede dejar de funcionar tras una actualización de Claude.
 
+![Dos cuentas de Claude, abiertas a la vez](docs/images/overview.es.svg)
+
 ## Novedades de la versión 2.3
 
 - **Pizarra compartida opcional**, donde las cuentas de Claude del PC se dejan ideas y trabajos. Se activa con `-Board`. Consulta [Pizarra compartida](#board).
@@ -116,6 +118,8 @@ Opciones: `-Number 3` para otro perfil, `-Name "Claude Trabajo"` para cambiar el
 
 ## Pizarra compartida
 
+![La pizarra compartida](docs/images/board.es.svg)
+
 - Instala con `-Board` para tener la carpeta `%USERPROFILE%\ClaudeProfiles\board`. Cada nota es un archivo y pasa de `todo` (pendiente) a `taken` (en curso) y a `done` (hecho), así dos Claude no hacen el mismo trabajo.
 - **Claude Code** conoce la pizarra por sí solo, en la app principal y en los perfiles adicionales. En uno di *«pasa este trabajo a Claude 1»* y en el otro *«lee la pizarra»*.
 - **Un chat** necesita la extensión Filesystem con acceso a esa carpeta. Después di: *«lee el README de la carpeta board y síguelo»*.
@@ -148,6 +152,8 @@ La versión 1 guardaba la carpeta de datos en `%LOCALAPPDATA%\Claude-Second`. Pa
 5. Cuando lleve unos días funcionando, borra la carpeta antigua `%LOCALAPPDATA%\Claude-Second` y su copia `%LOCALAPPDATA%\Packages\Claude_...\LocalCache\Local\Claude-Second`.
 
 ## Primer inicio de sesión
+
+![El primer inicio de sesión, paso a paso](docs/images/sign-in.es.svg)
 
 1. En tu navegador predeterminado, **cierra sesión en claude.ai** (luego puedes volver a entrar).
 2. Abre **Claude 2 - Login**. Una ventana de PowerShell minimizada se pone a escuchar y se abre la segunda ventana de Claude.

@@ -8,6 +8,8 @@ Run a **second (or third, ...) Claude desktop app with a different account**, at
 
 > Unofficial community workaround. Not affiliated with or endorsed by Anthropic. It relies on undocumented app behavior and may stop working after a Claude update.
 
+![Two Claude accounts, open together](docs/images/overview.en.svg)
+
 ## What's new in version 2.3
 
 - **Optional shared board**, where the Claude accounts on the PC leave each other ideas and jobs. Turn it on with `-Board`. See [Shared board](#board).
@@ -114,6 +116,8 @@ Options: `-Number 3` for another profile, `-Name "Claude Work"` to change the sh
 
 ## Shared board
 
+![The shared board](docs/images/board.en.svg)
+
 - Install with `-Board` to get the folder `%USERPROFILE%\ClaudeProfiles\board`. One note is one file, and it moves from `todo` to `taken` to `done`, so two Claudes do not do the same job.
 - **Claude Code** knows the board by itself, in your main app and in the extra profiles. Say *"pass this job to Claude 1"* in one, then *"read the board"* in the other.
 - **A chat** needs the Filesystem extension with access to that folder. Then say: *"read the README in the board folder and follow it"*.
@@ -145,6 +149,8 @@ Version 1 kept the data folder in `%LOCALAPPDATA%\Claude-Second`. To move it and
 5. When it has worked for a few days, delete the old folder `%LOCALAPPDATA%\Claude-Second` and its copy `%LOCALAPPDATA%\Packages\Claude_...\LocalCache\Local\Claude-Second`.
 
 ## First sign-in
+
+![The first sign-in, step by step](docs/images/sign-in.en.svg)
 
 1. In your default browser, **sign out of claude.ai** (you can sign back in afterwards).
 2. Open **Claude 2 - Login**. A minimized PowerShell window starts listening, and the second Claude window opens.
