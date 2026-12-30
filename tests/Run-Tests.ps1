@@ -229,6 +229,7 @@ Check 'the window asks for a check' ($ui.newTitle.Text -eq 'Check: Dalla finestr
 [IO.File]::AppendAllText("$board\done\$(Split-Path $made.Path -Leaf)", "`r`nChecked by: Claude 1, 2026-12-31 08:00: OK`r`n")
 Update-Board
 Check 'a checked note shows it' ($ui.doneList.Items[0].Mark -like '*Controllato')
+Check 'the window has its icon' ([bool]$window.Icon)
 $window.Close()
 Get-ChildItem "$board\todo", "$board\taken", "$board\done" -File | Remove-Item
 Set-Content -LiteralPath "$board\todo\note.md" 'keep me'

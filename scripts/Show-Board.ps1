@@ -98,7 +98,7 @@ $ui = @{}
 foreach ($m in [regex]::Matches($xaml, 'x:Name="(\w+)"')) { $n = $m.Groups[1].Value; if ($n -ne 'b') { $ui[$n] = $window.FindName($n) } }
 $window.Title = $bt.boardTitle
 $icon = Join-Path (Get-ClaudeIconDir) 'dual-claude.ico'
-if (Test-Path -LiteralPath $icon) { try { $window.Icon = [Windows.Media.Imaging.BitmapFrame]::Create([Uri]$icon) } catch { } }
+if (Test-Path -LiteralPath $icon) { try { $window.Icon = [Windows.Media.Imaging.BitmapFrame]::Create([IO.MemoryStream][IO.File]::ReadAllBytes($icon), 'None', 'OnLoad') } catch { } }
 $ui.heading.Text = $bt.boardTitle
 $ui.add.Content = $bt.newNote; $ui.folder.Content = $bt.openFolder; $ui.searchHint.Text = $bt.search
 $ui.back.Content = $bt.giveBack; $ui.check.Content = $bt.askCheck; $ui.close.ToolTip = $bt.close; $ui.closeNew.ToolTip = $bt.close

@@ -252,6 +252,8 @@ $remove.Add_Click({
         $list.Items[$list.SelectedIndex] = "$($slot.App) $($slot.Number)"
         & $refresh
         Show-Result $t.removed $false
+        # The last account: the installed scripts are gone too.
+        $go.Enabled = Test-Path -LiteralPath $installer
     }
     catch { Show-Result "$($t.failed)`n$($_.Exception.Message)" $true }
     Set-WindowSize
