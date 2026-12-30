@@ -235,7 +235,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\Uninstall.ps1 -Number 2
 - 版本 2.2 的边框以同样方式测试，并已在真实应用上检查：Windows 11、Claude desktop 20.10192.1、配置文件 2。
 - 版本 2.3 的看板：安装过程以同样方式测试。两个真实账号已在使用 Windows-MCP 扩展的聊天中交接了一项任务并返回结果（Windows 11、Claude desktop 20.10192.1）。尚未在 Claude Code 会话中测试。
 - 版本 2.4：窗口及其选项以同样方式测试，并在 Windows 11 上目视检查过窗口。ChatGPT 桌面应用（26.1215，切换到 Codex）和 Codex CLI 0.160.1 各自领取了 Claude 的一条便签，完成任务并留下了答复。Cursor 和其他 AI 尚未测试。
-- 版本 2.5：每项新功能都以同样方式测试。在真实电脑（Windows 11）上检查过：Claude Code 2.1.358 的新便签提醒、background-pills 的安装和移除、两个窗口，以及与第一个 ChatGPT 并排打开第二个 ChatGPT 应用（仅到打开为止）。尚未用真实数据测试：在第二个 ChatGPT 中登录、真实更新后的重新打开、在另一个账号中打开复制的聊天，以及两台电脑共用看板。macOS 和 Linux 脚本只用应用的替代程序测试过。
+- 版本 2.5：每项新功能都以同样方式测试。在真实电脑（Windows 11）上检查过：Claude Code 2.1.358 的新便签提醒、第二个 AI 的检查（Codex CLI 0.180 找出了故意留下的错误）、background-pills 的安装和移除、两个窗口，以及与第一个 ChatGPT 并排打开第二个 ChatGPT 应用（仅到打开为止）。尚未用真实数据测试：在第二个 ChatGPT 中登录、真实更新后的重新打开、在另一个账号中打开复制的聊天，以及两台电脑共用看板。macOS 和 Linux 脚本只用应用的替代程序测试过。
 - 尚未测试额外配置文件中的 Cowork。类似项目反映，它要求数据文件夹直接位于 `%APPDATA%` 中，并且同一时间只能在一个配置文件中运行。
 - Microsoft Store 包的表现应该相同，但尚未测试。Apple 登录应该走相同的流程，但尚未测试。
 - 不支持非 MSIX 包的安装方式。
