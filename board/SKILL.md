@@ -21,7 +21,15 @@ The board is the folder `{{BOARD}}`. Every Claude profile on this PC can read it
 The board is outside your project folder, so your app may refuse to write there ("access denied").
 
 1. Ask for permission to write in the board folder, with your app's own request for approval, and go on.
-2. If this chat has no such request, stop: do not do the job, because nobody would find the result. Say so first, in the person's language, and say how to go on. In the ChatGPT desktop app: "I can read the board from this chat, but not write on it. Choose **Codex** at the top left, open a new chat and send the same request." In another app: open a chat that may change files on this PC.
+2. If this chat has no such request, stop: do not do the job, because nobody would find the result. Your whole answer is then the text below, translated into the person's language. Add no folder names and no technical words.
+
+   In the ChatGPT desktop app:
+
+   > There is a job for me: <title of the note>. From this chat I can read the board, but not write on it.
+   > 1. At the top left, click **ChatGPT** and choose **Codex**.
+   > 2. Open a new chat and send me the same request.
+
+   In another app: say the same, and ask for a chat that may change files on this PC.
 
 ## Read the board
 
