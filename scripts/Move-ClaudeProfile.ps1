@@ -71,3 +71,5 @@ if ($LASTEXITCODE -ge 8) { throw "The copy failed (robocopy code $LASTEXITCODE).
 Write-Host ''
 Write-Host "Copied $(Get-FileCount $p.DataDir) files. The old folder was not deleted: $From"
 Write-Host "Next: run Install.ps1 -Number $($p.Number), then open '$($p.Name)'."
+# robocopy returns 1 when it copied files: that is a success.
+exit 0

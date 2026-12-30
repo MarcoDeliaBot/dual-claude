@@ -10,6 +10,16 @@
 
 > 非官方的社区解决方案，与 Anthropic 无关，也未获得 Anthropic 认可。它依赖应用未公开的行为，Claude 更新后可能失效。
 
+## 版本 2.1 的新功能
+
+- **支持含重音字母或中日韩文字的用户名。** 以前在这类电脑上，快捷方式没有任何反应。
+- **配置文件 2 不再与配置文件 20 至 29 混淆。**
+- **登录更安全。** 同一时间只有一个转发器在监听，旧链接会被忽略。
+- **可选：为某个配置文件单独保存 Claude Code 的设置、记忆和历史记录**，使用 `-SeparateCode`。
+- **Claude 无法启动时会显示错误信息**，而不是毫无反应。如果 Windows 拒绝直接启动应用，则使用其别名 `claude-desktop.exe`。
+
+更新方法：下载新版本，用相同的选项重新运行 `Install.ps1`。账号保持登录。
+
 ## 版本 2 的新功能
 
 - **扩展可以在额外的应用中使用。** 它的数据文件夹现在是 `%USERPROFILE%\ClaudeProfiles\claude-2`，位于 AppData 之外。版本 1 的文件夹位于 AppData 中，Windows-MCP 或 Filesystem 等扩展无法安装。
@@ -72,6 +82,8 @@ Windows 按应用 ID 对任务栏按钮分组，而两个实例的 ID 相同。�
 powershell -ExecutionPolicy Bypass -File .\scripts\Install.ps1
 ```
 
+也可以双击主文件夹中的 `Setup.cmd`：它会为配置文件 2 执行同样的操作。
+
 这会设置配置文件 2，并在开始菜单和桌面上创建两个快捷方式：
 
 | 快捷方式 | 作用 |
@@ -89,7 +101,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\Install.ps1
 | 4 | `%USERPROFILE%\ClaudeProfiles\claude-4` | 紫色 |
 | 5 及以上 | `%USERPROFILE%\ClaudeProfiles\claude-N` | 灰色 |
 
-选项：`-Number 3` 用于其他配置文件，`-Name "Claude Work"` 用于更改快捷方式名称，`-DataDir "D:\Claude\work"` 用于使用其他数据文件夹（请放在 AppData 之外），`-NoDesktop` 只在开始菜单中创建快捷方式。版本 1 的 `-ProfileName` 选项仍然可用，但会把数据文件夹重新放回 AppData：不推荐。
+选项：`-Number 3` 用于其他配置文件，`-Name "Claude Work"` 用于更改快捷方式名称，`-DataDir "D:\Claude\work"` 用于使用其他数据文件夹（请放在 AppData 之外），`-NoDesktop` 只在开始菜单中创建快捷方式。版本 1 的 `-ProfileName` 选项仍然可用，但会把数据文件夹重新放回 AppData：不推荐。`-SeparateCode` 为该配置文件的 Claude Code 会话使用单独的文件夹 `%USERPROFILE%\.claude-N`（初始为空；不加此选项时，所有配置文件共用 `%USERPROFILE%\.claude`）。
 
 <a id="upgrade"></a>
 ## 从版本 1 升级
@@ -158,10 +170,11 @@ powershell -ExecutionPolicy Bypass -File .\scripts\Uninstall.ps1 -Number 2
 
 - 版本 1 已在两台 Windows 11 电脑上测试（其中一台为 Insider Preview 版本），使用 Google 登录，两台都通过 MSIX 安装程序安装了 Claude 桌面版（`SignatureKind` 为 `Developer`，第一台上的版本为 18.35363）。在第二台电脑上，仅按照本 README 全新安装即可正常使用。
 - 版本 2 已在一台 Windows 11 电脑上测试，Claude 桌面版 19.9903.1 来自 MSIX 安装程序：配置文件 2 到 11 及其任务栏按钮和图标、配置文件 2 中的 Windows-MCP，以及一个复制到新文件夹后仍保持登录的已登录配置文件。登录转发器未在版本 2 中重新测试：只有它的数据文件夹发生了变化。
-- 尚未测试额外配置文件中的 Cowork。
+- 版本 2.1 在 GitHub 的 Windows 机器上使用 Claude 应用的替身自动测试：快捷方式、任务栏 ID、登录转发、复制和卸载。尚未用真实登录测试。
+- 尚未测试额外配置文件中的 Cowork。类似项目反映，它要求数据文件夹直接位于 `%APPDATA%` 中，并且同一时间只能在一个配置文件中运行。
 - Microsoft Store 包的表现应该相同，但尚未测试。Apple 登录应该走相同的流程，但尚未测试。
 - 不支持非 MSIX 包的安装方式。
-- 主实例和额外实例相互独立：设置、扩展、MCP 服务器和 Claude Code 会话都不共享。
+- 主实例和额外实例的登录、应用设置、扩展和 MCP 服务器相互独立。Claude Code 的设置、记忆和历史记录是共享的，除非安装时使用 `-SeparateCode`。
 - 如果 Anthropic 推出了内置的账号切换功能，请改用它。
 
 ## 支持本项目

@@ -10,6 +10,16 @@ Nutze eine **zweite (oder dritte, ...) Claude-Desktop-App mit einem anderen Kont
 
 > Inoffizieller Workaround aus der Community. Nicht mit Anthropic verbunden und nicht von Anthropic unterstützt. Er beruht auf undokumentiertem Verhalten der App und kann nach einem Claude-Update aufhören zu funktionieren.
 
+## Neu in Version 2.1
+
+- **Benutzernamen mit Umlauten, Akzenten oder asiatischen Zeichen funktionieren.** Vorher taten die Verknüpfungen auf diesen PCs nichts.
+- **Profil 2 wird nicht mehr mit den Profilen 20 bis 29 verwechselt.**
+- **Sicherere Anmeldung.** Es lauscht immer nur eine Weiterleitung, und alte Links werden ignoriert.
+- **Eigene Claude-Code-Einstellungen, eigener Speicher und Verlauf** für ein Profil, optional mit `-SeparateCode`.
+- **Eine Fehlermeldung erscheint**, wenn Claude nicht starten kann, statt dass nichts passiert. Verweigert Windows den direkten Start der App, wird ihr Alias `claude-desktop.exe` verwendet.
+
+Zum Aktualisieren lade die neue Version herunter und führe `Install.ps1` noch einmal mit denselben Optionen aus. Das Konto bleibt angemeldet.
+
 ## Neu in Version 2
 
 - **Erweiterungen funktionieren in der zusätzlichen App.** Ihr Datenordner ist jetzt `%USERPROFILE%\ClaudeProfiles\claude-2`, außerhalb von AppData. Mit dem Ordner von Version 1 in AppData ließen sich Erweiterungen wie Windows-MCP oder Filesystem nicht installieren.
@@ -72,6 +82,8 @@ Windows gruppiert Taskleisten-Schaltflächen nach App-ID, und beide Instanzen ha
 powershell -ExecutionPolicy Bypass -File .\scripts\Install.ps1
 ```
 
+Oder doppelklicke im Hauptordner auf `Setup.cmd`: Das macht dasselbe für Profil 2.
+
 Das richtet Profil 2 ein und legt zwei Verknüpfungen im Startmenü und auf dem Desktop an:
 
 | Verknüpfung | Was sie tut |
@@ -89,7 +101,7 @@ Für ein drittes Konto führe es erneut mit `-Number 3` aus: Du bekommst **Claud
 | 4 | `%USERPROFILE%\ClaudeProfiles\claude-4` | lila |
 | ab 5 | `%USERPROFILE%\ClaudeProfiles\claude-N` | grau |
 
-Optionen: `-Number 3` für ein weiteres Profil, `-Name "Claude Work"`, um den Namen der Verknüpfungen zu ändern, `-DataDir "D:\Claude\work"`, um einen anderen Datenordner zu verwenden (lass ihn außerhalb von AppData), `-NoDesktop` nur für das Startmenü. Die Option `-ProfileName` aus Version 1 funktioniert noch, legt den Datenordner aber wieder in AppData: nicht empfohlen.
+Optionen: `-Number 3` für ein weiteres Profil, `-Name "Claude Work"`, um den Namen der Verknüpfungen zu ändern, `-DataDir "D:\Claude\work"`, um einen anderen Datenordner zu verwenden (lass ihn außerhalb von AppData), `-NoDesktop` nur für das Startmenü. Die Option `-ProfileName` aus Version 1 funktioniert noch, legt den Datenordner aber wieder in AppData: nicht empfohlen. `-SeparateCode` gibt den Claude-Code-Sitzungen dieses Profils einen eigenen Ordner, `%USERPROFILE%\.claude-N` (anfangs leer; ohne die Option teilen sich alle Profile `%USERPROFILE%\.claude`).
 
 <a id="upgrade"></a>
 ## Update von Version 1
@@ -158,10 +170,11 @@ Mit `-RemoveProfile` werden auch die lokalen Daten dieses Kontos gelöscht (schl
 
 - Version 1 wurde auf zwei Rechnern mit Windows 11 (einer davon mit einem Insider-Preview-Build) und Google-Anmeldung getestet, beide mit Claude Desktop über den MSIX-Installer installiert (`SignatureKind` `Developer`, Version 18.35363 auf dem ersten). Auf dem zweiten Rechner hat eine Neuinstallation funktioniert, bei der nur diese README befolgt wurde.
 - Version 2 wurde auf einem Rechner mit Windows 11 und Claude Desktop 19.9903.1 aus dem MSIX-Installer getestet: Profile 2 bis 11 mit ihren Taskleisten-Schaltflächen und Symbolen, Windows-MCP in Profil 2 und ein angemeldetes Profil, das in den neuen Ordner kopiert wurde und angemeldet blieb. Die Anmelde-Weiterleitung wurde mit Version 2 nicht erneut getestet: Nur ihr Datenordner hat sich geändert.
-- Cowork in einem zusätzlichen Profil wurde nicht getestet.
+- Version 2.1 wird automatisch auf den Windows-Rechnern von GitHub mit einem Ersatz für die Claude-App getestet: Verknüpfungen, Taskleisten-IDs, Weiterleitung der Anmeldung, Kopie und Deinstallation. Mit einer echten Anmeldung wurde sie noch nicht getestet.
+- Cowork in einem zusätzlichen Profil wurde nicht getestet. Ähnliche Projekte berichten, dass es den Datenordner direkt in `%APPDATA%` braucht und immer nur in einem Profil läuft.
 - Das Paket aus dem Microsoft Store sollte sich genauso verhalten, wurde aber nicht getestet. Die Anmeldung mit Apple sollte denselben Weg nehmen, wurde aber nicht getestet.
 - Eine Installation, die kein MSIX-Paket ist, wird nicht unterstützt.
-- Haupt- und zusätzliche Instanzen sind unabhängig: Einstellungen, Erweiterungen, MCP-Server und Claude-Code-Sitzungen werden nicht geteilt.
+- Die Hauptinstanz und die zusätzlichen Instanzen haben getrennte Anmeldungen, App-Einstellungen, Erweiterungen und MCP-Server. Einstellungen, Speicher und Verlauf von Claude Code werden geteilt, außer du installierst mit `-SeparateCode`.
 - Falls Anthropic einen eingebauten Kontowechsel einführt, nutze lieber den.
 
 ## Unterstützung

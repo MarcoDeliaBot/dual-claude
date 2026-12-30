@@ -8,6 +8,16 @@ Usa una **seconda (o terza, ...) app Claude desktop con un altro account**, insi
 
 > Soluzione non ufficiale della community. Non è affiliata ad Anthropic né approvata da Anthropic. Si basa su un comportamento non documentato dell'app e un aggiornamento di Claude potrebbe romperla.
 
+## Novità della versione 2.1
+
+- **Funziona con i nomi utente con lettere accentate o asiatiche.** Prima, su quei PC, i collegamenti non facevano nulla.
+- **Il profilo 2 non viene più confuso con i profili da 20 a 29.**
+- **Accesso più sicuro.** Ascolta un solo inoltro alla volta, e i link vecchi vengono ignorati.
+- **Impostazioni, memoria e cronologia di Claude Code separate** per un profilo, a scelta, con `-SeparateCode`.
+- **Compare un messaggio d'errore** se Claude non riesce a partire, invece di niente. Se Windows rifiuta di avviare l'app direttamente, viene usato il suo alias `claude-desktop.exe`.
+
+Per aggiornare, scarica la nuova versione ed esegui di nuovo `Install.ps1` con le stesse opzioni. L'account resta collegato.
+
 ## Novità della versione 2
 
 - **Le estensioni funzionano nell'app in più.** La sua cartella dati ora è `%USERPROFILE%\ClaudeProfiles\claude-2`, fuori da AppData. Con la cartella della versione 1, dentro AppData, estensioni come Windows-MCP o Filesystem non si installavano.
@@ -70,6 +80,8 @@ Windows raggruppa i pulsanti della barra per identità dell'app, e le due istanz
 powershell -ExecutionPolicy Bypass -File .\scripts\Install.ps1
 ```
 
+Oppure fai doppio clic su `Setup.cmd` nella cartella principale: fa la stessa cosa per il profilo 2.
+
 Viene preparato il profilo 2 e vengono creati due collegamenti, nel menu Start e sul desktop:
 
 | Collegamento | Cosa fa |
@@ -87,7 +99,7 @@ Per un terzo account, eseguilo di nuovo con `-Number 3`: ottieni **Claude 3** e 
 | 4 | `%USERPROFILE%\ClaudeProfiles\claude-4` | viola |
 | dal 5 in su | `%USERPROFILE%\ClaudeProfiles\claude-N` | grigia |
 
-Opzioni: `-Number 3` per un altro profilo, `-Name "Claude Lavoro"` per cambiare il nome dei collegamenti, `-DataDir "D:\Claude\lavoro"` per usare un'altra cartella dati (tienila fuori da AppData), `-NoDesktop` per avere solo il menu Start. L'opzione `-ProfileName` della versione 1 funziona ancora, ma rimette la cartella dati in AppData: sconsigliata.
+Opzioni: `-Number 3` per un altro profilo, `-Name "Claude Lavoro"` per cambiare il nome dei collegamenti, `-DataDir "D:\Claude\lavoro"` per usare un'altra cartella dati (tienila fuori da AppData), `-NoDesktop` per avere solo il menu Start. L'opzione `-ProfileName` della versione 1 funziona ancora, ma rimette la cartella dati in AppData: sconsigliata. `-SeparateCode` dà alle sessioni di Claude Code di questo profilo una cartella propria, `%USERPROFILE%\.claude-N` (all'inizio è vuota; senza, tutti i profili condividono `%USERPROFILE%\.claude`).
 
 ## Aggiornamento dalla versione 1
 
@@ -155,10 +167,11 @@ Aggiungi `-RemoveProfile` per cancellare anche i dati locali di quell'account (c
 
 - La versione 1 è stata provata su due computer con Windows 11 (uno con una build Insider Preview) e accesso Google, entrambi con Claude desktop installato dall'installer MSIX (`SignatureKind` `Developer`, versione 18.35363 sul primo). Sul secondo, un'installazione da zero fatta seguendo solo questo README ha funzionato.
 - La versione 2 è stata provata su un computer con Windows 11 e Claude desktop 19.9903.1 dall'installer MSIX: profili dal 2 all'11 con i loro pulsanti e icone, Windows-MCP nel profilo 2, e un profilo collegato copiato nella nuova cartella, che è rimasto collegato. L'inoltro dell'accesso non è stato riprovato con la versione 2: è cambiata solo la sua cartella dati.
-- Cowork in un profilo in più non è stato provato.
+- La versione 2.1 viene provata in automatico sulle macchine Windows di GitHub con un sostituto dell'app Claude: collegamenti, ID della barra, inoltro dell'accesso, copia e disinstallazione. Non è ancora stata provata con un accesso vero.
+- Cowork in un profilo in più non è stato provato. Progetti simili segnalano che richiede la cartella dati direttamente in `%APPDATA%` e che funziona in un solo profilo alla volta.
 - Il pacchetto del Microsoft Store dovrebbe comportarsi allo stesso modo, ma non è stato provato. L'accesso Apple dovrebbe seguire la stessa strada, ma non è stato provato.
 - Un'installazione che non è un pacchetto MSIX non è supportata.
-- L'istanza principale e quelle in più sono indipendenti: impostazioni, estensioni, server MCP e sessioni di Claude Code non sono condivisi.
+- L'istanza principale e quelle in più hanno accesso, impostazioni dell'app, estensioni e server MCP separati. Impostazioni, memoria e cronologia di Claude Code sono condivise, a meno che tu non installi con `-SeparateCode`.
 - Se Anthropic introduce il cambio account ufficiale, usa quello.
 
 ## Sostieni il progetto
