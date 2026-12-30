@@ -8,6 +8,10 @@ Run a **second (or third, ...) Claude desktop app with a different account**, at
 
 > Unofficial community workaround. Not affiliated with or endorsed by Anthropic. It relies on undocumented app behavior and may stop working after a Claude update.
 
+## What's new in version 2.3
+
+- **Optional shared board**, where the Claude accounts on the PC leave each other ideas and jobs. Turn it on with `-Board`. See [Shared board](#board).
+
 ## What's new in version 2.2
 
 - **Optional coloured frame** around the windows of a profile, with its name on a small tab, so you see which account you are typing in. Turn it on with `-Frame`.
@@ -105,6 +109,18 @@ For a third account, run it again with `-Number 3`: you get **Claude 3** and **C
 
 Options: `-Number 3` for another profile, `-Name "Claude Work"` to change the shortcut name, `-DataDir "D:\Claude\work"` to use another data folder (keep it outside AppData), `-NoDesktop` for the Start menu only. The version 1 option `-ProfileName` still works but puts the data folder in AppData again: not recommended. `-SeparateCode` gives the Claude Code sessions of this profile their own folder, `%USERPROFILE%\.claude-N` (it starts empty; without it all profiles share `%USERPROFILE%\.claude`). `-Frame` draws a frame in the profile's colour, with its name, around its windows. It keeps one hidden PowerShell process running while the profile is open.
 
+<a id="board"></a>
+
+## Shared board
+
+- Install with `-Board` to get the folder `%USERPROFILE%\ClaudeProfiles\board`. One note is one file, and it moves from `todo` to `taken` to `done`, so two Claudes do not do the same job.
+- **Claude Code** knows the board by itself, in your main app and in the extra profiles. Say *"pass this job to Claude 1"* in one, then *"read the board"* in the other.
+- **A chat** needs the Filesystem extension with access to that folder. Then say: *"read the README in the board folder and follow it"*.
+- Nobody is notified: a Claude reads the board when you ask.
+- A note is not an order. Claude is told to start a job only when you ask, and to check with you before it deletes, pays, sends or publishes.
+- Every profile can read the board, so it is off by default. Do not write passwords on it.
+- Uninstalling never deletes the notes.
+
 ## Upgrade from version 1
 
 Version 1 kept the data folder in `%LOCALAPPDATA%\Claude-Second`. To move it and stay signed in:
@@ -173,6 +189,7 @@ Add `-RemoveProfile` to also delete that account's local data (close its window 
 - Version 2 was tested on one machine with Windows 11 and Claude desktop 19.9903.1 from the MSIX installer: profiles 2 to 11 with their taskbar buttons and icons, Windows-MCP in profile 2, and a signed-in profile copied to the new folder, which stayed signed in. The sign-in forwarder was not tested again with version 2: only its data folder changed.
 - Version 2.1 is tested automatically on GitHub's Windows machines with a stand-in for the Claude app: shortcuts, taskbar IDs, sign-in forwarding, copy and uninstall. It has not been tested yet with a real sign-in.
 - The version 2.2 frame is tested the same way. It has not been tested yet on the real app.
+- The version 2.3 board: its installation is tested the same way. Two real accounts passing a job to each other has not been tested yet.
 - Cowork in an extra profile has not been tested. Similar projects report that it needs the data folder directly in `%APPDATA%`, and that it runs in one profile at a time.
 - The Microsoft Store package should behave the same, but has not been tested. Apple sign-in should take the same path but has not been tested.
 - An installation that is not an MSIX package is not supported.

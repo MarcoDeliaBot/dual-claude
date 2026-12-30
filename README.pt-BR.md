@@ -10,6 +10,10 @@ Use um **segundo (ou terceiro, ...) app do Claude desktop com outra conta**, ao 
 
 > Solução não oficial da comunidade. Não tem afiliação nem aprovação da Anthropic. Depende de um comportamento não documentado do app e pode parar de funcionar depois de uma atualização do Claude.
 
+## Novidades da versão 2.3
+
+- **Quadro compartilhado opcional**, onde as contas do Claude no PC deixam ideias e tarefas umas para as outras. Ative com `-Board`. Veja [Quadro compartilhado](#board).
+
 ## Novidades da versão 2.2
 
 - **Moldura colorida opcional** em volta das janelas de um perfil, com o nome dele em uma pequena etiqueta: assim você vê em qual conta está escrevendo. Ative com `-Frame`.
@@ -107,6 +111,18 @@ Para uma terceira conta, execute de novo com `-Number 3`: você ganha **Claude 3
 
 Opções: `-Number 3` para outro perfil, `-Name "Claude Trabalho"` para mudar o nome dos atalhos, `-DataDir "D:\Claude\trabalho"` para usar outra pasta de dados (mantenha fora do AppData), `-NoDesktop` para criar só no menu Iniciar. A opção `-ProfileName` da versão 1 ainda funciona, mas coloca a pasta de dados de volta no AppData: não recomendado. `-SeparateCode` dá às sessões do Claude Code deste perfil uma pasta própria, `%USERPROFILE%\.claude-N` (começa vazia; sem essa opção, todos os perfis compartilham `%USERPROFILE%\.claude`). `-Frame` desenha em volta das janelas uma moldura na cor do perfil, com o nome dele. Um processo oculto do PowerShell fica ativo enquanto o perfil está aberto.
 
+<a id="board"></a>
+
+## Quadro compartilhado
+
+- Instale com `-Board` para ter a pasta `%USERPROFILE%\ClaudeProfiles\board`. Cada nota é um arquivo e passa de `todo` (a fazer) para `taken` (em andamento) e `done` (feito), assim dois Claudes não fazem a mesma tarefa.
+- **O Claude Code** conhece o quadro sozinho, no app principal e nos perfis extras. Em um, diga *"passe esta tarefa para o Claude 1"*; no outro, *"leia o quadro"*.
+- **Um chat** precisa da extensão Filesystem com acesso a essa pasta. Depois diga: *"leia o README da pasta board e siga-o"*.
+- Ninguém é avisado: um Claude lê o quadro quando você pede.
+- Uma nota não é uma ordem. O Claude é instruído a começar uma tarefa só quando você pede e a consultar você antes de apagar, pagar, enviar ou publicar.
+- Todos os perfis podem ler o quadro, por isso ele vem desativado. Não escreva senhas nele.
+- A desinstalação nunca apaga as notas.
+
 <a id="upgrade"></a>
 ## Atualizar a partir da versão 1
 
@@ -176,6 +192,7 @@ Adicione `-RemoveProfile` para apagar também os dados locais dessa conta (feche
 - A versão 2 foi testada em um computador com Windows 11 e Claude desktop 19.9903.1 do instalador MSIX: perfis do 2 ao 11 com os botões e ícones deles, Windows-MCP no perfil 2, e um perfil logado copiado para a nova pasta, que continuou logado. O repasse do login não foi testado de novo com a versão 2: só a pasta de dados dele mudou.
 - A versão 2.1 é testada automaticamente nas máquinas Windows do GitHub com um substituto do app Claude: atalhos, IDs da barra de tarefas, repasse do login, cópia e desinstalação. Ainda não foi testada com um login real.
 - A moldura da versão 2.2 é testada da mesma forma. Ainda não foi testada no app real.
+- O quadro da versão 2.3: a instalação é testada da mesma forma. A passagem de uma tarefa entre duas contas reais ainda não foi testada.
 - O Cowork em um perfil extra não foi testado. Projetos parecidos relatam que ele precisa da pasta de dados diretamente em `%APPDATA%` e que funciona em um perfil por vez.
 - O pacote da Microsoft Store deve se comportar da mesma forma, mas não foi testado. O login com Apple deve seguir o mesmo caminho, mas não foi testado.
 - Uma instalação que não seja um pacote MSIX não é suportada.

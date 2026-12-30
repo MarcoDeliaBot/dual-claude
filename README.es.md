@@ -10,6 +10,10 @@ Usa una **segunda (o tercera, ...) app de Claude desktop con otra cuenta**, a la
 
 > Solución no oficial de la comunidad. No está afiliada a Anthropic ni cuenta con su respaldo. Depende de un comportamiento no documentado de la app y puede dejar de funcionar tras una actualización de Claude.
 
+## Novedades de la versión 2.3
+
+- **Pizarra compartida opcional**, donde las cuentas de Claude del PC se dejan ideas y trabajos. Se activa con `-Board`. Consulta [Pizarra compartida](#board).
+
 ## Novedades de la versión 2.2
 
 - **Marco de color opcional** alrededor de las ventanas de un perfil, con su nombre en una pequeña etiqueta: así ves en qué cuenta estás escribiendo. Se activa con `-Frame`.
@@ -107,6 +111,18 @@ Para una tercera cuenta, ejecútalo otra vez con `-Number 3`: obtienes **Claude 
 
 Opciones: `-Number 3` para otro perfil, `-Name "Claude Trabajo"` para cambiar el nombre de los accesos directos, `-DataDir "D:\Claude\trabajo"` para usar otra carpeta de datos (mantenla fuera de AppData), `-NoDesktop` para crearlos solo en el menú Inicio. La opción `-ProfileName` de la versión 1 sigue funcionando, pero vuelve a poner la carpeta de datos en AppData: no se recomienda. `-SeparateCode` da a las sesiones de Claude Code de este perfil su propia carpeta, `%USERPROFILE%\.claude-N` (empieza vacía; sin esta opción, todos los perfiles comparten `%USERPROFILE%\.claude`). `-Frame` dibuja alrededor de las ventanas un marco del color del perfil, con su nombre. Mantiene un proceso oculto de PowerShell mientras el perfil está abierto.
 
+<a id="board"></a>
+
+## Pizarra compartida
+
+- Instala con `-Board` para tener la carpeta `%USERPROFILE%\ClaudeProfiles\board`. Cada nota es un archivo y pasa de `todo` (pendiente) a `taken` (en curso) y a `done` (hecho), así dos Claude no hacen el mismo trabajo.
+- **Claude Code** conoce la pizarra por sí solo, en la app principal y en los perfiles adicionales. En uno di *«pasa este trabajo a Claude 1»* y en el otro *«lee la pizarra»*.
+- **Un chat** necesita la extensión Filesystem con acceso a esa carpeta. Después di: *«lee el README de la carpeta board y síguelo»*.
+- Nadie recibe avisos: un Claude lee la pizarra cuando se lo pides.
+- Una nota no es una orden. Claude tiene instrucciones de empezar un trabajo solo cuando tú lo pides y de consultarte antes de borrar, pagar, enviar o publicar.
+- Todos los perfiles pueden leer la pizarra, por eso está desactivada de forma predeterminada. No escribas contraseñas en ella.
+- La desinstalación nunca borra las notas.
+
 <a id="upgrade"></a>
 ## Actualizar desde la versión 1
 
@@ -176,6 +192,7 @@ Añade `-RemoveProfile` para borrar también los datos locales de esa cuenta (ci
 - La versión 2 se probó en un equipo con Windows 11 y Claude desktop 19.9903.1 del instalador MSIX: perfiles del 2 al 11 con sus botones e iconos, Windows-MCP en el perfil 2, y un perfil con la sesión iniciada copiado a la nueva carpeta, que siguió con la sesión iniciada. El reenvío del inicio de sesión no se volvió a probar con la versión 2: solo cambió su carpeta de datos.
 - La versión 2.1 se prueba automáticamente en las máquinas Windows de GitHub con un sustituto de la app Claude: accesos directos, ID de la barra de tareas, reenvío del inicio de sesión, copia y desinstalación. Aún no se ha probado con un inicio de sesión real.
 - El marco de la versión 2.2 se prueba de la misma manera. Aún no se ha probado en la app real.
+- La pizarra de la versión 2.3: su instalación se prueba de la misma manera. Aún no se ha probado que dos cuentas reales se pasen un trabajo.
 - Cowork en un perfil adicional no se ha probado. Proyectos similares indican que necesita la carpeta de datos directamente en `%APPDATA%` y que funciona en un solo perfil a la vez.
 - El paquete de Microsoft Store debería comportarse igual, pero no se ha probado. El inicio de sesión con Apple debería seguir el mismo camino, pero no se ha probado.
 - Una instalación que no sea un paquete MSIX no está soportada.

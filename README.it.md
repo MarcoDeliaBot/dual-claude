@@ -8,6 +8,10 @@ Usa una **seconda (o terza, ...) app Claude desktop con un altro account**, insi
 
 > Soluzione non ufficiale della community. Non è affiliata ad Anthropic né approvata da Anthropic. Si basa su un comportamento non documentato dell'app e un aggiornamento di Claude potrebbe romperla.
 
+## Novità della versione 2.3
+
+- **Lavagna comune, a scelta,** dove gli account Claude del PC si passano idee e lavori. Si attiva con `-Board`. Vedi [Lavagna comune](#board).
+
 ## Novità della versione 2.2
 
 - **Bordo colorato, a scelta,** attorno alle finestre di un profilo, con il suo nome su una piccola etichetta: così vedi in quale account stai scrivendo. Si attiva con `-Frame`.
@@ -105,6 +109,18 @@ Per un terzo account, eseguilo di nuovo con `-Number 3`: ottieni **Claude 3** e 
 
 Opzioni: `-Number 3` per un altro profilo, `-Name "Claude Lavoro"` per cambiare il nome dei collegamenti, `-DataDir "D:\Claude\lavoro"` per usare un'altra cartella dati (tienila fuori da AppData), `-NoDesktop` per avere solo il menu Start. L'opzione `-ProfileName` della versione 1 funziona ancora, ma rimette la cartella dati in AppData: sconsigliata. `-SeparateCode` dà alle sessioni di Claude Code di questo profilo una cartella propria, `%USERPROFILE%\.claude-N` (all'inizio è vuota; senza, tutti i profili condividono `%USERPROFILE%\.claude`). `-Frame` disegna attorno alle finestre un bordo del colore del profilo, con il suo nome. Tiene attivo un processo PowerShell nascosto finché il profilo è aperto.
 
+<a id="board"></a>
+
+## Lavagna comune
+
+- Installa con `-Board` per avere la cartella `%USERPROFILE%\ClaudeProfiles\board`. Ogni foglietto è un file e passa da `todo` (da fare) a `taken` (preso) a `done` (fatto), così due Claude non fanno lo stesso lavoro.
+- **Claude Code** conosce la lavagna da solo, nell'app principale e nei profili in più. In uno di' *«passa questo lavoro a Claude 1»*, nell'altro *«leggi la lavagna»*.
+- **Una chat** ha bisogno dell'estensione Filesystem con accesso a quella cartella. Poi di': *«leggi il README nella cartella board e seguilo»*.
+- Nessuno viene avvisato: un Claude legge la lavagna quando glielo chiedi.
+- Un foglietto non è un ordine. Claude ha l'istruzione di iniziare un lavoro solo quando lo chiedi tu, e di chiederti conferma prima di cancellare, pagare, inviare o pubblicare.
+- Tutti i profili possono leggere la lavagna, per questo di partenza è spenta. Non scriverci password.
+- La disinstallazione non cancella mai i foglietti.
+
 ## Aggiornamento dalla versione 1
 
 La versione 1 teneva la cartella dati in `%LOCALAPPDATA%\Claude-Second`. Per spostarla e restare collegato:
@@ -173,6 +189,7 @@ Aggiungi `-RemoveProfile` per cancellare anche i dati locali di quell'account (c
 - La versione 2 è stata provata su un computer con Windows 11 e Claude desktop 19.9903.1 dall'installer MSIX: profili dal 2 all'11 con i loro pulsanti e icone, Windows-MCP nel profilo 2, e un profilo collegato copiato nella nuova cartella, che è rimasto collegato. L'inoltro dell'accesso non è stato riprovato con la versione 2: è cambiata solo la sua cartella dati.
 - La versione 2.1 viene provata in automatico sulle macchine Windows di GitHub con un sostituto dell'app Claude: collegamenti, ID della barra, inoltro dell'accesso, copia e disinstallazione. Non è ancora stata provata con un accesso vero.
 - Il bordo della versione 2.2 viene provato allo stesso modo. Non è ancora stato provato sull'app vera.
+- La lavagna della versione 2.3: l'installazione viene provata allo stesso modo. Il passaggio di un lavoro tra due account veri non è ancora stato provato.
 - Cowork in un profilo in più non è stato provato. Progetti simili segnalano che richiede la cartella dati direttamente in `%APPDATA%` e che funziona in un solo profilo alla volta.
 - Il pacchetto del Microsoft Store dovrebbe comportarsi allo stesso modo, ma non è stato provato. L'accesso Apple dovrebbe seguire la stessa strada, ma non è stato provato.
 - Un'installazione che non è un pacchetto MSIX non è supportata.

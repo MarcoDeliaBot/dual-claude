@@ -47,7 +47,23 @@ foreach ($file in "$($p.Name).vbs", "$($p.Name) - Login.vbs") {
 }
 if (Test-Path $p.Icon) { Remove-Item $p.Icon -Force }
 # Remove the scripts only when no other installed name still uses them.
-if ((Test-Path $installDir) -and -not (Get-ChildItem $installDir -Filter '*.vbs')) {
+$lastOne = -not (Get-ChildItem $installDir -Filter '*.vbs' -ErrorAction SilentlyContinue)
+# The board skill: this profile's own copy, and the shared one with the last profile.
+$configDirs = @(Join-Path $env:USERPROFILE ".claude-$($p.Number)")
+if ($lastOne) { $configDirs += Join-Path $env:USERPROFILE '.claude' }
+foreach ($c in $configDirs) {
+    $skillDir = Get-ClaudeBoardSkillDir $c
+    if (Test-Path -LiteralPath $skillDir) { Remove-Item -LiteralPath $skillDir -Recurse -Force; Write-Host "Removed: $skillDir" }
+}
+if ($lastOne) {
+    $programs = [Environment]::GetFolderPath('Programs')
+    if ($programs) {
+        $path = Join-Path $programs 'Claude Board.lnk'
+        if (Test-Path -LiteralPath $path) { Remove-Item -LiteralPath $path -Force; Write-Host "Removed: $path" }
+    }
+    if (Test-Path -LiteralPath (Get-ClaudeBoardDir)) { Write-Host "The board notes were not deleted: $(Get-ClaudeBoardDir)" }
+}
+if ((Test-Path $installDir) -and $lastOne) {
     Remove-Item $installDir -Recurse -Force
     Write-Host "Removed: $installDir"
 }
