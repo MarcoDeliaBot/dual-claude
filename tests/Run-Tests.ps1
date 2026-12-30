@@ -124,6 +124,9 @@ $frame = @([W]::Frames())[0]
 Check 'the frame belongs to the window' ($frame -and [W]::GetWindow($frame, 4) -eq $win)
 [void][W]::MoveWindow($win, 120, 80, 640, 480, $true)
 Check 'the frame follows the window' (WaitFor { [Math]::Abs([W]::Width($frame) - 640) -le 20 -and [Math]::Abs([W]::Left($frame) - 120) -le 12 } 5)
+Start-Sleep 2
+Add-Type -AssemblyName System.Windows.Forms
+$b=New-Object Drawing.Bitmap(1000,640);$g=[Drawing.Graphics]::FromImage($b);$g.CopyFromScreen(0,0,0,0,$b.Size);$b.Save("$env:RUNNER_TEMP\shot.png")
 [void][W]::ShowWindow($win, 0)
 Check 'the frame hides with the window' (WaitFor { [W]::Frames().Count -eq 0 } 5)
 [void][W]::ShowWindow($win, 5)
