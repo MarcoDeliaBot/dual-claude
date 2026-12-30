@@ -26,22 +26,24 @@
     Version 1 option: data folder name under %LOCALAPPDATA%. Used only when
     -DataDir is not given.
 
+.PARAMETER ConfigDir
+    Same as in Start-ClaudeSecondary.ps1.
+
 .PARAMETER Minutes
     How long to listen before exiting on its own.
 #>
 param(
     [string]$DataDir,
     [string]$ProfileName = 'Claude-Second',
+    [string]$ConfigDir,
     [int]$Minutes = 10
 )
 
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'ClaudeProfiles.ps1')
 
-$pkg = Get-AppxPackage -Name Claude | Sort-Object Version -Descending | Select-Object -First 1
-if (-not $pkg) {
-    throw 'Claude desktop (Microsoft Store / MSIX build) is not installed for this Windows user.'
-}
-$exe = Join-Path $pkg.InstallLocation 'app\Claude.exe'
+Get-ClaudePackage | Out-Null
+if ($ConfigDir) { $env:CLAUDE_CONFIG_DIR = $ConfigDir }
 $dataDir = if ($DataDir) { $DataDir.TrimEnd('\') } else { Join-Path $env:LOCALAPPDATA $ProfileName }
 $logFile = Join-Path $env:TEMP 'claude-secondary-login.log'
 
@@ -51,27 +53,43 @@ function Write-Log([string]$Message) {
     Add-Content -Path $logFile -Value $line -Encoding UTF8
 }
 
+function Get-LoginProcess {
+    Get-CimInstance Win32_Process `
+        -Filter "Name='Claude.exe' AND CommandLine LIKE '%claude://login/%'" `
+        -ErrorAction SilentlyContinue
+}
+
+# Only one listener at a time: with two, both would take the same link. The
+# newest one writes its process ID here, and the older one then stops.
+$ownerFile = Join-Path $env:TEMP 'claude-secondary-login.pid'
+Set-Content -LiteralPath $ownerFile -Value $PID
+
+# A Claude that is already running may still have an old link in its command line.
 $seen = @{}
+foreach ($p in Get-LoginProcess) { $seen[$p.ProcessId] = $true }
 $deadline = (Get-Date).AddMinutes($Minutes)
 Write-Log "Listening for the Claude sign-in link for $Minutes minutes (data folder: $dataDir)."
 
 while ((Get-Date) -lt $deadline) {
-    $procs = Get-CimInstance Win32_Process `
-        -Filter "Name='Claude.exe' AND CommandLine LIKE '%claude://login/%'" `
-        -ErrorAction SilentlyContinue
+    $owner = Get-Content -LiteralPath $ownerFile -ErrorAction SilentlyContinue | Select-Object -First 1
+    if ($owner -and $owner -ne "$PID") {
+        Write-Log 'Another sign-in forwarder was opened: this one stops.'
+        return
+    }
 
-    foreach ($p in $procs) {
+    foreach ($p in Get-LoginProcess) {
         if ($seen.ContainsKey($p.ProcessId)) { continue }
         $seen[$p.ProcessId] = $true
 
-        # Skip the launches this script makes itself.
-        if ($p.CommandLine -like "*$dataDir*") { continue }
+        # Windows opens the link without a data folder. A launch that has one
+        # comes from this script, for this profile or for another one.
+        if (Get-UserDataDir $p.CommandLine) { continue }
 
         $match = [regex]::Match($p.CommandLine, 'claude://login/[^"\s]+')
         if (-not $match.Success) { continue }
 
         $url = $match.Value
-        Start-Process -FilePath $exe -ArgumentList "--user-data-dir=`"$dataDir`"", '--', "`"$url`""
+        Start-ClaudeApp "--user-data-dir=`"$dataDir`"", '--', "`"$url`""
         Write-Log ('Forwarded to the secondary instance: {0}' -f ($url -split '\?')[0])
     }
     Start-Sleep -Milliseconds 100

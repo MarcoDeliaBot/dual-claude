@@ -18,11 +18,40 @@
 #>
 
 function Get-ClaudePackage {
-    $pkg = Get-AppxPackage -Name Claude | Sort-Object Version -Descending | Select-Object -First 1
+    $pkg = Get-AppxPackage -Name Claude | Sort-Object { [version]$_.Version } -Descending | Select-Object -First 1
     if (-not $pkg) {
         throw 'Claude desktop (Microsoft Store / MSIX build) is not installed for this Windows user.'
     }
     $pkg
+}
+
+# Starts Claude with the given arguments. Some systems refuse to start the exe
+# inside WindowsApps ("Access is denied"): then use the alias that the app ships.
+function Start-ClaudeApp {
+    param([string[]]$Arguments)
+    # The install path contains the version number, so it is resolved every time.
+    $exe = Join-Path (Get-ClaudePackage).InstallLocation 'app\Claude.exe'
+    try { Start-Process -FilePath $exe -ArgumentList $Arguments -ErrorAction Stop }
+    catch {
+        $alias = Join-Path $env:LOCALAPPDATA 'Microsoft\WindowsApps\claude-desktop.exe'
+        if (-not (Test-Path -LiteralPath $alias)) { throw }
+        Start-Process -FilePath $alias -ArgumentList $Arguments -ErrorAction Stop
+    }
+}
+
+# Value of --user-data-dir in a command line, or $null. The exact value matters:
+# a plain text search for "claude-2" would also find "claude-20".
+function Get-UserDataDir([string]$CommandLine) {
+    $m = [regex]::Match($CommandLine, '"--user-data-dir=([^"]*)"|--user-data-dir=(?:"([^"]*)"|([^\s"]+))')
+    if (-not $m.Success) { return $null }
+    ($m.Groups[1].Value + $m.Groups[2].Value + $m.Groups[3].Value).TrimEnd('\')
+}
+
+# The running Claude processes that use this data folder.
+function Get-ClaudeProfileProcess([string]$DataDir) {
+    Get-CimInstance Win32_Process -Filter "Name='Claude.exe'" | Where-Object {
+        $_.CommandLine -and [string]::Equals((Get-UserDataDir $_.CommandLine), $DataDir.TrimEnd('\'), [StringComparison]::OrdinalIgnoreCase)
+    }
 }
 
 # Folder for the icons, outside AppData (see the description above).
@@ -32,10 +61,17 @@ function Resolve-ClaudeProfile {
     param([int]$Number = 2, [string]$Name, [string]$DataDir, [string]$ProfileName)
     if ($Number -lt 2) { throw 'Number 1 is your main Claude app. Use 2 or higher.' }
     if (-not $Name) { $Name = "Claude $Number" }
+    # The name becomes a file name, and Windows Script Host expands %...%.
+    if ($Name.IndexOfAny([IO.Path]::GetInvalidFileNameChars()) -ge 0 -or $Name.Contains('%')) {
+        throw "The name '$Name' contains a character that is not allowed: \ / : * ? `" < > | %"
+    }
     if (-not $DataDir) {
         if ($ProfileName) { $DataDir = Join-Path $env:LOCALAPPDATA $ProfileName }
         else { $DataDir = Join-Path $env:USERPROFILE "ClaudeProfiles\claude-$Number" }
     }
+    # The shortcuts run from another folder, so a relative path must become a full one.
+    $DataDir = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($DataDir)
+    if ($DataDir.TrimEnd('\') -eq [IO.Path]::GetPathRoot($DataDir).TrimEnd('\')) { throw 'The data folder cannot be the root of a drive.' }
     [pscustomobject]@{
         Number  = $Number
         Name    = $Name
@@ -52,7 +88,9 @@ function Test-InAppData([string]$Path) {
     $false
 }
 
-if (-not ('ClaudeTaskbar' -as [type])) {
+# Compiled only when it is needed: the app must start even if this fails.
+function Initialize-ClaudeTaskbar {
+if ('ClaudeTaskbar' -as [type]) { return }
 Add-Type -TypeDefinition @'
 using System;
 using System.Collections.Generic;
@@ -122,6 +160,11 @@ public static class ClaudeTaskbar {
         IPropertyStore ps; Guid iid = typeof(IPropertyStore).GUID;
         int hr = SHGetPropertyStoreForWindow(h, ref iid, out ps);
         if (hr != 0) Marshal.ThrowExceptionForHR(hr);
+        // Already done and still the same: do not make the window flicker.
+        if (GetStr(h, 5) == aumid && GetStr(h, 2) == relaunchCmd && GetStr(h, 3) == icon && GetStr(h, 4) == name) {
+            Marshal.ReleaseComObject(ps);
+            return;
+        }
         try {
             SetStr(ps, 2, relaunchCmd);
             SetStr(ps, 4, name);
@@ -140,10 +183,10 @@ public static class ClaudeTaskbar {
 function Set-ClaudeWindowAppId {
     param([string]$DataDir, [string]$AppId, [string]$Name, [string]$Icon,
           [string]$Relaunch, [int]$WaitSec = 0, [switch]$Refresh)
+    Initialize-ClaudeTaskbar
     $deadline = (Get-Date).AddSeconds($WaitSec)
     do {
-        $ids = @(Get-CimInstance Win32_Process -Filter "Name='Claude.exe'" |
-            Where-Object { $_.CommandLine -and $_.CommandLine.IndexOf($DataDir, [StringComparison]::OrdinalIgnoreCase) -ge 0 } |
+        $ids = @(Get-ClaudeProfileProcess $DataDir |
             ForEach-Object { [uint32]$_.ProcessId })
         $windows = @()
         if ($ids.Count -gt 0) { $windows = @([ClaudeTaskbar]::WindowsOf([uint32[]]$ids)) }

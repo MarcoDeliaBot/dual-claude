@@ -41,17 +41,12 @@ $p = Resolve-ClaudeProfile -Number $Number -DataDir $DataDir
 if (-not [IO.Path]::IsPathRooted($From)) { $From = Join-Path $env:LOCALAPPDATA $From }
 $From = $From.TrimEnd('\')
 
-$running = Get-CimInstance Win32_Process -Filter "Name='Claude.exe'" | Where-Object {
-    $_.CommandLine -and (
-        $_.CommandLine.IndexOf($From, [StringComparison]::OrdinalIgnoreCase) -ge 0 -or
-        $_.CommandLine.IndexOf($p.DataDir, [StringComparison]::OrdinalIgnoreCase) -ge 0)
-}
-if ($running) { throw "Close the Claude window that uses this profile (also in the notification area), then run this again." }
+if ((Get-ClaudeProfileProcess $From) -or (Get-ClaudeProfileProcess $p.DataDir)) { throw "Close the Claude window that uses this profile (also in the notification area), then run this again." }
 
 # Find the real location: the package's LocalCache copy, when it has more files.
 function Get-FileCount([string]$Path) {
-    if (-not (Test-Path $Path)) { return 0 }
-    @(Get-ChildItem $Path -Recurse -Force -File -ErrorAction SilentlyContinue).Count
+    if (-not (Test-Path -LiteralPath $Path)) { return 0 }
+    @(Get-ChildItem -LiteralPath $Path -Recurse -Force -File -ErrorAction SilentlyContinue).Count
 }
 $source = $From
 foreach ($root in @(@{ Path = $env:LOCALAPPDATA; Cache = 'Local' }, @{ Path = $env:APPDATA; Cache = 'Roaming' })) {
@@ -63,7 +58,7 @@ foreach ($root in @(@{ Path = $env:LOCALAPPDATA; Cache = 'Local' }, @{ Path = $e
 }
 if ((Get-FileCount $source) -eq 0) { throw "No profile files found in $From." }
 
-if ((Test-Path $p.DataDir) -and (Get-ChildItem $p.DataDir -Force | Select-Object -First 1)) {
+if ((Test-Path -LiteralPath $p.DataDir) -and (Get-ChildItem -LiteralPath $p.DataDir -Force | Select-Object -First 1)) {
     throw "The destination is not empty: $($p.DataDir)"
 }
 

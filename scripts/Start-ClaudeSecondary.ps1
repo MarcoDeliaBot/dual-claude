@@ -20,6 +20,10 @@
     Version 1 option: data folder name under %LOCALAPPDATA%. Used only when
     -DataDir is not given.
 
+.PARAMETER ConfigDir
+    Folder for the settings, memory and history of the Claude Code sessions of
+    this profile (CLAUDE_CONFIG_DIR). Default: the normal .claude folder.
+
 .PARAMETER AppId
     Taskbar ID of the profile, for example ClaudeProfiles.Claude2.
 
@@ -32,6 +36,7 @@
 param(
     [string]$DataDir,
     [string]$ProfileName = 'Claude-Second',
+    [string]$ConfigDir,
     [string]$AppId,
     [string]$Name,
     [string]$Icon
@@ -40,22 +45,28 @@ param(
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'ClaudeProfiles.ps1')
 
-$pkg = Get-ClaudePackage
-
-# The install path contains the version number, so it is resolved at every launch.
-$exe = Join-Path $pkg.InstallLocation 'app\Claude.exe'
 if (-not $DataDir) { $DataDir = Join-Path $env:LOCALAPPDATA $ProfileName }
 $DataDir = $DataDir.TrimEnd('\')
-New-Item -ItemType Directory -Force -Path $DataDir | Out-Null
 
-if (-not $AppId) {
-    Start-Process -FilePath $exe -ArgumentList "--user-data-dir=`"$DataDir`""
-    return
+try {
+    New-Item -ItemType Directory -Force -Path $DataDir | Out-Null
+    # The app and the Claude Code sessions it starts inherit this.
+    if ($ConfigDir) {
+        New-Item -ItemType Directory -Force -Path $ConfigDir | Out-Null
+        $env:CLAUDE_CONFIG_DIR = $ConfigDir
+    }
+    Start-ClaudeApp "--user-data-dir=`"$DataDir`""
 }
+catch {
+    # The shortcut runs this script hidden: without a message box nothing would show.
+    $title = if ($Name) { $Name } else { 'Dual Claude' }
+    (New-Object -ComObject WScript.Shell).Popup("Claude could not start.`n`n$($_.Exception.Message)", 0, $title, 16) | Out-Null
+    exit 1
+}
+if (-not $AppId) { return }
 
 $vbs = Join-Path $PSScriptRoot "$Name.vbs"
 $relaunch = '"{0}" "{1}"' -f (Join-Path $env:WINDIR 'System32\wscript.exe'), $vbs
-Start-Process -FilePath $exe -ArgumentList "--user-data-dir=`"$DataDir`""
 
 try {
     Set-ClaudeWindowAppId -DataDir $DataDir -AppId $AppId -Name $Name -Icon $Icon -Relaunch $relaunch -WaitSec 60 -Refresh | Out-Null

@@ -1,0 +1,147 @@
+#Requires -Version 5.1
+# Runs every script against a fake Claude package: a small Claude.exe that opens
+# a window and writes down how it was started. Made for a throwaway machine
+# (GitHub Actions): it creates and removes shortcuts named "Claude 2", "Claude 20".
+$ErrorActionPreference = 'Stop'
+if (-not $env:CI) { throw 'These tests touch real shortcuts. Run them on GitHub Actions.' }
+
+$repo = Split-Path $PSScriptRoot
+$scripts = Join-Path $repo 'scripts'
+$failed = 0
+function Check([string]$What, $Ok) {
+    if ($Ok) { Write-Host "ok    $What" } else { Write-Host "FAIL  $What"; $script:failed++ }
+}
+function WaitFor([scriptblock]$Test, [int]$Seconds = 40) {
+    $end = (Get-Date).AddSeconds($Seconds)
+    while ((Get-Date) -lt $end) { if (& $Test) { return $true }; Start-Sleep -Milliseconds 300 }
+    $false
+}
+
+foreach ($f in Get-ChildItem $scripts -Filter *.ps1) {
+    $errors = $null
+    [void][Management.Automation.Language.Parser]::ParseFile($f.FullName, [ref]$null, [ref]$errors)
+    Check "$($f.Name) parses" ($errors.Count -eq 0)
+}
+
+# A home folder with a space and an accented letter.
+$root = Join-Path $env:RUNNER_TEMP ('Jos' + [char]0xE9 + ' Test')
+$pkgDir = Join-Path $root 'pkg'
+$mods = Join-Path $root 'modules\Appx'
+$starts = Join-Path $root 'starts.log'
+New-Item -ItemType Directory -Force "$pkgDir\app", "$pkgDir\assets", $mods, "$root\Local", "$root\Roaming" | Out-Null
+$env:USERPROFILE = $root
+$env:LOCALAPPDATA = "$root\Local"
+$env:APPDATA = "$root\Roaming"
+$env:FAKE_CLAUDE_LOG = $starts
+$env:FAKE_CLAUDE_PKG = $pkgDir
+$env:PSModulePath = (Split-Path $mods) + ';' + $env:PSModulePath
+Set-Content "$mods\Appx.psm1" 'function Get-AppxPackage { param($Name) if ($env:FAKE_CLAUDE_PKG) { [pscustomobject]@{ Version = "19.1.0.0"; InstallLocation = $env:FAKE_CLAUDE_PKG; PackageFamilyName = "Claude_test" } } }'
+
+Add-Type -AssemblyName System.Drawing
+$bmp = New-Object Drawing.Bitmap(256, 256)
+$bmp.Save("$pkgDir\assets\Square44x44Logo.targetsize-256.png")
+$bmp.Dispose()
+Add-Type -OutputType WindowsApplication -OutputAssembly "$pkgDir\app\Claude.exe" -ReferencedAssemblies System.Windows.Forms, System.Drawing -TypeDefinition @'
+using System; using System.IO; using System.Windows.Forms;
+static class P { [STAThread] static void Main(string[] a) {
+    File.AppendAllText(Environment.GetEnvironmentVariable("FAKE_CLAUDE_LOG"),
+        string.Join("|", a) + "|config=" + Environment.GetEnvironmentVariable("CLAUDE_CONFIG_DIR") + Environment.NewLine);
+    Application.Run(new Form { Text = "Claude" });
+} }
+'@
+$exe = "$pkgDir\app\Claude.exe"
+function Get-Starts { if (Test-Path -LiteralPath $starts) { @(Get-Content -LiteralPath $starts -Encoding UTF8) } else { @() } }
+function Stop-Fake { Get-Process Claude -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 1 }
+
+. "$scripts\ClaudeProfiles.ps1"
+Initialize-ClaudeTaskbar
+Check 'the fake package is used' ((Get-ClaudePackage).InstallLocation -eq $pkgDir)
+Check 'data folder, quoted value' ((Get-UserDataDir 'Claude.exe --user-data-dir="C:\a b\claude-2" -- "x"') -eq 'C:\a b\claude-2')
+Check 'data folder, quoted argument' ((Get-UserDataDir 'Claude.exe "--user-data-dir=C:\a b\claude-2" --type=gpu') -eq 'C:\a b\claude-2')
+Check 'data folder, no quotes' ((Get-UserDataDir 'Claude.exe --user-data-dir=C:\a\claude-20 --x') -eq 'C:\a\claude-20')
+Check 'data folder, none' ($null -eq (Get-UserDataDir 'Claude.exe -- "claude://login/x"'))
+foreach ($bad in 'a/b', '50%', 'a"b') {
+    $threw = $false; try { Resolve-ClaudeProfile -Name $bad | Out-Null } catch { $threw = $true }
+    Check "name $bad is refused" $threw
+}
+$threw = $false; try { Resolve-ClaudeProfile -DataDir 'D:\' | Out-Null } catch { $threw = $true }
+Check 'a drive root is refused' $threw
+Push-Location $root
+Check 'a relative data folder becomes a full path' ((Resolve-ClaudeProfile -DataDir 'work').DataDir -eq "$root\work")
+Pop-Location
+
+& "$scripts\Install.ps1" -Number 2 -SeparateCode
+& "$scripts\Install.ps1" -Number 20 -NoDesktop
+$programs = [Environment]::GetFolderPath('Programs')
+Check 'shortcuts created' ((Test-Path "$programs\Claude 2.lnk") -and (Test-Path "$programs\Claude 2 - Login.lnk"))
+Check 'icon created' ((Get-Item "$root\ClaudeProfiles\profile-2.ico").Length -gt 100)
+
+# Open both profiles through their real shortcuts.
+$d2 = "$root\ClaudeProfiles\claude-2"; $d20 = "$root\ClaudeProfiles\claude-20"
+Start-Process "$programs\Claude 20.lnk"
+Start-Process "$programs\Claude 2.lnk"
+Check 'both profiles start' (WaitFor { (Get-ClaudeProfileProcess $d2) -and (Get-ClaudeProfileProcess $d20) })
+Check 'profile 2 does not match profile 20' (@(Get-ClaudeProfileProcess $d2).Count -eq 1)
+Check 'separate Claude Code folder for 2' (@(Get-Starts | Where-Object { $_ -like "*claude-2|*" -and $_ -like "*config=$root\.claude-2" }).Count -eq 1)
+Check 'shared Claude Code folder for 20' (@(Get-Starts | Where-Object { $_ -like "*claude-20|config=" }).Count -eq 1)
+function Get-AppId($Dir) {
+    $ids = [uint32[]]@(Get-ClaudeProfileProcess $Dir | ForEach-Object { $_.ProcessId })
+    foreach ($h in [ClaudeTaskbar]::WindowsOf($ids)) { [ClaudeTaskbar]::GetStr($h, 5) }
+}
+Check 'taskbar ID of 2' (WaitFor { (Get-AppId $d2) -eq 'ClaudeProfiles.Claude2' })
+Check 'taskbar ID of 20' (WaitFor { (Get-AppId $d20) -eq 'ClaudeProfiles.Claude20' })
+
+# Sign-in forwarder: an old link is ignored, a new one goes to the newest listener only.
+$installed = "$root\Local\ClaudeSecondary\Watch-ClaudeLogin.ps1"
+function Start-Watch($Dir) {
+    Start-Process powershell.exe -PassThru -WindowStyle Hidden -ArgumentList "-NoProfile -ExecutionPolicy Bypass -File `"$installed`" -DataDir `"$Dir`" -Minutes 3"
+}
+$log = "$env:TEMP\claude-secondary-login.log"
+Start-Process $exe -ArgumentList '--', '"claude://login/old?code=1"'
+Start-Sleep 2
+$w1 = Start-Watch $d20
+[void](WaitFor { (Test-Path $log) -and (Select-String -Path $log -SimpleMatch 'claude-20)' -Quiet) })
+$w2 = Start-Watch $d2
+Check 'the older listener stops' ($w1.WaitForExit(40000))
+Start-Sleep 5
+Start-Process $exe -ArgumentList '--', '"claude://login/google-auth?code=SECRET"'
+Check 'the link reaches profile 2' (WaitFor { @(Get-Starts | Where-Object { $_ -like '*claude-2|*google-auth?code=SECRET*' }).Count -eq 1 })
+Start-Sleep 4
+Check 'it is forwarded once' (@(Get-Starts | Where-Object { $_ -like '*user-data-dir*google-auth*' }).Count -eq 1)
+Check 'the old link is not forwarded' (@(Get-Starts | Where-Object { $_ -like '*user-data-dir*login/old*' }).Count -eq 0)
+Check 'the code is not in the log' (-not (Select-String -Path $log -SimpleMatch 'SECRET' -Quiet))
+if (-not $w2.HasExited) { Stop-Process -Id $w2.Id -Force }
+
+# Uninstall.
+& "$scripts\Uninstall.ps1" -Number 2 -RemoveProfile
+Check 'a running profile is not deleted' (Test-Path -LiteralPath $d2)
+Stop-Fake
+& "$scripts\Uninstall.ps1" -Number 2 -RemoveProfile
+Check 'a closed profile is deleted' (-not (Test-Path -LiteralPath $d2))
+Check 'profile 20 is still there' ((Test-Path -LiteralPath $d20) -and (Test-Path "$programs\Claude 20.lnk"))
+foreach ($keep in $root, "$root\Local\Claude-Data\claude_1", "$root\Roaming\Claude") {
+    New-Item -ItemType Directory -Force -Path $keep | Out-Null
+    try { & "$scripts\Uninstall.ps1" -Number 9 -DataDir $keep -RemoveProfile } catch { Write-Host "      $($_.Exception.Message)" }
+    Check "never deleted: $keep" (Test-Path -LiteralPath $keep)
+}
+
+# Copy a version 1 profile.
+New-Item -ItemType Directory -Force "$root\Local\Claude-Second" | Out-Null
+Set-Content "$root\Local\Claude-Second\Cookies" 'x'
+& "$scripts\Move-ClaudeProfile.ps1" -From Claude-Second -Number 2
+Check 'version 1 profile copied' ((Test-Path -LiteralPath "$d2\Cookies") -and (Test-Path "$root\Local\Claude-Second\Cookies"))
+
+# When the exe is refused, the alias is used.
+$aliasDir = "$root\Local\Microsoft\WindowsApps"
+New-Item -ItemType Directory -Force $aliasDir | Out-Null
+Move-Item -LiteralPath $exe "$aliasDir\claude-desktop.exe"
+Start-ClaudeApp '--alias-test'
+Check 'the alias is used when the exe fails' (WaitFor { @(Get-Starts | Where-Object { $_ -like '--alias-test*' }).Count -eq 1 })
+Get-Process claude-desktop -ErrorAction SilentlyContinue | Stop-Process -Force
+
+& "$scripts\Uninstall.ps1" -Number 20 -RemoveProfile
+Check 'nothing left' (-not (Test-Path "$root\Local\ClaudeSecondary"))
+
+Write-Host ''
+if ($failed) { Write-Host "$failed failed"; exit 1 }
+Write-Host 'All passed'
