@@ -10,6 +10,10 @@
 
 > 非官方的社区解决方案，与 Anthropic 无关，也未获得 Anthropic 认可。它依赖应用未公开的行为，Claude 更新后可能失效。
 
+## 版本 2.2 的新功能
+
+- **可选的彩色边框**：显示在配置文件的窗口四周，并用小标签标出名称，让你一眼看出正在哪个账号中输入。使用 `-Frame` 启用。
+
 ## 版本 2.1 的新功能
 
 - **支持含重音字母或中日韩文字的用户名。** 以前在这类电脑上，快捷方式没有任何反应。
@@ -101,7 +105,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\Install.ps1
 | 4 | `%USERPROFILE%\ClaudeProfiles\claude-4` | 紫色 |
 | 5 及以上 | `%USERPROFILE%\ClaudeProfiles\claude-N` | 灰色 |
 
-选项：`-Number 3` 用于其他配置文件，`-Name "Claude Work"` 用于更改快捷方式名称，`-DataDir "D:\Claude\work"` 用于使用其他数据文件夹（请放在 AppData 之外），`-NoDesktop` 只在开始菜单中创建快捷方式。版本 1 的 `-ProfileName` 选项仍然可用，但会把数据文件夹重新放回 AppData：不推荐。`-SeparateCode` 为该配置文件的 Claude Code 会话使用单独的文件夹 `%USERPROFILE%\.claude-N`（初始为空；不加此选项时，所有配置文件共用 `%USERPROFILE%\.claude`）。
+选项：`-Number 3` 用于其他配置文件，`-Name "Claude Work"` 用于更改快捷方式名称，`-DataDir "D:\Claude\work"` 用于使用其他数据文件夹（请放在 AppData 之外），`-NoDesktop` 只在开始菜单中创建快捷方式。版本 1 的 `-ProfileName` 选项仍然可用，但会把数据文件夹重新放回 AppData：不推荐。`-SeparateCode` 为该配置文件的 Claude Code 会话使用单独的文件夹 `%USERPROFILE%\.claude-N`（初始为空；不加此选项时，所有配置文件共用 `%USERPROFILE%\.claude`）。`-Frame` 在窗口四周绘制配置文件颜色的边框并显示其名称。配置文件打开期间，会有一个隐藏的 PowerShell 进程保持运行。
 
 <a id="upgrade"></a>
 ## 从版本 1 升级
@@ -171,6 +175,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\Uninstall.ps1 -Number 2
 - 版本 1 已在两台 Windows 11 电脑上测试（其中一台为 Insider Preview 版本），使用 Google 登录，两台都通过 MSIX 安装程序安装了 Claude 桌面版（`SignatureKind` 为 `Developer`，第一台上的版本为 18.35363）。在第二台电脑上，仅按照本 README 全新安装即可正常使用。
 - 版本 2 已在一台 Windows 11 电脑上测试，Claude 桌面版 19.9903.1 来自 MSIX 安装程序：配置文件 2 到 11 及其任务栏按钮和图标、配置文件 2 中的 Windows-MCP，以及一个复制到新文件夹后仍保持登录的已登录配置文件。登录转发器未在版本 2 中重新测试：只有它的数据文件夹发生了变化。
 - 版本 2.1 在 GitHub 的 Windows 机器上使用 Claude 应用的替身自动测试：快捷方式、任务栏 ID、登录转发、复制和卸载。尚未用真实登录测试。
+- 版本 2.2 的边框以同样方式测试，尚未在真实应用上测试。
 - 尚未测试额外配置文件中的 Cowork。类似项目反映，它要求数据文件夹直接位于 `%APPDATA%` 中，并且同一时间只能在一个配置文件中运行。
 - Microsoft Store 包的表现应该相同，但尚未测试。Apple 登录应该走相同的流程，但尚未测试。
 - 不支持非 MSIX 包的安装方式。
@@ -184,3 +189,5 @@ powershell -ExecutionPolicy Bypass -File .\scripts\Uninstall.ps1 -Number 2
 ## 许可证
 
 [MIT](LICENSE)
+
+边框改编自 skippzz 的 [claude-desktop-multi-account](https://github.com/skippzz/claude-desktop-multi-account)（MIT）。

@@ -10,6 +10,10 @@ Windows で、メインのアプリと同時に、**別のアカウントで 2 �
 
 > 非公式のコミュニティによる回避策です。Anthropic とは無関係で、Anthropic の承認も受けていません。アプリの非公開の挙動に依存しているため、Claude のアップデートで動かなくなる可能性があります。
 
+## バージョン 2.2 の新機能
+
+- **色付きの枠（任意）** をプロファイルのウィンドウの周囲に表示し、小さなタブに名前を表示します。どのアカウントで入力しているかがひと目で分かります。`-Frame` で有効にします。
+
 ## バージョン 2.1 の新機能
 
 - **アクセント付き文字や日本語などを含むユーザー名でも動作します。** 以前は、そのような PC ではショートカットが何も起動しませんでした。
@@ -101,7 +105,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\Install.ps1
 | 4 | `%USERPROFILE%\ClaudeProfiles\claude-4` | 紫 |
 | 5 以降 | `%USERPROFILE%\ClaudeProfiles\claude-N` | グレー |
 
-オプション：`-Number 3` で別のプロファイル、`-Name "Claude Work"` でショートカット名を変更、`-DataDir "D:\Claude\work"` で別のデータフォルダーを使用（AppData の外にしてください）、`-NoDesktop` でスタート メニューにのみ作成。バージョン 1 のオプション `-ProfileName` も使えますが、データフォルダーが再び AppData に置かれるため、おすすめしません。`-SeparateCode` を付けると、このプロファイルの Claude Code セッションは専用フォルダー `%USERPROFILE%\.claude-N` を使います（最初は空です。付けない場合、すべてのプロファイルが `%USERPROFILE%\.claude` を共有します）。
+オプション：`-Number 3` で別のプロファイル、`-Name "Claude Work"` でショートカット名を変更、`-DataDir "D:\Claude\work"` で別のデータフォルダーを使用（AppData の外にしてください）、`-NoDesktop` でスタート メニューにのみ作成。バージョン 1 のオプション `-ProfileName` も使えますが、データフォルダーが再び AppData に置かれるため、おすすめしません。`-SeparateCode` を付けると、このプロファイルの Claude Code セッションは専用フォルダー `%USERPROFILE%\.claude-N` を使います（最初は空です。付けない場合、すべてのプロファイルが `%USERPROFILE%\.claude` を共有します）。`-Frame` を付けると、ウィンドウの周囲にプロファイルの色の枠と名前を表示します。プロファイルを開いている間、非表示の PowerShell プロセスが 1 つ動作します。
 
 <a id="upgrade"></a>
 ## バージョン 1 からのアップデート
@@ -171,6 +175,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\Uninstall.ps1 -Number 2
 - バージョン 1 は、Windows 11 の 2 台のマシン（うち 1 台は Insider Preview ビルド）で、Google サインインを使ってテストしました。どちらも Claude デスクトップ版を MSIX インストーラーからインストールしています（`SignatureKind` は `Developer`、1 台目のバージョンは 18.35363）。2 台目では、この README の手順だけで行った新規インストールで動作しました。
 - バージョン 2 は、Windows 11 と MSIX インストーラーからの Claude デスクトップ版 19.9903.1 の 1 台のマシンでテストしました：プロファイル 2〜11 とそのタスク バーのボタンとアイコン、プロファイル 2 での Windows-MCP、そして新しいフォルダーにコピーしてもサインインしたままだったプロファイル。サインイン転送ツールはバージョン 2 では再テストしていません。変わったのはデータフォルダーだけです。
 - バージョン 2.1 は、GitHub の Windows マシン上で Claude アプリの代用プログラムを使って自動テストされています（ショートカット、タスクバー ID、サインインの転送、コピー、アンインストール）。実際のサインインではまだテストしていません。
+- バージョン 2.2 の枠も同じ方法でテストしています。実際のアプリではまだテストしていません。
 - 追加のプロファイルでの Cowork は未テストです。類似プロジェクトによると、データフォルダーが `%APPDATA%` の直下にある必要があり、同時に使えるのは 1 つのプロファイルだけです。
 - Microsoft Store 版のパッケージも同じように動くはずですが、未テストです。Apple サインインも同じ経路をたどるはずですが、未テストです。
 - MSIX パッケージ以外のインストールはサポートしていません。
@@ -184,3 +189,5 @@ powershell -ExecutionPolicy Bypass -File .\scripts\Uninstall.ps1 -Number 2
 ## ライセンス
 
 [MIT](LICENSE)
+
+枠は skippzz 氏の [claude-desktop-multi-account](https://github.com/skippzz/claude-desktop-multi-account)（MIT）を基にしています。

@@ -10,6 +10,10 @@ Utilisez une **deuxième (ou troisième, ...) application Claude desktop avec un
 
 > Contournement non officiel proposé par la communauté. Non affilié à Anthropic ni approuvé par Anthropic. Il repose sur un comportement non documenté de l'application et peut cesser de fonctionner après une mise à jour de Claude.
 
+## Nouveautés de la version 2.2
+
+- **Cadre de couleur en option** autour des fenêtres d'un profil, avec son nom sur une petite étiquette : vous voyez ainsi dans quel compte vous écrivez. À activer avec `-Frame`.
+
 ## Nouveautés de la version 2.1
 
 - **Les noms d'utilisateur avec des lettres accentuées ou asiatiques fonctionnent.** Avant, les raccourcis ne faisaient rien sur ces PC.
@@ -101,7 +105,7 @@ Pour un troisième compte, relancez-le avec `-Number 3` : vous obtenez **Claude 
 | 4 | `%USERPROFILE%\ClaudeProfiles\claude-4` | violette |
 | 5 et plus | `%USERPROFILE%\ClaudeProfiles\claude-N` | grise |
 
-Options : `-Number 3` pour un autre profil, `-Name "Claude Work"` pour changer le nom des raccourcis, `-DataDir "D:\Claude\work"` pour utiliser un autre dossier de données (gardez-le hors d'AppData), `-NoDesktop` pour le menu Démarrer uniquement. L'option `-ProfileName` de la version 1 fonctionne encore, mais remet le dossier de données dans AppData : déconseillé. `-SeparateCode` donne aux sessions Claude Code de ce profil leur propre dossier, `%USERPROFILE%\.claude-N` (vide au départ ; sans cette option, tous les profils partagent `%USERPROFILE%\.claude`).
+Options : `-Number 3` pour un autre profil, `-Name "Claude Work"` pour changer le nom des raccourcis, `-DataDir "D:\Claude\work"` pour utiliser un autre dossier de données (gardez-le hors d'AppData), `-NoDesktop` pour le menu Démarrer uniquement. L'option `-ProfileName` de la version 1 fonctionne encore, mais remet le dossier de données dans AppData : déconseillé. `-SeparateCode` donne aux sessions Claude Code de ce profil leur propre dossier, `%USERPROFILE%\.claude-N` (vide au départ ; sans cette option, tous les profils partagent `%USERPROFILE%\.claude`). `-Frame` dessine autour des fenêtres un cadre de la couleur du profil, avec son nom. Un processus PowerShell caché reste actif tant que le profil est ouvert.
 
 <a id="upgrade"></a>
 ## Mise à jour depuis la version 1
@@ -171,6 +175,7 @@ Ajoutez `-RemoveProfile` pour supprimer aussi les données locales de ce compte 
 - La version 1 a été testée sur deux machines sous Windows 11 (dont une avec une build Insider Preview) et connexion Google, toutes deux avec Claude desktop installé via l'installeur MSIX (`SignatureKind` `Developer`, version 18.35363 sur la première). Sur la deuxième machine, une installation neuve faite en suivant uniquement ce README a fonctionné.
 - La version 2 a été testée sur une machine sous Windows 11 avec Claude desktop 19.9903.1 installé via l'installeur MSIX : profils 2 à 11 avec leurs boutons et leurs icônes, Windows-MCP dans le profil 2, et un profil connecté copié dans le nouveau dossier, qui est resté connecté. Le relais de connexion n'a pas été retesté avec la version 2 : seul son dossier de données a changé.
 - La version 2.1 est testée automatiquement sur les machines Windows de GitHub avec un substitut de l'application Claude : raccourcis, identifiants de la barre des tâches, relais de connexion, copie et désinstallation. Elle n'a pas encore été testée avec une vraie connexion.
+- Le cadre de la version 2.2 est testé de la même façon. Il n'a pas encore été testé sur la vraie application.
 - Cowork dans un profil supplémentaire n'a pas été testé. Des projets similaires signalent qu'il a besoin du dossier de données directement dans `%APPDATA%` et qu'il ne fonctionne que dans un profil à la fois.
 - Le paquet du Microsoft Store devrait se comporter de la même façon, mais n'a pas été testé. La connexion Apple devrait suivre le même chemin, mais n'a pas été testée.
 - Une installation qui n'est pas un paquet MSIX n'est pas prise en charge.
@@ -184,3 +189,5 @@ Si cet outil vous a fait gagner du temps, vous pouvez [m'offrir un café ☕](ht
 ## Licence
 
 [MIT](LICENSE)
+
+Le cadre est adapté de [claude-desktop-multi-account](https://github.com/skippzz/claude-desktop-multi-account) de skippzz (MIT).
