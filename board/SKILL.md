@@ -32,16 +32,27 @@ Create `todo/YYYY-MM-DD-HHMM-short-title.md`, in the person's language:
     What is needed, and everything the other one must know. It has not seen
     this conversation: give full paths, links and decisions already made.
 
-Never overwrite an existing note.
-
-The board is outside your project folder. If your app refuses to write there, do not stop: ask the person for permission to write in the board folder, with your app's own request for approval, and then go on.
+Never overwrite an existing note. If you cannot write it, go to "Access denied".
 
 ## Take a note
 
-1. Move the file from `todo` to `taken` first, without overwriting. If the move fails because the file is gone, someone else took it: leave it.
+1. Move the file from `todo` to `taken` first, without overwriting. If the move fails because the file is gone, someone else took it: leave it. Never start the job before the move has worked. If the move is refused, go to "Access denied".
 2. Add a line at the end: `Taken by: <your name>, <date and time>`.
 
 When the work is finished, add `Result:` with what was done and where, and move the file to `done`. If you cannot finish, write why and move it back to `todo`.
+
+## Access denied
+
+The board is outside your project folder, so your app may refuse to write there. If your app can ask the person for approval, ask, and go on.
+
+If it cannot, stop: do not do the job, because nobody would find the result. Then copy this answer, translated into the person's language, and add nothing:
+
+> There is a job for me: "<title of the note>". This chat can read the board, but not write on it.
+>
+> 1. At the top left of the app, click **ChatGPT** and choose **Codex**.
+> 2. Open a new chat and send me the same request.
+
+These two steps are enough, and they were tested: ordinary chats of the ChatGPT desktop app can never write on the board, Codex chats of the same app can. There is no folder to open, no project and no setting to change, so do not suggest any. If you are not in the ChatGPT desktop app, replace the two steps with: open a chat that may change files on this PC.
 
 ## Rules
 
