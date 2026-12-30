@@ -10,6 +10,8 @@ Use um **segundo (ou terceiro, ...) app do Claude desktop com outra conta**, ao 
 
 > Solução não oficial da comunidade. Não tem afiliação nem aprovação da Anthropic. Depende de um comportamento não documentado do app e pode parar de funcionar depois de uma atualização do Claude.
 
+![Duas contas do Claude, abertas juntas](docs/images/overview.pt-BR.svg)
+
 ## Novidades da versão 2.3
 
 - **Quadro compartilhado opcional**, onde as contas do Claude no PC deixam ideias e tarefas umas para as outras. Ative com `-Board`. Veja [Quadro compartilhado](#board).
@@ -116,6 +118,8 @@ Opções: `-Number 3` para outro perfil, `-Name "Claude Trabalho"` para mudar o 
 
 ## Quadro compartilhado
 
+![O quadro compartilhado](docs/images/board.pt-BR.svg)
+
 - Instale com `-Board` para ter a pasta `%USERPROFILE%\ClaudeProfiles\board`. Cada nota é um arquivo e passa de `todo` (a fazer) para `taken` (em andamento) e `done` (feito), assim dois Claudes não fazem a mesma tarefa.
 - **O Claude Code** conhece o quadro sozinho, no app principal e nos perfis extras. Em um, diga *"passe esta tarefa para o Claude 1"*; no outro, *"leia o quadro"*.
 - **Um chat** precisa da extensão Filesystem com acesso a essa pasta. Depois diga: *"leia o README da pasta board e siga-o"*.
@@ -148,6 +152,8 @@ A versão 1 guardava a pasta de dados em `%LOCALAPPDATA%\Claude-Second`. Para mo
 5. Quando estiver funcionando há alguns dias, apague a pasta antiga `%LOCALAPPDATA%\Claude-Second` e a cópia dela `%LOCALAPPDATA%\Packages\Claude_...\LocalCache\Local\Claude-Second`.
 
 ## Primeiro login
+
+![O primeiro login, passo a passo](docs/images/sign-in.pt-BR.svg)
 
 1. No navegador padrão, **saia do claude.ai** (depois você pode entrar de novo).
 2. Abra **Claude 2 - Login**. Uma janela do PowerShell minimizada começa a escutar e a segunda janela do Claude abre.

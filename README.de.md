@@ -10,6 +10,8 @@ Nutze eine **zweite (oder dritte, ...) Claude-Desktop-App mit einem anderen Kont
 
 > Inoffizieller Workaround aus der Community. Nicht mit Anthropic verbunden und nicht von Anthropic unterstützt. Er beruht auf undokumentiertem Verhalten der App und kann nach einem Claude-Update aufhören zu funktionieren.
 
+![Zwei Claude-Konten, gleichzeitig offen](docs/images/overview.de.svg)
+
 ## Neu in Version 2.3
 
 - **Optionale gemeinsame Tafel**, auf der sich die Claude-Konten des PCs Ideen und Aufgaben hinterlassen. Einschalten mit `-Board`. Siehe [Gemeinsame Tafel](#board).
@@ -116,6 +118,8 @@ Optionen: `-Number 3` für ein weiteres Profil, `-Name "Claude Work"`, um den Na
 
 ## Gemeinsame Tafel
 
+![Die gemeinsame Tafel](docs/images/board.de.svg)
+
 - Installiere mit `-Board`, dann gibt es den Ordner `%USERPROFILE%\ClaudeProfiles\board`. Jede Notiz ist eine Datei und wandert von `todo` (offen) über `taken` (übernommen) nach `done` (erledigt). So machen nicht zwei Claudes dieselbe Aufgabe.
 - **Claude Code** kennt die Tafel von selbst, in der Haupt-App und in den zusätzlichen Profilen. Sag in der einen *„gib diese Aufgabe an Claude 1 weiter“* und in der anderen *„lies die Tafel“*.
 - **Ein Chat** braucht die Erweiterung Filesystem mit Zugriff auf diesen Ordner. Sag dann: *„lies die README im Ordner board und halte dich daran“*.
@@ -148,6 +152,8 @@ Version 1 legte den Datenordner unter `%LOCALAPPDATA%\Claude-Second` ab. So vers
 5. Wenn es einige Tage funktioniert hat, lösche den alten Ordner `%LOCALAPPDATA%\Claude-Second` und seine Kopie `%LOCALAPPDATA%\Packages\Claude_...\LocalCache\Local\Claude-Second`.
 
 ## Erste Anmeldung
+
+![Die erste Anmeldung, Schritt für Schritt](docs/images/sign-in.de.svg)
 
 1. Melde dich in deinem Standardbrowser **von claude.ai ab** (danach kannst du dich wieder anmelden).
 2. Öffne **Claude 2 - Login**. Ein minimiertes PowerShell-Fenster beginnt zu lauschen, und das zweite Claude-Fenster öffnet sich.
