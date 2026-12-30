@@ -10,7 +10,7 @@
 
 > 非官方的社区解决方案，与 Anthropic 无关，也未获得 Anthropic 认可。它依赖应用未公开的行为，Claude 更新后可能失效。
 
-![两个 Claude 账号，同时打开](docs/images/overview.zh-CN.svg)
+![一台电脑， 两个 Claude。](docs/images/overview.zh-CN.webp)
 
 ## 版本 2.3 的新功能
 
@@ -118,7 +118,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\Install.ps1
 
 ## 共享看板
 
-![共享看板](docs/images/board.zh-CN.svg)
+![“把这个任务交给 Claude 2” “读一下看板”](docs/images/board.zh-CN.webp)
 
 - 使用 `-Board` 安装后，会创建文件夹 `%USERPROFILE%\ClaudeProfiles\board`。每条便签是一个文件，依次从 `todo`（待办）移到 `taken`（已领取）再到 `done`（完成），避免两个 Claude 做同一件事。
 - **Claude Code** 在主应用和额外配置文件中都会自动识别看板。在一个里说“把这个任务交给 Claude 1”，在另一个里说“读一下看板”。
@@ -153,7 +153,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\Install.ps1
 
 ## 首次登录
 
-![首次登录步骤](docs/images/sign-in.zh-CN.svg)
+![Windows 送错了窗口。 Dual Claude 来纠正。](docs/images/sign-in.zh-CN.webp)
 
 1. 在默认浏览器中**退出 claude.ai 的登录**（之后可以再登录回来）。
 2. 打开 **Claude 2 - Login**。一个最小化的 PowerShell 窗口开始监听，同时第二个 Claude 窗口打开。

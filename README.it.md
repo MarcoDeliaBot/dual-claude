@@ -8,7 +8,7 @@ Usa una **seconda (o terza, ...) app Claude desktop con un altro account**, insi
 
 > Soluzione non ufficiale della community. Non è affiliata ad Anthropic né approvata da Anthropic. Si basa su un comportamento non documentato dell'app e un aggiornamento di Claude potrebbe romperla.
 
-![Due account Claude, aperti insieme](docs/images/overview.it.svg)
+![Un solo PC. Due Claude.](docs/images/overview.it.webp)
 
 ## Novità della versione 2.3
 
@@ -116,7 +116,7 @@ Opzioni: `-Number 3` per un altro profilo, `-Name "Claude Lavoro"` per cambiare 
 
 ## Lavagna comune
 
-![La lavagna comune](docs/images/board.it.svg)
+![«Passa questo lavoro a Claude 2» «Leggi la lavagna»](docs/images/board.it.webp)
 
 - Installa con `-Board` per avere la cartella `%USERPROFILE%\ClaudeProfiles\board`. Ogni foglietto è un file e passa da `todo` (da fare) a `taken` (preso) a `done` (fatto), così due Claude non fanno lo stesso lavoro.
 - **Claude Code** conosce la lavagna da solo, nell'app principale e nei profili in più. In uno di' *«passa questo lavoro a Claude 1»*, nell'altro *«leggi la lavagna»*.
@@ -150,7 +150,7 @@ La versione 1 teneva la cartella dati in `%LOCALAPPDATA%\Claude-Second`. Per spo
 
 ## Primo accesso
 
-![Il primo accesso, passo per passo](docs/images/sign-in.it.svg)
+![Windows sbaglia finestra. Dual Claude rimedia.](docs/images/sign-in.it.webp)
 
 1. Nel browser predefinito **esci da claude.ai** (dopo puoi rientrare).
 2. Apri **Claude 2 - Login**. Una finestra PowerShell ridotta a icona si mette in ascolto e si apre la seconda finestra di Claude.

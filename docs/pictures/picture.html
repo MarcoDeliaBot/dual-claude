@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<!-- One page for the three pictures of the README files. make.py fills it in and photographs it. -->
+<style>
+@font-face{font-family:Gabarito;font-weight:400 900;src:url(fonts/gabarito-latin-ext-wght-normal.woff2)}
+@font-face{font-family:Gabarito;font-weight:400 900;src:url(fonts/gabarito-latin-wght-normal.woff2);unicode-range:U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:Figtree;font-weight:300 900;src:url(fonts/figtree-latin-ext-wght-normal.woff2)}
+@font-face{font-family:Figtree;font-weight:300 900;src:url(fonts/figtree-latin-wght-normal.woff2);unicode-range:U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+2000-206F,U+20AC,U+2122}
+:root{--one:#C9512A;--one-deep:#9E3A1A;--two:#2C4BB3;--two-deep:#1D3485;--frame:#5777D9;--ink:#1B1A22;--soft:#5B5966;--sheet:#fff;--light:#FFF8F1;--cjk:'Noto Sans CJK SC'}
+:lang(ja){--cjk:'Noto Sans CJK JP'}:lang(ko){--cjk:'Noto Sans CJK KR'}
+*{box-sizing:border-box;margin:0}
+body{width:1000px;font:500 27px/1.3 Figtree,var(--cjk),sans-serif;color:var(--ink);background:none}
+.pic{display:none;position:relative;width:1000px;border-radius:28px;overflow:hidden;background:linear-gradient(90deg,var(--one) 50%,var(--two) 50%)}
+body[data-pic=overview] .overview,body[data-pic=sign-in] .sign-in,body[data-pic=board] .board{display:block}
+.head{display:grid;grid-template-columns:1fr 1fr;color:var(--light)}
+.head p{padding:46px 34px 0 48px;font:800 72px/1.02 Gabarito,var(--cjk),sans-serif;letter-spacing:-.015em;text-wrap:balance}
+:lang(zh-CN) .head p,:lang(ja) .head p,:lang(ko) .head p{letter-spacing:0;line-height:1.18}
+:lang(ko) body,:lang(zh-CN) body{word-break:keep-all}:lang(ja) body{word-break:auto-phrase}.nb{white-space:nowrap}
+.head p+p{padding-left:40px}
+.win{position:absolute;background:var(--sheet);border-radius:16px;box-shadow:0 26px 50px -12px rgb(18 10 30/.5),0 6px 14px rgb(18 10 30/.18)}
+.bar{display:flex;align-items:center;gap:12px;height:58px;padding:0 20px;font-weight:700;font-size:24px}
+.bar svg{margin-left:auto}
+.ico{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--one);color:#fff;font:800 21px/1 Gabarito,sans-serif}
+.ico.b{background:var(--frame)}
+.framed{border:6px solid var(--frame)}
+.tab{position:absolute;left:50%;top:-1px;transform:translateX(-50%);background:var(--frame);color:#fff;font-weight:700;font-size:21px;line-height:1;padding:6px 18px 9px;border-radius:0 0 9px 9px;white-space:nowrap}
+.ask{width:fit-content;max-width:88%;margin-left:auto;padding:16px 22px;border-radius:20px 20px 5px 20px;font-weight:600;text-wrap:balance}
+.say{margin-top:20px;max-width:94%;text-wrap:pretty}
+.one .ask{background:#FBE3D8}.two .ask{background:#DFE7FC}
+.chat{padding:12px 24px 34px}
+/* overview */
+.overview{height:716px}
+.overview .one{left:44px;top:172px;width:500px;min-height:324px}
+.overview .one .chat{padding-right:62px}
+.overview .two{left:496px;top:248px;width:460px;min-height:330px}
+.task{position:absolute;left:0;right:0;bottom:0;height:78px;background:rgb(16 14 28/.86);display:flex;justify-content:center;align-items:center;gap:22px}
+.task .ico{width:48px;height:48px;border-radius:12px;font-size:29px;position:relative}
+.task .ico::after{content:'';position:absolute;bottom:-10px;width:22px;height:4px;border-radius:2px;background:#fff}
+.time{position:absolute;right:30px;color:#fff;font-size:22px;font-weight:600}
+/* sign-in */
+.sign-in{height:930px}
+.sign-in .head p{font-size:60px}
+.browser{left:235px;top:226px;width:530px;height:244px}
+.browser .bar{background:#ECEAF1;border-radius:16px 16px 0 0}
+.url{flex:1;background:#fff;border-radius:18px;padding:6px 20px;font-size:21px;font-weight:500;color:var(--soft)}
+.dlg{padding:26px 34px;display:flex;flex-direction:column;gap:22px}
+.dlg b{font:700 36px/1.15 Gabarito,var(--cjk),sans-serif}
+.btns{display:flex;gap:14px}
+.btns span{padding:11px 30px;border-radius:24px;font-weight:700;font-size:25px;background:var(--two);color:#fff}
+.btns span+span{background:#ECEAF1;color:var(--ink)}
+.small{width:320px;height:158px;top:576px}
+.small.one{left:48px}.small.two{right:48px}
+.state{display:flex;align-items:center;gap:14px;padding:12px 22px;font-weight:700;font-size:26px;line-height:1.15}
+.state svg{flex:none}
+.sign-in>svg.path{position:absolute;inset:0;z-index:1}
+.pill{z-index:2}
+.pill{position:absolute;left:500px;top:655px;transform:translate(-50%,-50%);background:var(--light);color:var(--ink);font:800 29px/1 Gabarito,sans-serif;padding:16px 0;width:132px;text-align:center;border-radius:18px;box-shadow:0 12px 24px -8px rgb(18 10 30/.5)}
+.steps{position:absolute;left:0;right:0;bottom:0;height:150px;padding:0 48px;background:rgb(16 14 28/.86);color:#fff;display:grid;grid-template-columns:1.1fr 1.2fr .8fr;gap:24px;align-items:center;list-style:none}
+.steps li{display:flex;gap:14px;align-items:center;font-weight:600;font-size:25px;line-height:1.2;text-wrap:balance}
+.steps b{font:800 54px/1 Gabarito,sans-serif;color:#FFB694}
+/* board */
+.board{height:860px}
+.board .head p{font-size:58px;min-height:206px}
+.note{position:absolute;left:170px;top:272px;width:660px;padding:44px 50px 40px;background:#FFFDF6;border-radius:6px;transform:rotate(-1.6deg);box-shadow:0 34px 60px -16px rgb(18 10 30/.55),0 6px 14px rgb(18 10 30/.2)}
+.note h3{font:800 50px/1.08 Gabarito,var(--cjk),sans-serif;text-wrap:balance}
+.note p{margin-top:14px;font-size:30px;color:#45434F;text-wrap:pretty}
+.log{margin-top:30px;border-top:3px solid #E9E3D3}
+.log div{display:grid;grid-template-columns:52px 1fr auto auto;gap:16px;align-items:center;padding:17px 0;border-bottom:2px solid #EFEADC;font-size:29px;font-weight:700}
+.log div:last-child{border:0;padding-bottom:0}
+.log span{display:flex;gap:11px;align-items:center;font-weight:600;font-size:26px}
+.log time{color:var(--soft);font-weight:500;font-size:25px;font-variant-numeric:tabular-nums}
+</style>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="ctl" viewBox="0 0 92 16"><g fill="none" stroke="#77747F" stroke-width="2" stroke-linecap="round"><path d="M2 8h12M78 2l12 12M90 2L78 14"/><rect x="41" y="2" width="12" height="12" rx="2"/></g></symbol>
+<symbol id="yes" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#1F7A4A"/><path d="M11.500 20.500l6 6 11-12.500" fill="none" stroke="#fff" stroke-width="4.200" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="not" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#C9512A"/><path d="M13 13l14 14M27 13L13 27" fill="none" stroke="#fff" stroke-width="4.200" stroke-linecap="round"/></symbol>
+<symbol id="wait" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="#C9512A" stroke-width="4.200"/></symbol>
+<symbol id="half" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="#2C4BB3" stroke-width="4.200"/><path d="M20 9a11 11 0 0 1 0 22z" fill="#2C4BB3"/></symbol>
+</defs></svg>
+
+<div class="pic overview"><div class="head"><p data-t="h1.0"></p><p data-t="h1.1"></p></div>
+<div class="win one"><div class="bar"><i class="ico">1</i><span data-t="n1"></span><svg width="92" height="16"><use href="#ctl"/></svg></div><div class="chat"><div class="ask" data-t="q1"></div><div class="say" data-t="r1"></div></div></div>
+<div class="win two framed"><div class="tab">Claude 2</div><div class="bar" style="margin-top:32px"><i class="ico b">2</i><span data-t="n2"></span><svg width="92" height="16"><use href="#ctl"/></svg></div><div class="chat"><div class="ask" data-t="q2"></div><div class="say" data-t="r2"></div></div></div>
+<div class="task"><i class="ico">1</i><i class="ico b">2</i><span class="time">18:30</span></div></div>
+
+<div class="pic sign-in"><div class="head"><p data-t="h2.0"></p><p data-t="h2.1"></p></div>
+<svg class="path" width="1000" height="930" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M330 492C330 532 208 508 208 546" stroke="#FFF8F1" stroke-width="6" stroke-dasharray="2 15"/><path d="M192 548l16 16 16-16" stroke="#FFF8F1" stroke-width="6"/><path d="M372 655H612" stroke="#FFF8F1" stroke-width="12"/><path d="M596 635l22 20-22 20" stroke="#FFF8F1" stroke-width="12"/></svg>
+<div class="win browser"><div class="bar"><div class="url">claude.ai</div><svg width="92" height="16"><use href="#ctl"/></svg></div><div class="dlg"><b data-t="open"></b><div class="btns"><span data-t="yes"></span><span data-t="no"></span></div></div></div>
+<div class="win small one"><div class="bar"><i class="ico">1</i>Claude</div><div class="state"><svg width="40" height="40"><use href="#not"/></svg><span data-t="wrong"></span></div></div>
+<div class="win small two framed"><div class="bar"><i class="ico b">2</i>Claude 2</div><div class="state"><svg width="40" height="40"><use href="#yes"/></svg><span data-t="ok"></span></div></div>
+<div class="pill">Dual<br>Claude</div>
+<ol class="steps"><li><b>1</b><span data-t="steps.0"></span></li><li><b>2</b><span data-t="steps.1"></span></li><li><b>3</b><span data-t="steps.2"></span></li></ol></div>
+
+<div class="pic board"><div class="head"><p data-t="h3.0"></p><p data-t="h3.1"></p></div>
+<div class="note"><h3 data-t="t"></h3><p data-t="d"></p><div class="log">
+<div><svg width="40" height="40"><use href="#wait"/></svg><i style="font-style:normal" data-t="w.0"></i><span><i class="ico">1</i>Claude 1</span><time>17:30</time></div>
+<div><svg width="40" height="40"><use href="#half"/></svg><i style="font-style:normal" data-t="w.1"></i><span><i class="ico b">2</i>Claude 2</span><time>17:34</time></div>
+<div><svg width="40" height="40"><use href="#yes"/></svg><i style="font-style:normal" data-t="w.2"></i><span><i class="ico b">2</i>Claude 2</span><time>17:41</time></div>
+</div></div></div>
+<script>
+function fill(lang, pic, t) {
+  document.documentElement.lang = lang
+  document.body.dataset.pic = pic
+  for (const e of document.querySelectorAll('[data-t]')) e.innerHTML = e.dataset.t.split('.').reduce((o, k) => o[k], t).replace(/\S?[\u00a0 ]?Claude 2 - Login(?: »|[”»“」])?/, m => ' <span class="nb">' + m.trim() + '</span>').replace('Claude 2', 'Claude\u00a02')
+  // Both halves of the headline share one size: the largest at which each fits its lines.
+  const el = document.querySelector('.' + pic), head = [...el.querySelectorAll('.head p')]
+  const room = { overview: 128, 'sign-in': 180, board: 214 }[pic]
+  let size = parseFloat(getComputedStyle(head[0]).fontSize)
+  head.forEach(p => { p.style.minHeight = 0; p.style.height = 'max-content' })
+  while (size > 30 && head.some(p => p.offsetHeight > room || p.scrollWidth > p.clientWidth)) head.forEach(p => p.style.fontSize = size + 'px', size -= 1)
+  // The orange window may not reach the taskbar, nor the text of a step leave the strip.
+  // Anything that does not fit its window is a mistake to report.
+  return [...el.querySelectorAll('.win,.note,.steps span')].filter(e => e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1 || e.getBoundingClientRect().bottom > el.getBoundingClientRect().bottom - (pic === 'overview' ? 92 : 10)).map(e => e.className + ' ' + e.textContent.trim().slice(0, 30))
+}
+</script>

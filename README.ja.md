@@ -10,7 +10,7 @@ Windows で、メインのアプリと同時に、**別のアカウントで 2 �
 
 > 非公式のコミュニティによる回避策です。Anthropic とは無関係で、Anthropic の承認も受けていません。アプリの非公開の挙動に依存しているため、Claude のアップデートで動かなくなる可能性があります。
 
-![2 つの Claude アカウントを同時に](docs/images/overview.ja.svg)
+![PC は 1 台。 Claude は 2 つ。](docs/images/overview.ja.webp)
 
 ## バージョン 2.3 の新機能
 
@@ -118,7 +118,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\Install.ps1
 
 ## 共有ボード
 
-![共有ボード](docs/images/board.ja.svg)
+![「これを Claude 2 に渡して」 「ボードを読んで」](docs/images/board.ja.webp)
 
 - `-Board` を付けてインストールすると、フォルダー `%USERPROFILE%\ClaudeProfiles\board` が作られます。メモは 1 件が 1 ファイルで、`todo`（未着手）から `taken`（担当中）、`done`（完了）へ移るため、2 つの Claude が同じ作業をすることを防げます。
 - **Claude Code** は、メインのアプリでも追加のプロファイルでもボードを自動で認識します。片方で「この作業を Claude 1 に渡して」、もう片方で「ボードを読んで」と伝えてください。
@@ -153,7 +153,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\Install.ps1
 
 ## 初回サインイン
 
-![初回サインインの流れ](docs/images/sign-in.ja.svg)
+![Windows は窓を間違える。 Dual Claude が直す。](docs/images/sign-in.ja.webp)
 
 1. 既定のブラウザーで **claude.ai からサインアウト**します（後でまたサインインできます）。
 2. **Claude 2 - Login** を開きます。最小化された PowerShell ウィンドウが監視を始め、2 つ目の Claude ウィンドウが開きます。
