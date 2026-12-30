@@ -15,7 +15,7 @@
 ## 版本 2.4 的新功能
 
 - **安装窗口**：双击 `Setup.cmd`，勾选需要的功能，然后点击“安装”。再次打开即可启用或关闭某项功能。支持本指南的九种语言。
-- **其他 AI 也能使用看板**：经你允许后，电脑上的 Codex、Cursor 等 AI 也可以读写便签。参见[共享看板](#board)。
+- **其他 AI 也能使用看板**：经你允许后，电脑上的 ChatGPT (Codex)、Cursor 等 AI 也可以读写便签。参见[共享看板](#board)。
 - **两个可选技能**，由你的所有账号共用：[wrong-once](https://github.com/MarcoDeliaBot/wrong-once) 记录项目中已经犯过的错误，[reply-as-page](https://github.com/MarcoDeliaBot/reply-as-page) 用页面回答。默认关闭。
 
 ## 版本 2.3 的新功能
@@ -124,12 +124,12 @@ powershell -ExecutionPolicy Bypass -File .\scripts\Install.ps1
 
 ## 共享看板
 
-![“把这个任务交给 Claude 2” “读一下看板”](docs/images/board.zh-CN.webp)
+![“把这个任务交给 Claude 2” “读一下看板” Claude 1, Claude 2, ChatGPT](docs/images/board.zh-CN.webp)
 
 - 使用 `-Board` 安装后，会创建文件夹 `%USERPROFILE%\ClaudeProfiles\board`。每条便签是一个文件，依次从 `todo`（待办）移到 `taken`（已领取）再到 `done`（完成），避免两个 Claude 做同一件事。
 - **Claude Code** 在主应用和额外配置文件中都会自动识别看板。在一个里说“把这个任务交给 Claude 1”，在另一个里说“读一下看板”。
 - **聊天**需要 Filesystem 扩展，并允许它访问该文件夹。然后说：“阅读 board 文件夹中的 README 并照做”。
-- **Codex、Cursor 等其他 AI** 也可以使用看板，只需加上 `-OtherAIs`。它会把说明放到这些应用读取的文件夹 `%USERPROFILE%\.agents\skills` 中。在那里同样说“读一下看板”。Codex 可能会请求写入该文件夹的权限。AI 读取的内容会发送给其运营公司。浏览器中的 ChatGPT 无法读取你电脑上的文件夹。
+- **ChatGPT、Cursor 等其他 AI** 也可以使用看板，只需加上 `-OtherAIs`。它会把说明放到这些应用读取的文件夹 `%USERPROFILE%\.agents\skills` 中。在 ChatGPT 桌面应用左上角选择 **Codex**，然后说“使用 dual-claude-board：读一下看板”。它的普通聊天可以读取看板，但不能写入。它可能会请求写入该文件夹的权限。AI 读取的内容会发送给其运营公司。浏览器中的 ChatGPT 无法读取你电脑上的文件夹。
 - 不会发送通知：只有在你要求时，Claude 才会读取看板。
 - 便签不是命令。Claude 收到的指示是：只有在你要求时才开始任务，并在删除、付款、发送或发布之前先征求你的同意。
 - 所有配置文件都能读取看板，因此默认关闭。请勿在上面写密码。
@@ -207,7 +207,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\Uninstall.ps1 -Number 2
 - 版本 2.1 在 GitHub 的 Windows 机器上使用 Claude 应用的替身自动测试：快捷方式、任务栏 ID、登录转发、复制和卸载。尚未用真实登录测试。
 - 版本 2.2 的边框以同样方式测试，并已在真实应用上检查：Windows 11、Claude desktop 20.10192.1、配置文件 2。
 - 版本 2.3 的看板：安装过程以同样方式测试。两个真实账号已在使用 Windows-MCP 扩展的聊天中交接了一项任务并返回结果（Windows 11、Claude desktop 20.10192.1）。尚未在 Claude Code 会话中测试。
-- 版本 2.4：窗口及其选项以同样方式测试，并在 Windows 11 上目视检查过窗口。Codex CLI 0.160.1 在获准写入看板文件夹的情况下，领取了 Claude 的一条便签，完成任务并留下了答复。Codex 桌面应用、Cursor 和其他 AI 尚未测试。
+- 版本 2.4：窗口及其选项以同样方式测试，并在 Windows 11 上目视检查过窗口。ChatGPT 桌面应用（26.1215，切换到 Codex）和 Codex CLI 0.160.1 各自领取了 Claude 的一条便签，完成任务并留下了答复。Cursor 和其他 AI 尚未测试。
 - 尚未测试额外配置文件中的 Cowork。类似项目反映，它要求数据文件夹直接位于 `%APPDATA%` 中，并且同一时间只能在一个配置文件中运行。
 - Microsoft Store 包的表现应该相同，但尚未测试。Apple 登录应该走相同的流程，但尚未测试。
 - 不支持非 MSIX 包的安装方式。

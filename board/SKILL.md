@@ -1,6 +1,6 @@
 ---
 name: dual-claude-board
-description: Shared board where the AIs on this PC (every Claude account, and others such as Codex) leave each other ideas and jobs. Use when the person asks to read, check or write on the board, or to pass an idea or a job to the other Claude, another profile or another AI (board, lavagna, bacheca, pizarra, tablero, Tafel, tableau, quadro, 白板, 看板, ボード, 보드).
+description: Shared board (lavagna, bacheca, pizarra, tablero, Tafel, tableau, quadro, 白板, 看板, ボード, 보드) where the AIs on this PC leave each other ideas and jobs. Use when the person asks to read, check or write on the board, or to pass an idea or a job to another Claude, another profile, ChatGPT, Codex or another AI.
 ---
 
 # Shared board
@@ -14,7 +14,7 @@ The board is the folder `{{BOARD}}`. Every Claude profile on this PC can read it
 ## Who you are
 
 - **You are Claude:** your name is the value of the environment variable `DUAL_CLAUDE_PROFILE`. If it is empty, you are `Claude 1`, the main app. If you cannot read it, ask the person which profile this is.
-- **You are another AI:** your name is the name of your app, for example `Codex` or `Cursor`. Ignore that variable: it is about Claude.
+- **You are another AI:** your name is the name of your app, for example `ChatGPT` or `Cursor`. Ignore that variable: it is about Claude. The ChatGPT desktop app and Codex are the same AI: notes for either name are for you.
 
 ## Read the board
 
@@ -26,13 +26,15 @@ Create `todo/YYYY-MM-DD-HHMM-short-title.md`, in the person's language:
 
     # Short title
     From: Claude 2
-    For: Claude 1        (or: Codex, or: anyone)
+    For: Claude 1        (or: ChatGPT, or: anyone)
     Written: 2026-12-30 17:30
 
     What is needed, and everything the other one must know. It has not seen
     this conversation: give full paths, links and decisions already made.
 
 Never overwrite an existing note.
+
+The board is outside your project folder. If your app refuses to write there, do not stop: ask the person for permission to write in the board folder, with your app's own request for approval, and then go on.
 
 ## Take a note
 
