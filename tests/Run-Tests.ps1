@@ -74,7 +74,10 @@ Push-Location $root
 Check 'a relative data folder becomes a full path' ((Resolve-ClaudeProfile -DataDir 'work').DataDir -eq "$root\work")
 Pop-Location
 
+New-Item -ItemType Directory -Force "$root\Local\ClaudeSecondary" | Out-Null
+Set-Content "$root\Local\ClaudeSecondary\Claude 2.vbs" 'old'
 & "$scripts\Install.ps1" -Number 2 -SeparateCode -Frame -Board
+Check 'a button pinned with an older version still works' ((Get-Content "$root\Local\ClaudeSecondary\Claude 2.vbs" -Raw) -like '*ClaudeProfiles\app\Start-ClaudeSecondary.ps1*FrameColor*')
 & "$scripts\Install.ps1" -Number 20 -NoDesktop
 $programs = [Environment]::GetFolderPath('Programs')
 Check 'shortcuts created' ((Test-Path "$programs\Claude 2.lnk") -and (Test-Path "$programs\Claude 2 - Login.lnk"))
@@ -174,7 +177,7 @@ Check 'opening the profile again adds no second frame' ([W]::Frames().Count -eq 
 Get-ClaudeProfileProcess $d2 | Sort-Object CreationDate | Select-Object -Skip 1 | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }
 
 # Sign-in forwarder: an old link is ignored, a new one goes to the newest listener only.
-$installed = "$root\Local\ClaudeSecondary\Watch-ClaudeLogin.ps1"
+$installed = "$root\ClaudeProfiles\app\Watch-ClaudeLogin.ps1"
 function Start-Watch($Dir) {
     Start-Process powershell.exe -PassThru -WindowStyle Hidden -ArgumentList "-NoProfile -ExecutionPolicy Bypass -File `"$installed`" -DataDir `"$Dir`" -Minutes 3"
 }
@@ -226,7 +229,7 @@ Get-Process claude-desktop -ErrorAction SilentlyContinue | Stop-Process -Force
 & "$scripts\Uninstall.ps1" -Number 20 -RemoveProfile
 Check 'board skill and shortcut removed with the last profile' (-not (Test-Path -LiteralPath $skills[0]) -and -not (Test-Path "$programs\Claude Board.lnk"))
 Check 'the notes are never deleted' (Test-Path -LiteralPath "$board\todo\note.md")
-Check 'nothing left' (-not (Test-Path "$root\Local\ClaudeSecondary"))
+Check 'nothing left' (-not (Test-Path "$root\Local\ClaudeSecondary") -and -not (Test-Path -LiteralPath "$root\ClaudeProfiles\app"))
 
 Write-Host ''
 if ($failed) { Write-Host "$failed failed"; exit 1 }

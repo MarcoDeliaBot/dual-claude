@@ -13,6 +13,7 @@ Use um **segundo (ou terceiro, ...) app do Claude desktop com outra conta**, ao 
 ## Novidades da versão 2.3
 
 - **Quadro compartilhado opcional**, onde as contas do Claude no PC deixam ideias e tarefas umas para as outras. Ative com `-Board`. Veja [Quadro compartilhado](#board).
+- **Os scripts agora ficam em `%USERPROFILE%\ClaudeProfiles\app`**, fora do AppData. Antes, uma instalação iniciada de dentro do Claude podia deixar os atalhos nos scripts antigos.
 
 ## Novidades da versão 2.2
 
@@ -191,7 +192,7 @@ Adicione `-RemoveProfile` para apagar também os dados locais dessa conta (feche
 - A versão 1 foi testada em dois computadores com Windows 11 (um deles com uma build Insider Preview) e login do Google, ambos com o Claude desktop instalado pelo instalador MSIX (`SignatureKind` `Developer`, versão 18.35363 no primeiro). No segundo computador, uma instalação do zero seguindo só este README funcionou.
 - A versão 2 foi testada em um computador com Windows 11 e Claude desktop 19.9903.1 do instalador MSIX: perfis do 2 ao 11 com os botões e ícones deles, Windows-MCP no perfil 2, e um perfil logado copiado para a nova pasta, que continuou logado. O repasse do login não foi testado de novo com a versão 2: só a pasta de dados dele mudou.
 - A versão 2.1 é testada automaticamente nas máquinas Windows do GitHub com um substituto do app Claude: atalhos, IDs da barra de tarefas, repasse do login, cópia e desinstalação. Ainda não foi testada com um login real.
-- A moldura da versão 2.2 é testada da mesma forma. Ainda não foi testada no app real.
+- A moldura da versão 2.2 é testada da mesma forma e foi conferida no app real: Windows 11, Claude desktop 20.10192.1, perfil 2.
 - O quadro da versão 2.3: a instalação é testada da mesma forma. A passagem de uma tarefa entre duas contas reais ainda não foi testada.
 - O Cowork em um perfil extra não foi testado. Projetos parecidos relatam que ele precisa da pasta de dados diretamente em `%APPDATA%` e que funciona em um perfil por vez.
 - O pacote da Microsoft Store deve se comportar da mesma forma, mas não foi testado. O login com Apple deve seguir o mesmo caminho, mas não foi testado.

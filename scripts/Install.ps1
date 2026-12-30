@@ -8,7 +8,7 @@
     (default 2): the same app with its own data folder, sign-in, taskbar
     button and icon colour.
 
-    It copies the scripts to %LOCALAPPDATA%\ClaudeSecondary and creates two
+    It copies the scripts to %USERPROFILE%\ClaudeProfiles\app and creates two
     shortcuts, in the Start menu and on the desktop:
       "<Name>"          opens the extra Claude instance;
       "<Name> - Login"  starts it together with the sign-in forwarder for
@@ -68,7 +68,7 @@ if (Test-InAppData $p.DataDir) {
     Write-Warning "The data folder $($p.DataDir) is inside AppData. Extensions (for example Windows-MCP) may fail to install in this profile. See the README."
 }
 
-$installDir = Join-Path $env:LOCALAPPDATA 'ClaudeSecondary'
+$installDir = Get-ClaudeInstallDir
 New-Item -ItemType Directory -Force -Path $installDir | Out-Null
 foreach ($f in 'Start-ClaudeSecondary.ps1', 'Watch-ClaudeLogin.ps1', 'Show-ClaudeFrame.ps1', 'ClaudeProfiles.ps1') {
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot $f) -Destination $installDir -Force
@@ -117,6 +117,9 @@ $loginVbsPath = Join-Path $installDir "$($p.Name) - Login.vbs"
 # UTF-16: with ASCII, a user name with accented or Asian letters became ? and the shortcut did nothing.
 Set-Content -LiteralPath $openVbsPath -Value $openVbs -Encoding Unicode
 Set-Content -LiteralPath $loginVbsPath -Value $loginVbs -Encoding Unicode
+# A taskbar button pinned with an older version starts the launcher in the old folder.
+$oldVbs = Join-Path (Get-ClaudeOldInstallDir) "$($p.Name).vbs"
+if (Test-Path -LiteralPath $oldVbs) { Set-Content -LiteralPath $oldVbs -Value $openVbs -Encoding Unicode }
 
 $wscript = Join-Path $env:WINDIR 'System32\wscript.exe'
 $shell = New-Object -ComObject WScript.Shell

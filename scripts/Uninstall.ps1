@@ -40,14 +40,16 @@ foreach ($folder in [Environment]::GetFolderPath('Programs'), [Environment]::Get
     }
 }
 
-$installDir = Join-Path $env:LOCALAPPDATA 'ClaudeSecondary'
-foreach ($file in "$($p.Name).vbs", "$($p.Name) - Login.vbs") {
-    $path = Join-Path $installDir $file
-    if (Test-Path -LiteralPath $path) { Remove-Item -LiteralPath $path -Force }
+$installDirs = @((Get-ClaudeInstallDir), (Get-ClaudeOldInstallDir)) | Where-Object { Test-Path -LiteralPath $_ }
+foreach ($dir in $installDirs) {
+    foreach ($file in "$($p.Name).vbs", "$($p.Name) - Login.vbs") {
+        $path = Join-Path $dir $file
+        if (Test-Path -LiteralPath $path) { Remove-Item -LiteralPath $path -Force }
+    }
 }
 if (Test-Path $p.Icon) { Remove-Item $p.Icon -Force }
 # Remove the scripts only when no other installed name still uses them.
-$lastOne = -not (Get-ChildItem $installDir -Filter '*.vbs' -ErrorAction SilentlyContinue)
+$lastOne = -not ($installDirs | ForEach-Object { Get-ChildItem -LiteralPath $_ -Filter '*.vbs' })
 # The board skill: this profile's own copy, and the shared one with the last profile.
 $configDirs = @(Join-Path $env:USERPROFILE ".claude-$($p.Number)")
 if ($lastOne) { $configDirs += Join-Path $env:USERPROFILE '.claude' }
@@ -63,9 +65,8 @@ if ($lastOne) {
     }
     if (Test-Path -LiteralPath (Get-ClaudeBoardDir)) { Write-Host "The board notes were not deleted: $(Get-ClaudeBoardDir)" }
 }
-if ((Test-Path $installDir) -and $lastOne) {
-    Remove-Item $installDir -Recurse -Force
-    Write-Host "Removed: $installDir"
+if ($lastOne) {
+    foreach ($dir in $installDirs) { Remove-Item -LiteralPath $dir -Recurse -Force; Write-Host "Removed: $dir" }
 }
 
 if ($RemoveProfile) {

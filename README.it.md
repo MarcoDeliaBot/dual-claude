@@ -11,6 +11,7 @@ Usa una **seconda (o terza, ...) app Claude desktop con un altro account**, insi
 ## Novità della versione 2.3
 
 - **Lavagna comune, a scelta,** dove gli account Claude del PC si passano idee e lavori. Si attiva con `-Board`. Vedi [Lavagna comune](#board).
+- **Gli script ora stanno in `%USERPROFILE%\ClaudeProfiles\app`**, fuori da AppData. Prima, un'installazione avviata da dentro Claude poteva lasciare i collegamenti sugli script vecchi.
 
 ## Novità della versione 2.2
 
@@ -188,7 +189,7 @@ Aggiungi `-RemoveProfile` per cancellare anche i dati locali di quell'account (c
 - La versione 1 è stata provata su due computer con Windows 11 (uno con una build Insider Preview) e accesso Google, entrambi con Claude desktop installato dall'installer MSIX (`SignatureKind` `Developer`, versione 18.35363 sul primo). Sul secondo, un'installazione da zero fatta seguendo solo questo README ha funzionato.
 - La versione 2 è stata provata su un computer con Windows 11 e Claude desktop 19.9903.1 dall'installer MSIX: profili dal 2 all'11 con i loro pulsanti e icone, Windows-MCP nel profilo 2, e un profilo collegato copiato nella nuova cartella, che è rimasto collegato. L'inoltro dell'accesso non è stato riprovato con la versione 2: è cambiata solo la sua cartella dati.
 - La versione 2.1 viene provata in automatico sulle macchine Windows di GitHub con un sostituto dell'app Claude: collegamenti, ID della barra, inoltro dell'accesso, copia e disinstallazione. Non è ancora stata provata con un accesso vero.
-- Il bordo della versione 2.2 viene provato allo stesso modo. Non è ancora stato provato sull'app vera.
+- Il bordo della versione 2.2 viene provato allo stesso modo ed è stato controllato sull'app vera: Windows 11, Claude desktop 20.10192.1, profilo 2.
 - La lavagna della versione 2.3: l'installazione viene provata allo stesso modo. Il passaggio di un lavoro tra due account veri non è ancora stato provato.
 - Cowork in un profilo in più non è stato provato. Progetti simili segnalano che richiede la cartella dati direttamente in `%APPDATA%` e che funziona in un solo profilo alla volta.
 - Il pacchetto del Microsoft Store dovrebbe comportarsi allo stesso modo, ma non è stato provato. L'accesso Apple dovrebbe seguire la stessa strada, ma non è stato provato.

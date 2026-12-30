@@ -57,6 +57,12 @@ function Get-ClaudeProfileProcess([string]$DataDir) {
 # Folder for the icons, outside AppData (see the description above).
 function Get-ClaudeIconDir { Join-Path $env:USERPROFILE 'ClaudeProfiles' }
 
+# Folder of the installed scripts. Outside AppData: when Install.ps1 is started
+# from inside the Claude app, Windows puts AppData files in a private copy that
+# the shortcuts do not see. Until version 2.3 it was the old folder.
+function Get-ClaudeInstallDir { Join-Path $env:USERPROFILE 'ClaudeProfiles\app' }
+function Get-ClaudeOldInstallDir { Join-Path $env:LOCALAPPDATA 'ClaudeSecondary' }
+
 # The shared board, and the Claude Code skill that explains it to a profile.
 function Get-ClaudeBoardDir { Join-Path $env:USERPROFILE 'ClaudeProfiles\board' }
 function Get-ClaudeBoardSkillDir([string]$ConfigDir) { Join-Path $ConfigDir 'skills\dual-claude-board' }

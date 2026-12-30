@@ -13,6 +13,7 @@ Usa una **segunda (o tercera, ...) app de Claude desktop con otra cuenta**, a la
 ## Novedades de la versión 2.3
 
 - **Pizarra compartida opcional**, donde las cuentas de Claude del PC se dejan ideas y trabajos. Se activa con `-Board`. Consulta [Pizarra compartida](#board).
+- **Los scripts están ahora en `%USERPROFILE%\ClaudeProfiles\app`**, fuera de AppData. Antes, una instalación iniciada desde dentro de Claude podía dejar los accesos directos con los scripts antiguos.
 
 ## Novedades de la versión 2.2
 
@@ -191,7 +192,7 @@ Añade `-RemoveProfile` para borrar también los datos locales de esa cuenta (ci
 - La versión 1 se probó en dos equipos con Windows 11 (uno de ellos con una compilación Insider Preview) e inicio de sesión de Google, ambos con Claude desktop instalado con el instalador MSIX (`SignatureKind` `Developer`, versión 18.35363 en el primero). En el segundo equipo funcionó una instalación desde cero siguiendo solo este README.
 - La versión 2 se probó en un equipo con Windows 11 y Claude desktop 19.9903.1 del instalador MSIX: perfiles del 2 al 11 con sus botones e iconos, Windows-MCP en el perfil 2, y un perfil con la sesión iniciada copiado a la nueva carpeta, que siguió con la sesión iniciada. El reenvío del inicio de sesión no se volvió a probar con la versión 2: solo cambió su carpeta de datos.
 - La versión 2.1 se prueba automáticamente en las máquinas Windows de GitHub con un sustituto de la app Claude: accesos directos, ID de la barra de tareas, reenvío del inicio de sesión, copia y desinstalación. Aún no se ha probado con un inicio de sesión real.
-- El marco de la versión 2.2 se prueba de la misma manera. Aún no se ha probado en la app real.
+- El marco de la versión 2.2 se prueba de la misma manera y se ha comprobado en la app real: Windows 11, Claude desktop 20.10192.1, perfil 2.
 - La pizarra de la versión 2.3: su instalación se prueba de la misma manera. Aún no se ha probado que dos cuentas reales se pasen un trabajo.
 - Cowork en un perfil adicional no se ha probado. Proyectos similares indican que necesita la carpeta de datos directamente en `%APPDATA%` y que funciona en un solo perfil a la vez.
 - El paquete de Microsoft Store debería comportarse igual, pero no se ha probado. El inicio de sesión con Apple debería seguir el mismo camino, pero no se ha probado.
