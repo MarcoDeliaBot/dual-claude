@@ -193,7 +193,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\Uninstall.ps1 -Number 2
 - 版本 2 已在一台 Windows 11 电脑上测试，Claude 桌面版 19.9903.1 来自 MSIX 安装程序：配置文件 2 到 11 及其任务栏按钮和图标、配置文件 2 中的 Windows-MCP，以及一个复制到新文件夹后仍保持登录的已登录配置文件。登录转发器未在版本 2 中重新测试：只有它的数据文件夹发生了变化。
 - 版本 2.1 在 GitHub 的 Windows 机器上使用 Claude 应用的替身自动测试：快捷方式、任务栏 ID、登录转发、复制和卸载。尚未用真实登录测试。
 - 版本 2.2 的边框以同样方式测试，并已在真实应用上检查：Windows 11、Claude desktop 20.10192.1、配置文件 2。
-- 版本 2.3 的看板：安装过程以同样方式测试，尚未测试两个真实账号之间交接任务。
+- 版本 2.3 的看板：安装过程以同样方式测试。两个真实账号已在使用 Windows-MCP 扩展的聊天中交接了一项任务并返回结果（Windows 11、Claude desktop 20.10192.1）。尚未在 Claude Code 会话中测试。
 - 尚未测试额外配置文件中的 Cowork。类似项目反映，它要求数据文件夹直接位于 `%APPDATA%` 中，并且同一时间只能在一个配置文件中运行。
 - Microsoft Store 包的表现应该相同，但尚未测试。Apple 登录应该走相同的流程，但尚未测试。
 - 不支持非 MSIX 包的安装方式。

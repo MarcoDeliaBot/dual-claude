@@ -193,7 +193,7 @@ Adicione `-RemoveProfile` para apagar também os dados locais dessa conta (feche
 - A versão 2 foi testada em um computador com Windows 11 e Claude desktop 19.9903.1 do instalador MSIX: perfis do 2 ao 11 com os botões e ícones deles, Windows-MCP no perfil 2, e um perfil logado copiado para a nova pasta, que continuou logado. O repasse do login não foi testado de novo com a versão 2: só a pasta de dados dele mudou.
 - A versão 2.1 é testada automaticamente nas máquinas Windows do GitHub com um substituto do app Claude: atalhos, IDs da barra de tarefas, repasse do login, cópia e desinstalação. Ainda não foi testada com um login real.
 - A moldura da versão 2.2 é testada da mesma forma e foi conferida no app real: Windows 11, Claude desktop 20.10192.1, perfil 2.
-- O quadro da versão 2.3: a instalação é testada da mesma forma. A passagem de uma tarefa entre duas contas reais ainda não foi testada.
+- O quadro da versão 2.3: a instalação é testada da mesma forma. Duas contas reais passaram uma tarefa e a resposta uma para a outra, em chats com a extensão Windows-MCP (Windows 11, Claude desktop 20.10192.1). Ainda não foi testado em sessões do Claude Code.
 - O Cowork em um perfil extra não foi testado. Projetos parecidos relatam que ele precisa da pasta de dados diretamente em `%APPDATA%` e que funciona em um perfil por vez.
 - O pacote da Microsoft Store deve se comportar da mesma forma, mas não foi testado. O login com Apple deve seguir o mesmo caminho, mas não foi testado.
 - Uma instalação que não seja um pacote MSIX não é suportada.

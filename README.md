@@ -190,7 +190,7 @@ Add `-RemoveProfile` to also delete that account's local data (close its window 
 - Version 2 was tested on one machine with Windows 11 and Claude desktop 19.9903.1 from the MSIX installer: profiles 2 to 11 with their taskbar buttons and icons, Windows-MCP in profile 2, and a signed-in profile copied to the new folder, which stayed signed in. The sign-in forwarder was not tested again with version 2: only its data folder changed.
 - Version 2.1 is tested automatically on GitHub's Windows machines with a stand-in for the Claude app: shortcuts, taskbar IDs, sign-in forwarding, copy and uninstall. It has not been tested yet with a real sign-in.
 - The version 2.2 frame is tested the same way, and was checked on the real app: Windows 11, Claude desktop 20.10192.1, profile 2.
-- The version 2.3 board: its installation is tested the same way. Two real accounts passing a job to each other has not been tested yet.
+- The version 2.3 board: its installation is tested the same way. Two real accounts passed a job and the answer to each other, from chats with the Windows-MCP extension (Windows 11, Claude desktop 20.10192.1). It has not been tested yet in Claude Code sessions.
 - Cowork in an extra profile has not been tested. Similar projects report that it needs the data folder directly in `%APPDATA%`, and that it runs in one profile at a time.
 - The Microsoft Store package should behave the same, but has not been tested. Apple sign-in should take the same path but has not been tested.
 - An installation that is not an MSIX package is not supported.
