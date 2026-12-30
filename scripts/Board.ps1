@@ -97,7 +97,7 @@ function New-BoardNote {
 # Is this note for me? $Me is "Claude 2". With a board shared between PCs the
 # note may also say which one: "Claude 2 on LAPTOP".
 function Test-NoteForMe([string]$For, [string]$Me, [string]$Pc = $env:COMPUTERNAME) {
-    if (-not $For -or $For -match '^\W*(anyone|anybody|any|all|chiunque|tutti|cualquiera|todos|alle|jeder|n''importe qui|tous|qualquer um)\b' -or $For -match '^\W*(任何|谁|所有|誰でも|누구나)') { return $true }
+    if (-not $For -or $For -match '^\W*(anyone|anybody|any|all|chiunque|tutti|cualquiera|todos|alle|jeder|n''importe qui|tous|qualquer um)\b' -or $For -match '^\W*(\u4EFB\u4F55|\u8C01|\u6240\u6709|\u8AB0\u3067\u3082|\uB204\uAD6C\uB098)') { return $true }
     foreach ($one in $For -split '\s*(?:,|;|/|&|\+|\bor\b|\band\b)\s*') {
         $m = [regex]::Match($one.Trim(), '^(.*?)(?:\s+on\s+(\S+))?$')
         if ($m.Groups[1].Value -eq $Me -and (-not $m.Groups[2].Success -or $m.Groups[2].Value -eq $Pc)) { return $true }
