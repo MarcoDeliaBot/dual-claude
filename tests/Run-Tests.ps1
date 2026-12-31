@@ -202,6 +202,17 @@ $jobs | Remove-Job
 & "$scripts\Install.ps1" -Number 2 -SeparateCode -Frame -BoardDir '' | Out-Null
 Check 'and back' ((Get-ClaudeBoardDir) -eq $board -and (Test-Path -LiteralPath $n1) -and -not [IO.File]::ReadAllText($skills[0]).Contains('Other PCs'))
 
+# The PC that holds the board is off.
+$offFile = Get-ClaudeBoardFile
+Set-Content -LiteralPath $offFile -Value '\\192.0.2.1\d\board' -Encoding UTF8
+$watch = [Diagnostics.Stopwatch]::StartNew()
+$said = (& powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$scripts\Get-BoardNews.ps1") -join ''
+Check "news with the other PC off: quick and silent ($([int]$watch.Elapsed.TotalSeconds) s)" (-not $said -and $LASTEXITCODE -eq 0 -and $watch.Elapsed.TotalSeconds -lt 12)
+$boardOff = $false
+. "$scripts\Show-Board.ps1" -NoShow -Language it
+Check 'the board window says that the folder is not there' ($boardOff -and $bt.boardOff)
+Remove-Item -LiteralPath $offFile
+
 # The board window.
 foreach ($lang in 'en-US', 'it-IT', 'es-MX', 'de-DE', 'fr-CA', 'pt-PT', 'zh-TW', 'ja-JP', 'ko-KR') {
     . "$scripts\Show-Board.ps1" -NoShow -Language $lang

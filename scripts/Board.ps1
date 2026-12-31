@@ -14,6 +14,16 @@
 $BoardStaleHours = 2
 $BoardUtf8 = New-Object System.Text.UTF8Encoding($false)
 
+# Can the board be read now? With a board on another PC that is off, Windows
+# waits more than 20 seconds. This one gives up after three.
+function Test-BoardReachable([string]$Board, [int]$Milliseconds = 3000) {
+    $shell = [powershell]::Create().AddScript('param($p) [IO.Directory]::Exists($p)').AddArgument($Board)
+    $run = $shell.BeginInvoke()
+    if (-not $run.AsyncWaitHandle.WaitOne($Milliseconds)) { return $false }
+    [bool]($shell.EndInvoke($run) | Select-Object -Last 1)
+    $shell.Dispose()
+}
+
 function Get-NoteField([string]$Text, [string]$Name) {
     $m = [regex]::Match($Text, "(?im)^[ \t>*-]*$([regex]::Escape($Name))[ \t*]*:[ \t*]*(.+?)[ \t\r]*$")
     if ($m.Success) { $m.Groups[1].Value.Trim(' ', '*', '`') } else { '' }
