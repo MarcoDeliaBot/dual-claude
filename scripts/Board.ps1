@@ -15,13 +15,22 @@ $BoardStaleHours = 2
 $BoardUtf8 = New-Object System.Text.UTF8Encoding($false)
 
 # Can the board be read now? With a board on another PC that is off, Windows
-# waits more than 20 seconds. This one gives up after three.
+# waits more than 20 seconds, and nothing can stop it. So first a knock on the
+# door of that PC, which gives up after three seconds.
 function Test-BoardReachable([string]$Board, [int]$Milliseconds = 3000) {
-    $shell = [powershell]::Create().AddScript('param($p) [IO.Directory]::Exists($p)').AddArgument($Board)
-    $run = $shell.BeginInvoke()
-    if (-not $run.AsyncWaitHandle.WaitOne($Milliseconds)) { return $false }
-    [bool]($shell.EndInvoke($run) | Select-Object -Last 1)
-    $shell.Dispose()
+    $path = $Board
+    if ($path -match '^([A-Za-z]):') {
+        $map = Get-ItemProperty -LiteralPath "HKCU:\Network\$($Matches[1])" -ErrorAction SilentlyContinue
+        if ($map.RemotePath) { $path = $map.RemotePath }
+    }
+    # WSL, WebDAV and remote desktop folders do not answer at that door.
+    if ($path -match '^\\\\([^\\@?.][^\\@]*)\\' -and $Matches[1] -notmatch '^(wsl|tsclient)') {
+        $door = New-Object Net.Sockets.TcpClient
+        try { if (-not $door.ConnectAsync($Matches[1], 445).Wait($Milliseconds)) { return $false } }
+        catch { return $false }
+        finally { $door.Close() }
+    }
+    [IO.Directory]::Exists($Board)
 }
 
 function Get-NoteField([string]$Text, [string]$Name) {
