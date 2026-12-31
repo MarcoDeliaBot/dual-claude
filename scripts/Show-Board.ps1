@@ -26,6 +26,12 @@ $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase
 $bt = Get-WindowText $Language
 $boardPath = Get-ClaudeBoardDir
+# The person chose this folder, and the PC that holds it may be off.
+if ((Test-Path -LiteralPath (Get-ClaudeBoardFile)) -and -not (Test-BoardReachable $boardPath)) {
+    if ($NoShow) { $boardOff = $true; return }
+    [void][Windows.MessageBox]::Show("$($bt.boardOff)`n`n$boardPath", $bt.boardTitle, 'OK', 'Warning')
+    [Environment]::Exit(1)
+}
 foreach ($s in 'todo', 'taken', 'done') { New-Item -ItemType Directory -Force -Path (Join-Path $boardPath $s) | Out-Null }
 
 $xaml = @'
@@ -118,6 +124,7 @@ foreach ($p in $others) { [void]$ui.newCheck.Items.Add($p) }
 $view = @{ Stamp = ''; Selected = $null; Filling = $false }
 
 function Update-Board([switch]$Force) {
+    if (-not (Test-BoardReachable $boardPath)) { return }
     try { [void]@(Restore-StaleNote $boardPath) } catch { }
     $files = @(foreach ($s in 'todo', 'taken', 'done') { Get-ChildItem -LiteralPath (Join-Path $boardPath $s) -Filter '*.md' -File -ErrorAction SilentlyContinue })
     $query = $ui.search.Text.Trim()

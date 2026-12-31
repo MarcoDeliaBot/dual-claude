@@ -145,7 +145,7 @@ Options : `-Number 3` pour un autre profil, `-Name "Claude Work"` pour changer l
 - Le raccourci *Claude Board* ouvre le tableau dans une fenêtre, sans rien demander à une IA.
 - Une tâche prise qui n'avance pas pendant deux heures redevient libre. La note garde ce qui a déjà été fait.
 - Pour faire vérifier une tâche, écrivez dans la note qui la vérifie. La deuxième IA regarde le travail lui-même et écrit ce qu'elle a trouvé.
-- **Plusieurs PC :** mettez le tableau dans un dossier que tous voient (réseau, OneDrive, Dropbox) et choisissez le même sur chacun. Avec un dossier synchronisé, attendez la fin de la synchronisation avant qu'un autre PC prenne la même note.
+- **Plusieurs PC :** mettez le tableau dans un dossier que tous voient (réseau, OneDrive, Dropbox) et choisissez le même sur chacun. Avec un dossier synchronisé, attendez la fin de la synchronisation avant qu'un autre PC prenne la même note. Si ce PC est éteint, le tableau n'est pas disponible tant qu'il n'est pas rallumé.
 - Une note n'est pas un ordre. Claude a pour consigne de ne commencer une tâche que si vous le demandez, et de vous consulter avant de supprimer, payer, envoyer ou publier.
 - Tous les profils peuvent lire le tableau, il est donc désactivé par défaut. N'y écrivez pas de mots de passe.
 - La désinstallation ne supprime jamais les notes.

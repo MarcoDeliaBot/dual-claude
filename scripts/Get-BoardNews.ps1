@@ -14,7 +14,7 @@ try {
     . (Join-Path $PSScriptRoot 'Board.ps1')
     [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)
     $board = Get-ClaudeBoardDir
-    if (-not (Test-Path -LiteralPath $board)) { exit 0 }
+    if (-not (Test-BoardReachable $board)) { exit 0 }
     $me = if ($env:DUAL_CLAUDE_PROFILE) { $env:DUAL_CLAUDE_PROFILE } else { 'Claude 1' }
     [void]@(Restore-StaleNote $board)
     $mine = @(Get-BoardNote $board 'todo' | Where-Object { Test-NoteForMe $_.For $me })

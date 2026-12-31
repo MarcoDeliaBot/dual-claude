@@ -11,6 +11,8 @@ The board is the folder `{{BOARD}}`. Every Claude profile on this PC can read it
 - `taken`: someone is working on it
 - `done`: finished
 
+If the folder cannot be reached, the PC or the drive that holds it may be off. Say so and stop: never make another board somewhere else.
+
 ## Who you are
 
 - **You are Claude:** your name is the value of the environment variable `DUAL_CLAUDE_PROFILE`. If it is empty, you are `Claude 1`, the main app. If you cannot read it, ask the person which profile this is.

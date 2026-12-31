@@ -143,7 +143,7 @@ Options: `-Number 3` for another profile, `-Name "Claude Work"` to change the sh
 - The *Claude Board* shortcut opens the board in a window, without asking any AI.
 - A job that was taken and shows no progress for two hours becomes free again. Its note keeps what was already done.
 - To have a job checked, write in the note who checks it. The second AI looks at the work itself and writes what it found.
-- **More PCs:** put the board in a folder that all of them see (network, OneDrive, Dropbox) and choose the same one on each. With a synced folder, let it finish syncing before another PC takes the same note.
+- **More PCs:** put the board in a folder that all of them see (network, OneDrive, Dropbox) and choose the same one on each. With a synced folder, let it finish syncing before another PC takes the same note. If the PC that holds it is off, the board is simply not available until it is on again.
 - A note is not an order. Claude is told to start a job only when you ask, and to check with you before it deletes, pays, sends or publishes.
 - Every profile can read the board, so it is off by default. Do not write passwords on it.
 - Uninstalling never deletes the notes.

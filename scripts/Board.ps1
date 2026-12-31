@@ -14,6 +14,25 @@
 $BoardStaleHours = 2
 $BoardUtf8 = New-Object System.Text.UTF8Encoding($false)
 
+# Can the board be read now? With a board on another PC that is off, Windows
+# waits more than 20 seconds, and nothing can stop it. So first a knock on the
+# door of that PC, which gives up after three seconds.
+function Test-BoardReachable([string]$Board, [int]$Milliseconds = 3000) {
+    $path = $Board
+    if ($path -match '^([A-Za-z]):') {
+        $map = Get-ItemProperty -LiteralPath "HKCU:\Network\$($Matches[1])" -ErrorAction SilentlyContinue
+        if ($map.RemotePath) { $path = $map.RemotePath }
+    }
+    # WSL, WebDAV and remote desktop folders do not answer at that door.
+    if ($path -match '^\\\\([^\\@?.][^\\@]*)\\' -and $Matches[1] -notmatch '^(wsl|tsclient)') {
+        $door = New-Object Net.Sockets.TcpClient
+        try { if (-not $door.ConnectAsync($Matches[1], 445).Wait($Milliseconds)) { return $false } }
+        catch { return $false }
+        finally { $door.Close() }
+    }
+    [IO.Directory]::Exists($Board)
+}
+
 function Get-NoteField([string]$Text, [string]$Name) {
     $m = [regex]::Match($Text, "(?im)^[ \t>*-]*$([regex]::Escape($Name))[ \t*]*:[ \t*]*(.+?)[ \t\r]*$")
     if ($m.Success) { $m.Groups[1].Value.Trim(' ', '*', '`') } else { '' }

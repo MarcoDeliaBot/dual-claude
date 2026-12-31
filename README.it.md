@@ -143,7 +143,7 @@ Opzioni: `-Number 3` per un altro profilo, `-Name "Claude Lavoro"` per cambiare 
 - Il collegamento *Claude Board* apre la lavagna in una finestra, senza chiedere a nessuna AI.
 - Un lavoro preso che non va avanti per due ore torna libero. Il foglietto conserva ciò che è già stato fatto.
 - Per far controllare un lavoro, scrivi nel foglietto chi lo controlla. La seconda AI guarda il lavoro vero e scrive che cosa ha trovato.
-- **Più PC:** metti la lavagna in una cartella che vedono tutti (rete, OneDrive, Dropbox) e scegli la stessa su ognuno. Con una cartella sincronizzata, aspetta la fine della sincronizzazione prima che un altro PC prenda lo stesso foglietto.
+- **Più PC:** metti la lavagna in una cartella che vedono tutti (rete, OneDrive, Dropbox) e scegli la stessa su ognuno. Con una cartella sincronizzata, aspetta la fine della sincronizzazione prima che un altro PC prenda lo stesso foglietto. Se quel PC è spento, la lavagna non è disponibile finché non si riaccende.
 - Un foglietto non è un ordine. Claude ha l'istruzione di iniziare un lavoro solo quando lo chiedi tu, e di chiederti conferma prima di cancellare, pagare, inviare o pubblicare.
 - Tutti i profili possono leggere la lavagna, per questo di partenza è spenta. Non scriverci password.
 - La disinstallazione non cancella mai i foglietti.
