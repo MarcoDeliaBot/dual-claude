@@ -145,7 +145,7 @@ Opções: `-Number 3` para outro perfil, `-Name "Claude Trabalho"` para mudar o 
 - O atalho *Claude Board* abre o quadro em uma janela, sem perguntar a nenhuma IA.
 - Uma tarefa assumida que fica duas horas sem avançar volta a ficar livre. A nota guarda o que já foi feito.
 - Para conferir uma tarefa, escreva na nota quem confere. A segunda IA olha o próprio trabalho e escreve o que encontrou.
-- **Vários PCs:** coloque o quadro em uma pasta que todos enxergam (rede, OneDrive, Dropbox) e escolha a mesma em cada um. Com uma pasta sincronizada, espere a sincronização terminar antes que outro PC pegue a mesma nota.
+- **Vários PCs:** coloque o quadro em uma pasta que todos enxergam (rede, OneDrive, Dropbox) e escolha a mesma em cada um. Com uma pasta sincronizada, espere a sincronização terminar antes que outro PC pegue a mesma nota. Se esse PC estiver desligado, o quadro só volta quando ele for ligado.
 - Uma nota não é uma ordem. O Claude é instruído a começar uma tarefa só quando você pede e a consultar você antes de apagar, pagar, enviar ou publicar.
 - Todos os perfis podem ler o quadro, por isso ele vem desativado. Não escreva senhas nele.
 - A desinstalação nunca apaga as notas.

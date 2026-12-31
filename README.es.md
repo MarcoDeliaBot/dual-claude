@@ -145,7 +145,7 @@ Opciones: `-Number 3` para otro perfil, `-Name "Claude Trabajo"` para cambiar el
 - El acceso directo *Claude Board* abre la pizarra en una ventana, sin preguntar a ninguna IA.
 - Un trabajo cogido que no avanza durante dos horas vuelve a estar libre. La nota conserva lo que ya se hizo.
 - Para que se revise un trabajo, escribe en la nota quién lo revisa. La segunda IA mira el trabajo real y escribe lo que ha encontrado.
-- **Varios PC:** pon la pizarra en una carpeta que todos vean (red, OneDrive, Dropbox) y elige la misma en cada uno. Con una carpeta sincronizada, espera a que termine de sincronizarse antes de que otro PC coja la misma nota.
+- **Varios PC:** pon la pizarra en una carpeta que todos vean (red, OneDrive, Dropbox) y elige la misma en cada uno. Con una carpeta sincronizada, espera a que termine de sincronizarse antes de que otro PC coja la misma nota. Si ese PC está apagado, la pizarra no está disponible hasta que se encienda.
 - Una nota no es una orden. Claude tiene instrucciones de empezar un trabajo solo cuando tú lo pides y de consultarte antes de borrar, pagar, enviar o publicar.
 - Todos los perfiles pueden leer la pizarra, por eso está desactivada de forma predeterminada. No escribas contraseñas en ella.
 - La desinstalación nunca borra las notas.

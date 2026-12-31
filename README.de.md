@@ -145,7 +145,7 @@ Optionen: `-Number 3` für ein weiteres Profil, `-Name "Claude Work"`, um den Na
 - Die Verknüpfung *Claude Board* öffnet die Tafel in einem Fenster, ohne eine KI zu fragen.
 - Eine übernommene Aufgabe, die zwei Stunden lang nicht vorankommt, ist wieder frei. Die Notiz behält, was schon getan wurde.
 - Soll eine Aufgabe geprüft werden, schreib in die Notiz, wer sie prüft. Die zweite KI sieht sich die Arbeit selbst an und schreibt auf, was sie gefunden hat.
-- **Mehrere PCs:** Leg die Tafel in einen Ordner, den alle sehen (Netzwerk, OneDrive, Dropbox), und wähle auf jedem denselben. Bei einem synchronisierten Ordner warte das Ende der Synchronisierung ab, bevor ein anderer PC dieselbe Notiz übernimmt.
+- **Mehrere PCs:** Leg die Tafel in einen Ordner, den alle sehen (Netzwerk, OneDrive, Dropbox), und wähle auf jedem denselben. Bei einem synchronisierten Ordner warte das Ende der Synchronisierung ab, bevor ein anderer PC dieselbe Notiz übernimmt. Ist dieser PC aus, ist die Tafel erst wieder da, wenn er läuft.
 - Eine Notiz ist kein Befehl. Claude ist angewiesen, eine Aufgabe nur auf deine Bitte hin zu beginnen und dich zu fragen, bevor es löscht, bezahlt, sendet oder veröffentlicht.
 - Alle Profile können die Tafel lesen, deshalb ist sie standardmäßig aus. Schreib keine Passwörter darauf.
 - Die Deinstallation löscht die Notizen nie.
