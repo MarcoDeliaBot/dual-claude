@@ -205,6 +205,8 @@ Check 'and back' ((Get-ClaudeBoardDir) -eq $board -and (Test-Path -LiteralPath $
 # The PC that holds the board is off.
 $offFile = Get-ClaudeBoardFile
 Set-Content -LiteralPath $offFile -Value '\\192.0.2.1\d\board' -Encoding UTF8
+$watch = [Diagnostics.Stopwatch]::StartNew(); powershell.exe -NoProfile -Command 1 | Out-Null; Write-Host "DBG start $($watch.ElapsedMilliseconds)"
+$watch.Restart(); $x = powershell.exe -NoProfile -ExecutionPolicy Bypass -Command ". '$scripts\ClaudeProfiles.ps1'; `$s=[Diagnostics.Stopwatch]::StartNew(); . '$scripts\Board.ps1'; `$s.ElapsedMilliseconds; `$b=Get-ClaudeBoardDir; `$b; `$s.ElapsedMilliseconds; Test-BoardReachable `$b; `$s.ElapsedMilliseconds"; Write-Host "DBG $($x -join ' | ') all $($watch.ElapsedMilliseconds)"
 $watch = [Diagnostics.Stopwatch]::StartNew()
 $said = (& powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$scripts\Get-BoardNews.ps1") -join ''
 Check "news with the other PC off: quick and silent ($([int]$watch.Elapsed.TotalSeconds) s)" (-not $said -and $LASTEXITCODE -eq 0 -and $watch.Elapsed.TotalSeconds -lt 12)
